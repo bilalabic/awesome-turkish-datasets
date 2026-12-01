@@ -25,17 +25,12 @@ jobs:
           path: .lycheecache
           key: lychee-${{ github.run_id }}
           restore-keys: lychee-
-      # Hugging Face rate-limits link checkers; scripts/hf-drift.mjs covers those entries.
+      # Link-checker settings (exclusions, retries, per-host throttling) live in lychee.toml.
       - name: Check links
         id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: >-
-            --cache --max-cache-age 7d
-            --exclude 'huggingface\.co'
-            --max-retries 2 --timeout 20
-            --no-progress
-            README.md
+          args: --config lychee.toml README.md
           fail: false
           output: lychee-report.md
           jobSummary: true
@@ -52,5 +47,22 @@ jobs:
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body-file lychee-report.md
           else
-            gh issue create --title "$title" --body-file lychee-report.md
+            gh issue create --title "$title" --label ci --body-file lychee-report.md
+          fi
+      - name: Close broken links issue when all links pass
+        if: steps.lychee.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          prefix='Broken links'
+          existing=$(gh issue list --state open --search "\"$prefix\" in:title" --json number,title \
+            --jq ".[] | select(.title | startswith(\"$prefix\")) | .number")
+          if [ -n "$existing" ]; then
+            run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            while IFS= read -r number; do
+              [ -n "$number" ] || continue
+              gh issue close "$number" --reason completed \
+                --comment "All checked links passed with no errors or timeouts in run ${run_url}. Closing automatically."
+            done <<< "$existing"
           fi
