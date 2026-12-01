@@ -104,13 +104,13 @@ Within each section, entries are grouped by primary task and sorted newest first
   2017 · 29.8 GB · Language Modeling · CC BY-NC-SA 4.0 · Open · [Files](https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/779e7458-8881-4537-8f8c-54ac1ce49125/content)
 - **[Boun Web Corpus](https://tulap.cmpe.bogazici.edu.tr/handle/20.500.12913/68)** — Large Turkish web and news corpus  
   2009 · 491M tokens; 423M words · 4.97 GB (compressed archive) · Language Modeling · Apache-2.0 · Open
-- **[METU Turkish Corpus (MTC)](https://ii.metu.edu.tr/metu-corpora-research-group)**  
+- **[METU Turkish Corpus (MTC)](https://ii.metu.edu.tr/metu-corpora-research-group)** — Post-1990 written Turkish corpus across ten genres  
   2002 · ~2 million words; 10 genres · Language Modeling · Research use only · Application Required
 - **[ECI Multilingual Text](https://catalog.ldc.upenn.edu/LDC94T5)** — Multilingual newspaper, dictionary and other text  
   1994 · 283K Turkish words across two subcorpora · Language Modeling · ECI/MCI Agreement · Paid
 - **[Columns Corpus V2](https://tscorpus.com/corpora)** — Turkish newspaper opinion columns, gender-balanced  
   28+ million tokens; 25,915 columns · Language Modeling · Registration Required
-- **[Evrim Ağacı](https://tscorpus.com/corpora)**  
+- **[Evrim Ağacı](https://tscorpus.com/corpora)** — Turkish popular science articles from Evrim Ağacı  
   4.4+ million tokens; 7,287 articles · Language Modeling · Registration Required
 
 ### Instruction Tuning, Preference Optimization & Code
@@ -181,7 +181,7 @@ Within each section, entries are grouped by primary task and sorted newest first
   2023-04 · 60,563 rows · 9.9 MB · Instruction Tuning · Open · [Files](https://huggingface.co/datasets/emre/stanford-alpaca-cleaned-turkish-translated/tree/main)
 - **[OpenAssistant Conversations](https://huggingface.co/datasets/OpenAssistant/oasst1)** — Human-annotated assistant-style conversation messages  
   2023-04 · 88,838 total; 37 Turkish messages · 41.6 MB · Instruction Tuning · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/OpenAssistant/oasst1/tree/main)
-- **[merve/turkish_instructions](https://huggingface.co/datasets/merve/turkish_instructions)**  
+- **[merve/turkish_instructions](https://huggingface.co/datasets/merve/turkish_instructions)** — Turkish translation of Stanford Alpaca instruction pairs  
   2023 · 51,563 rows · 21.2 MB · Instruction Tuning · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/merve/turkish_instructions/tree/main)
 
 ### Reasoning & Question Answering
@@ -218,7 +218,7 @@ Within each section, entries are grouped by primary task and sorted newest first
   2024-08 · 8,792 rows · 5.0 MB · Reasoning · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/ytu-ce-cosmos/gsm8k_tr/tree/main)
 - **[gsm8k-Translated-TR](https://huggingface.co/datasets/NovusResearch/gsm8k-Translated-TR)** — Translated GSM8K math word problems  
   2024-03 · 8,792 rows · 5.5 MB · Reasoning · MIT · Open · [Files](https://huggingface.co/datasets/NovusResearch/gsm8k-Translated-TR/tree/main)
-- **[Finance](https://huggingface.co/datasets/umarigan/turkiye_finance_qa)**  
+- **[Finance](https://huggingface.co/datasets/umarigan/turkiye_finance_qa)** — Synthetic ChatGPT-generated Turkish finance question-answer pairs  
   2023-10 · 428 Turkish rows · 82.4 KB · Question Answering · Open · [Files](https://huggingface.co/datasets/umarigan/turkiye_finance_qa/tree/main)
 - **[Belebele (Turkish)](https://huggingface.co/datasets/facebook/belebele)** — Multiple-choice reading comprehension, 122 language variants  
   2023-09-01 · 900 Turkish rows · 1.1 MB (Turkish subset) · Question Answering · CC BY-SA 4.0 · Open · [Files](https://huggingface.co/datasets/facebook/belebele/tree/main)
@@ -318,14 +318,14 @@ Within each section, entries are grouped by primary task and sorted newest first
   2016 · 209,757 Turkish-English sentence pairs · 37.4 MB (Turkish subset) · Machine Translation · Open · [Files](https://huggingface.co/datasets/wmt/wmt16/tree/main/tr-en)
 - **[CCMatrix](https://opus.nlpl.eu/datasets/CCMatrix)** — Web-mined multilingual parallel sentence pairs  
   47,045,956 Turkish-English sentence pairs · 3.10 GB · Machine Translation · Open · [Files](https://object.pouta.csc.fi/OPUS-CCMatrix/v1/moses/en-tr.txt.zip)
-- **[ELRC-3057-wikipedia_health](https://opus.nlpl.eu/datasets/ELRC-3057-wikipedia_health)**  
+- **[ELRC-3057-wikipedia_health](https://opus.nlpl.eu/datasets/ELRC-3057-wikipedia_health)** — English-Turkish parallel COVID-19 health sentences from Wikipedia  
   2,368 aligned pairs (largest listed Turkish pair) · 245.8 KB · Machine Translation · CC BY-SA 3.0 · Open · [Files](https://object.pouta.csc.fi/OPUS-ELRC-3057-wikipedia_health/v1/moses/en-tr.txt.zip)
-- **[EUbookshop](https://opus.nlpl.eu/datasets/EUbookshop)**  
+- **[EUbookshop](https://opus.nlpl.eu/datasets/EUbookshop)** — Multilingual parallel documents from the EU Bookshop  
   23,706 aligned pairs (largest listed Turkish pair) · 2.12 MB · Machine Translation · Open · [Files](https://object.pouta.csc.fi/OPUS-EUbookshop/v2/moses/en-tr.txt.zip)
-- **[GlobalVoices](https://opus.nlpl.eu/datasets/GlobalVoices)**  
+- **[GlobalVoices](https://opus.nlpl.eu/datasets/GlobalVoices)** — Multilingual parallel news stories from Global Voices  
   7,838 aligned pairs (largest listed Turkish pair) · 720.3 KB · Machine Translation · Open · [Files](https://object.pouta.csc.fi/OPUS-GlobalVoices/v2018q4/moses/en-tr.txt.zip)
-- **[SETIMES v2 (Turkish-English)](https://opus.nlpl.eu/datasets/SETIMES)**  
-  207,678 aligned Turkish-English sentence pairs · 22.0 MB · Machine Translation · CC BY-SA · Open · [Files](https://object.pouta.csc.fi/OPUS-SETIMES/v2/moses/en-tr.txt.zip)
+- **[SETIMES v2 (Turkish-English)](https://opus.nlpl.eu/datasets/SETIMES)** — Parallel Balkan news articles from SETIMES  
+  207,678 aligned Turkish-English sentence pairs · 22.0 MB · Machine Translation · CC BY-SA 3.0 · Open · [Files](https://object.pouta.csc.fi/OPUS-SETIMES/v2/moses/en-tr.txt.zip)
 - **[Tatoeba Turkish Sentences](https://tatoeba.org/en/downloads)** — Community-contributed multilingual translated sentences  
   749,030 sentences · 8.6 MB · Machine Translation · CC BY 2.0 FR · Open · [Files](https://downloads.tatoeba.org/exports/per_language/tur/tur_sentences.tsv.bz2)
 - **[Ubuntu](https://opus.nlpl.eu/datasets/Ubuntu)** — Ubuntu software localization translation strings  
@@ -418,11 +418,11 @@ Within each section, entries are grouped by primary task and sorted newest first
   2022-10-30 · 19,967 sentences · 2.2 MB · Named Entity Recognition · CC BY-SA 4.0 · Open · [Files](https://huggingface.co/datasets/turkish-nlp-suite/turkish-wikiNER/tree/main)
 - **[MASSIVE (Turkish)](https://huggingface.co/datasets/AmazonScience/massive)** — Intent and slot annotations across 51 languages  
   2022 · 16,521 Turkish utterances · 40.3 MB (all languages) · Intent & Slot Filling · CC BY 4.0 · Open · [Files](https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz)
-- **[SUNLP-Twitter-NER-Dataset](https://github.com/SU-NLP/SUNLP-Twitter-NER-Dataset)**  
+- **[SUNLP-Twitter-NER-Dataset](https://github.com/SU-NLP/SUNLP-Twitter-NER-Dataset)** — Named-entity span annotations for Turkish tweet IDs  
   2022 · 5,000 tweets · 394.6 KB · Named Entity Recognition · Apache-2.0 · Open
 - **[xSID](https://github.com/mainlp/xsid)** — Cross-lingual slot and intent detection  
   2021 · 500 test; 300 validation sentences · 278 KB (Turkish subset) · Intent & Slot Filling · CC BY-SA 4.0 · Open
-- **[Multilingual ATIS](https://catalog.ldc.upenn.edu/LDC2019T04)**  
+- **[Multilingual ATIS](https://catalog.ldc.upenn.edu/LDC2019T04)** — Manually translated ATIS utterances in Hindi and Turkish  
   2019-02 · 5,871 Turkish utterances · Intent & Slot Filling · LDC User Agreement · Paid
 - **[Tweet-Dataset-NER-SD](https://github.com/dkucuk/Tweet-Dataset-NER-SD)** — Named-entity recognition and stance detection in tweets  
   2019-01 · 1,065 tweets · 74.6 KB · Named Entity Recognition · Open
@@ -443,7 +443,7 @@ Within each section, entries are grouped by primary task and sorted newest first
   2022-02 · 40,000 sentences; 456,000 words · Morphology & Text Processing · Open · [Files](https://github.com/alisafaya/mukayese/releases/download/v0.0.1/mukayese-datasets.tar.gz)
 - **[trspell-10](https://github.com/alisafaya/mukayese)** — Synthetic misspellings of TS Corpus words  
   2022-02 · 10,000 word pairs · Morphology & Text Processing · Open · [Files](https://github.com/alisafaya/mukayese/releases/download/v0.0.1/mukayese-datasets.tar.gz)
-- **[A semantically-annotated (based on UCCA) data set of 50 sentences from the METU-Sabancı treebank](https://github.com/necvabolucu/semantic-dataset)**  
+- **[A semantically-annotated (based on UCCA) data set of 50 sentences from the METU-Sabancı treebank](https://github.com/necvabolucu/semantic-dataset)** — UCCA semantic annotations for METU-Sabancı Treebank sentences  
   2022 · 50 UCCA-annotated sentences · 167 KB · Dependency Parsing · Open
 - **[UD Turkish Kenet](https://universaldependencies.org/treebanks/tr_kenet/index.html)** — Treebank of Kenet wordnet dictionary examples  
   2021 · 18,687 sentences; 178,658 tokens · 13.1 MB · Dependency Parsing · CC BY-SA 4.0 · Open · [Files](https://github.com/UniversalDependencies/UD_Turkish-Kenet)
@@ -495,7 +495,7 @@ Within each section, entries are grouped by primary task and sorted newest first
   2025-03 · 22 Turkish texts; 3,719 Turkish tokens · Corpus Linguistics · LDC User Agreement for Non-Members · Paid
 - **[Türkçe Masallar](https://huggingface.co/datasets/umutphp/masallar)** — Folk tales compiled from Masal Masal Türkiye  
   2024-05 · 1,528 Turkish rows · 7.7 MB · Corpus Linguistics · MIT · Open · [Files](https://huggingface.co/datasets/umutphp/masallar/tree/main)
-- **[A small code-switching corpus of Turkish-English](https://github.com/zeynepyirmibes/code-switching-tr-en)**  
+- **[A small code-switching corpus of Turkish-English](https://github.com/zeynepyirmibes/code-switching-tr-en)** — Language-tagged Turkish-English code-switching social media posts  
   2022-11 · 390 sentences · 99 KB · Language Identification · Open
 - **[The Corpus of Turkish Youth Language (CoTY)](https://osf.io/ek4z8/)** — Spoken corpus of Turkish youth language  
   2022 · 168,748 tokens; 123 speakers · Corpus Linguistics · Application Required
@@ -507,13 +507,13 @@ Within each section, entries are grouped by primary task and sorted newest first
   2012-03 · 1 child, ages 1;4-2;4 · Corpus Linguistics · CC BY-NC-SA 4.0 · Registration Required
 - **[TS Corpus V2](https://tscorpus.com/corpora)** — Annotated corpus built from BOUN Web Corpus  
   2012 · 491 million tokens · Corpus Linguistics; Language Modeling · Registration Required · [Files](https://cqpweb.tscorpus.com/cqpweb/ts_corpus_ver_2/)
-- **[Turkish National Corpus (TNC)](https://www.tnc.org.tr/)**  
+- **[Turkish National Corpus (TNC)](https://www.tnc.org.tr/)** — Balanced contemporary Turkish written and spoken corpus  
   2012 · 50 million words from Turkish texts, 1990-2013 · Corpus Linguistics; Language Modeling · Non-commercial research use · Registration Required
 - **[TDB](http://medid.ii.metu.edu.tr/index_eng.html)** — Turkish discourse corpus with connective annotations  
   2011 · 500,000-word subcorpus of the METU Turkish Corpus · Corpus Linguistics · Application Required
 - **[CHILDES/Aksu](https://talkbank.org/childes/access/Other/Turkish/Aksu.html)** — Turkish child-adult conversation transcripts 1972-1973  
   2004-04 · 33 children, ages 2;0-4;8 · Corpus Linguistics · CC BY-NC-SA 4.0 · Registration Required
-- **[6 Şubat Tweets](https://tscorpus.com/corpora)**  
+- **[6 Şubat Tweets](https://tscorpus.com/corpora)** — Turkish tweets after the February 6 earthquakes  
   4.9 million tokens · Corpus Linguistics · Registration Required
 - **[Confess Corpus](https://tscorpus.com/corpora)** — Anonymous posts from a Turkish women's forum  
   450,000+ tokens; 15,053 entries · Corpus Linguistics · Registration Required
@@ -544,7 +544,7 @@ Within each section, entries are grouped by primary task and sorted newest first
   2020-03 · 12,321 broad; 2,784 narrow pronunciation pairs · 419 KB (Turkish subset) · Lexical Resource · Open
 - **[Cross Lingual Word Embeddings for Turkic Languages](https://github.com/elmurod1202/crosLingWordEmbTurk)** — Google Translate-generated Turkic-English bilingual dictionaries  
   2020 · 9,850-entry Turkish-English dictionary · 174 KB (Turkish subset) · Lexical Resource · Open
-- **[ConceptNet Numberbatch](https://github.com/commonsense/conceptnet-numberbatch)**  
+- **[ConceptNet Numberbatch](https://github.com/commonsense/conceptnet-numberbatch)** — Multilingual word embeddings from ConceptNet, word2vec, GloVe, OpenSubtitles  
   2019-08 · 51,308 Turkish entries · 3.19 GB (all languages) · Lexical Resource · CC BY-SA 4.0 · Open · [Files](https://conceptnet.s3.amazonaws.com/downloads/2019/numberbatch/numberbatch-19.08.txt.gz)
 - **[KeNet](https://github.com/StarlangSoftware/TurkishWordNet)** — Turkish WordNet lexical database  
   2018 · 77,330 synsets; 109,049 members · 31.3 MB · Lexical Resource · CC BY-SA 4.0 · Open · [Files](https://github.com/StarlangSoftware/TurkishWordNet/raw/master/src/main/resources/turkish_wordnet.xml)
@@ -577,7 +577,7 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 - **[Antalia Turkish Single-Speaker Scripted Speech](https://huggingface.co/datasets/cloud0day3/antalia-voice-corpus)** — Studio-recorded single-speaker Turkish read speech, consented  
   2026-09-14 · 1,073 clips; 5.0 hours; 1 speaker · 867.2 MB · Text-to-Speech · CC BY 4.0 · Open · [Files](https://huggingface.co/datasets/cloud0day3/antalia-voice-corpus/tree/main)
-- **[Common Voice Scripted Speech 26.0 - Turkish](https://mozilladatacollective.com/datasets/cmqinosfq00x4nr07gnk0rdf9)**  
+- **[Common Voice Scripted Speech 26.0 - Turkish](https://mozilladatacollective.com/datasets/cmqinosfq00x4nr07gnk0rdf9)** — Crowdsourced Turkish read speech with community validation  
   2026-06 · 126,723 clips; 135.64 hours (130.1 validated); 1,829 speakers · 2.99 GB · Automatic Speech Recognition · CC0 1.0 · Registration Required
 - **[YODAS v3](https://huggingface.co/datasets/espnet/yodas3.1)** — Weakly labeled multilingual YouTube speech, 48 kHz stereo  
   2026-06 · 38,494 Turkish videos · 478.3 GB (Turkish subset) · Automatic Speech Recognition · Open · [Files](https://huggingface.co/datasets/espnet/yodas3.1/tree/main/data/tr)
@@ -601,13 +601,13 @@ Within each section, entries are grouped by primary task and sorted newest first
   2021 · 10 hours of Turkish media speech · 618 MB · Automatic Speech Recognition · CC BY 4.0 · Open · [Files](https://www.openslr.org/resources/108/TR.tgz)
 - **[GlobalPhone Multilingual Model Package](https://catalog.elra.info/en-us/repository/browse/ELRA-S0399/)** — Multilingual acoustic modeling speech data  
   2018-10 · ~1 hour Turkish; 10 speakers · Automatic Speech Recognition · ELRA END USER / ELRA VAR · Paid
-- **[IARPA Babel Turkish Language Pack IARPA-babel105b-v0.5](https://catalog.ldc.upenn.edu/LDC2016S10)**  
+- **[IARPA Babel Turkish Language Pack IARPA-babel105b-v0.5](https://catalog.ldc.upenn.edu/LDC2016S10)** — Transcribed conversational and scripted Turkish telephone speech  
   2016-10-19 · ~213 hours · Automatic Speech Recognition; Keyword Spotting · IARPA Babel Turkish Agreement (Non-Member) · Paid
-- **[Turkish Broadcast News Speech and Transcripts](https://catalog.ldc.upenn.edu/LDC2012S06)**  
+- **[Turkish Broadcast News Speech and Transcripts](https://catalog.ldc.upenn.edu/LDC2012S06)** — Manually transcribed Voice of America Turkish radio broadcasts  
   2012-05-16 · ~130 hours · Automatic Speech Recognition · LDC User Agreement · Paid
-- **[Middle East Technical University Turkish Microphone Speech v 1.0](https://catalog.ldc.upenn.edu/LDC2006S33)**  
+- **[Middle East Technical University Turkish Microphone Speech v 1.0](https://catalog.ldc.upenn.edu/LDC2006S33)** — Turkish microphone read speech with transcripts and alignments  
   2006-05-18 · ~5.6 hours; 120 speakers; 4,800 recordings · ~600 MB · Automatic Speech Recognition · LDC User Agreement for Non-Members · Paid
-- **[GlobalPhone Turkish](https://catalog.elra.info/en-us/repository/browse/ELRA-S0206/)**  
+- **[GlobalPhone Turkish](https://catalog.elra.info/en-us/repository/browse/ELRA-S0206/)** — Transcribed Turkish newspaper read speech for ASR  
   2006-01 · ~17 hours; 100 speakers · Automatic Speech Recognition · ELRA END USER / ELRA VAR · Paid
 
 ### Language Identification, Keyword Spotting & Emotion
@@ -620,8 +620,8 @@ Within each section, entries are grouped by primary task and sorted newest first
   2020-08 · 1,735 recordings; 82 words; 4 emotions · ~265.7 MB (GitHub repo) · Speech Emotion Recognition · Open
 - **[2011 NIST Language Recognition Evaluation Test Set](https://catalog.ldc.upenn.edu/LDC2018S06)** — Multilingual telephone and broadcast speech for language identification  
   2018-08 · 204 hours (all languages) · Language Identification · LDC User Agreement for Non-Members · Paid
-- **[Multi-Language Conversational Telephone Speech 2011 - Turkish](https://catalog.ldc.upenn.edu/LDC2017S09)**  
-  2017-05-15 · 18.6 hours; 87 calls · 975 MB · Language Identification · LDC · Paid
+- **[Multi-Language Conversational Telephone Speech 2011 - Turkish](https://catalog.ldc.upenn.edu/LDC2017S09)** — Turkish conversational telephone speech for language identification  
+  2017-05-15 · 18.6 hours; 87 calls · 975 MB · Language Identification · LDC User Agreement for Non-Members · Paid
 - **[2009 NIST Language Recognition Evaluation Test Set](https://catalog.ldc.upenn.edu/LDC2014S06)** — Multilingual telephone and broadcast speech for language identification  
   2014-07 · 215 hours of speech across 23 languages and dialects · Language Identification · LDC User Agreement for Non-Members · Paid
 
@@ -659,7 +659,7 @@ Within each section, entries are grouped by primary task and sorted newest first
   2025-07 · 37,711 rows · 92.2 GB · Image Captioning · Open · [Files](https://huggingface.co/datasets/umarigan/PD12M-Turkish-Images-cleaned_37k/tree/main)
 - **[image-captioning-turkish](https://huggingface.co/datasets/ituperceptron/image-captioning-turkish)** — LLM-translated BLIP3o captions with generated VQA pairs  
   2025-05 · 1,046,234 Turkish rows · 63.8 GB · Image Captioning · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/ituperceptron/image-captioning-turkish/tree/main)
-- **[image-dataset](https://huggingface.co/datasets/ozertuu/image-dataset)**  
+- **[image-dataset](https://huggingface.co/datasets/ozertuu/image-dataset)** — Images with Turkish translations of English descriptions  
   2025-04 · 26,002 rows · 856.3 MB · Image Captioning · Open · [Files](https://huggingface.co/datasets/ozertuu/image-dataset/tree/main)
 - **[turkish-image-description-datasetV2](https://huggingface.co/datasets/ozertuu/turkish-image-description-datasetV2)** — Turkish translations of English image descriptions  
   2025-04 · 19,610 rows · 815.6 MB · Image Captioning · Open · [Files](https://huggingface.co/datasets/ozertuu/turkish-image-description-datasetV2/tree/main)
@@ -705,7 +705,7 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 - **[PangeaIns](https://huggingface.co/datasets/neulab/PangeaInstruct)** — Multilingual multimodal instructions, 39 languages  
   2024-10 · 789.4 GB · Instruction Tuning · Open · [Files](https://huggingface.co/datasets/neulab/PangeaInstruct/tree/main)
-- **[TR-VLM-DPO-Dataset](https://huggingface.co/datasets/ucsahin/TR-VLM-DPO-Dataset)**  
+- **[TR-VLM-DPO-Dataset](https://huggingface.co/datasets/ucsahin/TR-VLM-DPO-Dataset)** — Turkish image-prompt chosen and rejected preference pairs  
   2024-09 · 10,000 image-question examples · 1.4 GB · Preference Optimization · Open · [Files](https://huggingface.co/datasets/ucsahin/TR-VLM-DPO-Dataset/tree/main)
 - **[TurkishLLaVA Pretrain Dataset](https://huggingface.co/datasets/ytu-ce-cosmos/Turkish-LLaVA-Pretrain)** — Machine-translated LLaVA CC3M pretraining data  
   2024-08 · 595,375 Turkish rows · 13.2 GB · Instruction Tuning · MIT · Open · [Files](https://huggingface.co/datasets/ytu-ce-cosmos/Turkish-LLaVA-Pretrain/tree/main)
@@ -732,7 +732,7 @@ Within each section, entries are grouped by primary task and sorted newest first
   2025-01 · 1,004 Turkish sentences · 203.7 MB (all languages) · Benchmarking · Open · [Files](https://huggingface.co/datasets/WueNLP/mvl-sib/tree/main/data)
 - **[ALM-Bench](https://huggingface.co/datasets/MBZUAI/ALM-Bench)** — Multilingual multimodal evaluation benchmark  
   2024-11 · 22,763 total; 305 Turkish · 2.13 GB (all languages) · Benchmarking · CC BY-NC 4.0 · Open · [Files](https://huggingface.co/datasets/MBZUAI/ALM-Bench/tree/main)
-- **[VisIT-Bench-tr](https://huggingface.co/datasets/TFLai/VisIT-Bench-tr)**  
+- **[VisIT-Bench-tr](https://huggingface.co/datasets/TFLai/VisIT-Bench-tr)** — Translated VisIT-Bench multimodal instruction benchmark  
   2024-08 · 574 Turkish rows · 335.4 MB · Benchmarking · Open · [Files](https://huggingface.co/datasets/TFLai/VisIT-Bench-tr/tree/main)
 - **[Turkish VLM-Mix Benchmark](https://huggingface.co/datasets/ucsahin/Turkish-VLM-Mix-Benchmark)** — Translated multimodal samples from multiple VLM datasets  
   2024-08 · 35,288 rows · 4.43 GB · Benchmarking · Open · [Files](https://huggingface.co/datasets/ucsahin/Turkish-VLM-Mix-Benchmark/tree/main)
@@ -759,18 +759,18 @@ Within each section, entries are grouped by primary task and sorted newest first
   2024 · 167 MB · OCR & Handwriting Recognition · CC BY-NC 4.0 · Open
 - **[T-H-E Dataset](https://github.com/bartosgaye/thedataset)** — Handwritten Turkish, Hungarian and English character images  
   2020-02 · 20,000 Turkish special-character images · 39.7 MB (Turkish subset) · OCR & Handwriting Recognition · Open
-- **[Turkish Handwritten Sticky Notes OCR Image Dataset](https://www.futurebeeai.com/dataset/ocr-dataset/turkish-sticky-notes-ocr-image-dataset)**  
+- **[Turkish Handwritten Sticky Notes OCR Image Dataset](https://www.futurebeeai.com/dataset/ocr-dataset/turkish-sticky-notes-ocr-image-dataset)** — Handwritten Turkish sticky-note images for OCR  
   2,000+ images · OCR & Handwriting Recognition · FutureBeeAI AI Data License Agreement · Paid
-- **[Turkish Shopping List OCR Image Dataset](https://www.futurebeeai.com/dataset/ocr-dataset/turkish-shopping-list-ocr-image-dataset)**  
+- **[Turkish Shopping List OCR Image Dataset](https://www.futurebeeai.com/dataset/ocr-dataset/turkish-shopping-list-ocr-image-dataset)** — Handwritten Turkish shopping-list images for OCR  
   2,000+ images · OCR & Handwriting Recognition · FutureBeeAI AI Data License Agreement · Paid
 
 ### Object Detection & Sign Language Recognition
 
 - **[COCO-OD-TR-Single-Objects-v2](https://huggingface.co/datasets/ucsahin/COCO-OD-TR-Single-Objects-v2)** — Turkish-labeled COCO object-detection instructions  
   2024-08 · 153,128 Turkish rows · 23.2 GB · Object Detection · Open · [Files](https://huggingface.co/datasets/ucsahin/COCO-OD-TR-Single-Objects-v2/tree/main)
-- **[AUTSL](https://cvml.ankara.edu.tr/datasets/)**  
+- **[AUTSL](https://cvml.ankara.edu.tr/datasets/)** — Isolated Turkish Sign Language RGB-D and skeleton videos  
   2020 · 36,302 videos; 226 signs; 43 signers · Sign Language Recognition · Research use only · Registration Required · [Files](https://chalearnlap.cvc.uab.es/dataset/40/description/)
-- **[BosphorusSign22k](https://ogulcanozdemir.github.io/bosphorussign22k/)**  
+- **[BosphorusSign22k](https://ogulcanozdemir.github.io/bosphorussign22k/)** — Isolated Turkish Sign Language RGB-D, skeleton, OpenPose videos  
   2020 · 22,542 videos; 744 signs; ~19 hours · Sign Language Recognition · Research use only · Application Required
 
 <sub>[back to contents](#contents)</sub>
