@@ -1,0 +1,136 @@
+{
+  "vocabulary": [
+    "Language Modeling",
+    "Corpus Linguistics",
+    "Instruction Tuning",
+    "Preference Optimization",
+    "Reasoning",
+    "Question Answering",
+    "Code Generation",
+    "Machine Translation",
+    "Summarization",
+    "Text Classification",
+    "News Classification",
+    "Sentiment Analysis",
+    "Offensive Language & Hate Speech",
+    "LLM Safety",
+    "Named Entity Recognition",
+    "Intent & Slot Filling",
+    "Dependency Parsing",
+    "Morphology & Text Processing",
+    "Inference & Semantic Similarity",
+    "Information Retrieval",
+    "Lexical Resource",
+    "Language Identification",
+    "Benchmarking",
+    "Automatic Speech Recognition",
+    "Text-to-Speech",
+    "Keyword Spotting",
+    "Speech Emotion Recognition",
+    "Image Captioning",
+    "Visual Question Answering",
+    "Object Detection",
+    "OCR & Handwriting Recognition",
+    "Sign Language Recognition"
+  ],
+  "categories": {
+    "Text, NLP & LLM": [
+      {
+        "heading": "Language Modeling",
+        "tasks": ["Language Modeling"]
+      },
+      {
+        "heading": "Instruction Tuning, Preference Optimization & Code",
+        "tasks": ["Instruction Tuning", "Preference Optimization", "Code Generation"]
+      },
+      {
+        "heading": "Reasoning & Question Answering",
+        "tasks": ["Reasoning", "Question Answering"]
+      },
+      {
+        "heading": "Benchmarking & LLM Safety",
+        "tasks": ["Benchmarking", "LLM Safety"]
+      },
+      {
+        "heading": "Machine Translation & Summarization",
+        "tasks": ["Machine Translation", "Summarization"]
+      },
+      {
+        "heading": "Sentiment Analysis",
+        "tasks": ["Sentiment Analysis"]
+      },
+      {
+        "heading": "Offensive Language & Hate Speech",
+        "tasks": ["Offensive Language & Hate Speech"]
+      },
+      {
+        "heading": "Text & News Classification",
+        "tasks": ["Text Classification", "News Classification"]
+      },
+      {
+        "heading": "Named Entity Recognition, Intent & Slot Filling",
+        "tasks": ["Named Entity Recognition", "Intent & Slot Filling"]
+      },
+      {
+        "heading": "Morphology, Syntax & Text Processing",
+        "tasks": ["Dependency Parsing", "Morphology & Text Processing"]
+      },
+      {
+        "heading": "Inference, Similarity & Information Retrieval",
+        "tasks": ["Inference & Semantic Similarity", "Information Retrieval"]
+      },
+      {
+        "heading": "Corpus Linguistics & Language Identification",
+        "tasks": ["Corpus Linguistics", "Language Identification"]
+      },
+      {
+        "heading": "Lexical Resources",
+        "tasks": ["Lexical Resource"]
+      }
+    ],
+    "Speech & Audio": [
+      {
+        "heading": "Automatic Speech Recognition & Text-to-Speech",
+        "tasks": ["Automatic Speech Recognition", "Text-to-Speech"]
+      },
+      {
+        "heading": "Language Identification, Keyword Spotting & Emotion",
+        "tasks": ["Language Identification", "Keyword Spotting", "Speech Emotion Recognition"]
+      },
+      {
+        "heading": "Spoken Language Understanding & Translation",
+        "tasks": ["Intent & Slot Filling", "Question Answering", "Text Classification", "Machine Translation"]
+      },
+      {
+        "heading": "Pronunciation & Audio Lexicons",
+        "tasks": ["Lexical Resource"]
+      }
+    ],
+    "Vision, OCR & Multimodal": [
+      {
+        "heading": "Image Captioning",
+        "tasks": ["Image Captioning"]
+      },
+      {
+        "heading": "Visual Question Answering & Document Retrieval",
+        "tasks": ["Visual Question Answering", "Information Retrieval"]
+      },
+      {
+        "heading": "Multimodal Instruction Tuning & Preference Optimization",
+        "tasks": ["Instruction Tuning", "Preference Optimization"]
+      },
+      {
+        "heading": "Multimodal Benchmarking",
+        "tasks": ["Benchmarking"]
+      },
+      {
+        "heading": "OCR & Handwriting Recognition",
+        "tasks": ["OCR & Handwriting Recognition"]
+      },
+      {
+        "heading": "Object Detection & Sign Language Recognition",
+        "tasks": ["Object Detection", "Sign Language Recognition"]
+      }
+    ]
+  }
+}

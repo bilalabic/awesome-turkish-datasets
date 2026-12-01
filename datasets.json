@@ -9,7 +9,7 @@
   "downloadUrl": "https://huggingface.co/datasets/3nesdeniz/turkish-conversation-prompt-injection/tree/main",
   "size": "44.1 KB",
   "scale": "750 rows",
-  "task": "LLM Safety Classification",
+  "task": "LLM Safety",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -23,7 +23,7 @@
   "downloadUrl": "https://huggingface.co/datasets/turkish-nlp-suite/SentiTurca/tree/main",
   "size": "70.4 MB",
   "scale": "234,345 labeled rows",
-  "task": "Sentiment Analysis; Hate Speech Classification",
+  "task": "Sentiment Analysis; Offensive Language & Hate Speech",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -93,7 +93,7 @@
   "downloadUrl": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz",
   "size": "40.3 MB (all languages)",
   "scale": "16,521 Turkish utterances",
-  "task": "Intent Classification; Slot Filling",
+  "task": "Intent & Slot Filling",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -121,7 +121,7 @@
   "downloadUrl": "",
   "size": "~561 KB (GitHub repo)",
   "scale": "600 texts (300 ironic, 300 non-ironic)",
-  "task": "Irony Detection",
+  "task": "Sentiment Analysis",
   "license": "",
   "access": "Open"
  },
@@ -163,7 +163,7 @@
   "downloadUrl": "",
   "size": "~12.4 MB (GitHub repo)",
   "scale": "260,000 total; 10,000 Turkish questions",
-  "task": "Open-Domain Question Answering",
+  "task": "Question Answering",
   "license": "CC BY-SA 3.0",
   "access": "Open"
  },
@@ -191,7 +191,7 @@
   "downloadUrl": "https://raw.githubusercontent.com/YSKartal/TrClaim19/main/trclaim19_v1_1.csv",
   "size": "~564 KB (GitHub repo)",
   "scale": "2,188 deduplicated annotated tweets in v1.1; 2,287 in v1.0",
-  "task": "Check-Worthy Claim Detection",
+  "task": "Text Classification",
   "license": "",
   "access": "Open"
  },
@@ -233,7 +233,7 @@
   "downloadUrl": "https://huggingface.co/datasets/cambridgeltl/xcopa",
   "size": "53.7 KB (Turkish subset)",
   "scale": "600 Turkish items: 100 validation and 500 test",
-  "task": "Causal Commonsense Reasoning",
+  "task": "Reasoning",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -247,7 +247,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "5,871 Turkish utterances",
-  "task": "Intent Classification; Slot Filling",
+  "task": "Intent & Slot Filling",
   "license": "LDC User Agreement",
   "access": "Paid"
  },
@@ -303,7 +303,7 @@
   "downloadUrl": "https://github.com/ai-ku/TrMor2018/tree/master/TrMor2018",
   "size": "~27.2 MB (GitHub repo)",
   "scale": "34,673 sentences; 460,669 tokens",
-  "task": "Morphological Analysis",
+  "task": "Morphology & Text Processing",
   "license": "MIT",
   "access": "Open"
  },
@@ -331,7 +331,7 @@
   "downloadUrl": "https://dl.fbaipublicfiles.com/XNLI/XNLI-1.0.zip",
   "size": "17.9 MB (all languages)",
   "scale": "112,500 total; 7,500 Turkish pairs",
-  "task": "Natural Language Inference",
+  "task": "Inference & Semantic Similarity",
   "license": "CC BY-NC 4.0",
   "access": "Open"
  },
@@ -373,7 +373,7 @@
   "downloadUrl": "https://cqpweb.tscorpus.com/cqpweb/ts_corpus_ver_2/",
   "size": "",
   "scale": "491 million tokens",
-  "task": "Corpus Query; Language Modeling",
+  "task": "Corpus Linguistics; Language Modeling",
   "license": "",
   "access": "Registration Required"
  },
@@ -429,7 +429,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "4.9 million tokens",
-  "task": "Social Media Analysis",
+  "task": "Corpus Linguistics",
   "license": "",
   "access": "Registration Required"
  },
@@ -443,7 +443,7 @@
   "downloadUrl": "http://www.kemik.yildiz.edu.tr/data/File/75haber.zip",
   "size": "348 KB",
   "scale": "75 news articles across 5 topics",
-  "task": "Text Classification",
+  "task": "News Classification",
   "license": "",
   "access": "Open"
  },
@@ -457,7 +457,7 @@
   "downloadUrl": "https://www.dongnguyen.nl/data.html",
   "size": "",
   "scale": "2,338 posts; 18,030 Turkish tokens",
-  "task": "Language Resource / Modeling",
+  "task": "Language Identification",
   "license": "",
   "access": "Application Required"
  },
@@ -485,7 +485,7 @@
   "downloadUrl": "",
   "size": "3.2 MB",
   "scale": "",
-  "task": "Language Resource / Modeling",
+  "task": "Machine Translation",
   "license": "",
   "access": "Open"
  },
@@ -513,7 +513,7 @@
   "downloadUrl": "https://www.ims.uni-stuttgart.de/documents/team/ozlem/data/LAW16data.tar.gz",
   "size": "184 KB (compressed archive)",
   "scale": "1,029 tweets; 16,992 tokens",
-  "task": "Language Resource / Modeling",
+  "task": "Morphology & Text Processing",
   "license": "",
   "access": "Open"
  },
@@ -597,7 +597,7 @@
   "downloadUrl": "",
   "size": "4.1 MB",
   "scale": "28,808 tweet-reply pairs",
-  "task": "Text Classification",
+  "task": "Offensive Language & Hate Speech",
   "license": "",
   "access": "Open"
  },
@@ -625,7 +625,7 @@
   "downloadUrl": "https://huggingface.co/datasets/alibayram/diyalog-dataset/tree/main",
   "size": "5.6 MB",
   "scale": "1,330 Turkish rows",
-  "task": "Dialogue Generation",
+  "task": "Instruction Tuning",
   "license": "",
   "access": "Open"
  },
@@ -667,7 +667,7 @@
   "downloadUrl": "",
   "size": "557.8 KB",
   "scale": "2,000 annotated tweets",
-  "task": "Text Normalization",
+  "task": "Morphology & Text Processing",
   "license": "",
   "access": "Open"
  },
@@ -681,7 +681,7 @@
   "downloadUrl": "",
   "size": "10.1 KB",
   "scale": "220 sentences (110 ironic)",
-  "task": "Irony Detection",
+  "task": "Sentiment Analysis",
   "license": "",
   "access": "Open"
  },
@@ -751,7 +751,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "",
-  "task": "Language Resource / Modeling",
+  "task": "Lexical Resource",
   "license": "BabelNet Non-Commercial license",
   "access": "Application Required"
  },
@@ -835,7 +835,7 @@
   "downloadUrl": "https://huggingface.co/datasets/bezir/turkish_exam_instructions/tree/main",
   "size": "16.1 MB",
   "scale": "41,377 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Question Answering",
   "license": "",
   "access": "Open"
  },
@@ -863,7 +863,7 @@
   "downloadUrl": "https://huggingface.co/datasets/bugrabilge/Bilge-Turkish-CoT-50K/tree/main",
   "size": "815.2 MB",
   "scale": "50K examples",
-  "task": "Question Answering; Reasoning; Text Generation",
+  "task": "Reasoning; Question Answering",
   "license": "Gemma Terms of Use",
   "access": "Open"
  },
@@ -1003,7 +1003,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "33 children, ages 2;0-4;8",
-  "task": "Language Modeling",
+  "task": "Corpus Linguistics",
   "license": "CC BY-NC-SA 4.0",
   "access": "Registration Required"
  },
@@ -1017,7 +1017,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "1 child, ages 1;4-2;4",
-  "task": "Language Modeling",
+  "task": "Corpus Linguistics",
   "license": "CC BY-NC-SA 4.0",
   "access": "Registration Required"
  },
@@ -1073,7 +1073,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "",
-  "task": "Language Resource / Modeling",
+  "task": "Lexical Resource",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -1087,7 +1087,7 @@
   "downloadUrl": "https://conceptnet.s3.amazonaws.com/downloads/2019/numberbatch/numberbatch-19.08.txt.gz",
   "size": "3.19 GB (all languages)",
   "scale": "51,308 Turkish entries",
-  "task": "Language Resource / Modeling",
+  "task": "Lexical Resource",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -1101,7 +1101,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "450,000+ tokens; 15,053 entries",
-  "task": "Social Media Analysis",
+  "task": "Corpus Linguistics",
   "license": "",
   "access": "Registration Required"
  },
@@ -1115,7 +1115,7 @@
   "downloadUrl": "https://lindat.mff.cuni.cz/repository/server/api/core/bitstreams/779e7458-8881-4537-8f8c-54ac1ce49125/content",
   "size": "29.8 GB",
   "scale": "",
-  "task": "Language Resource / Modeling",
+  "task": "Language Modeling",
   "license": "CC BY-NC-SA 4.0",
   "access": "Open"
  },
@@ -1143,7 +1143,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "168,748 tokens; 123 speakers",
-  "task": "Language Resource / Modeling",
+  "task": "Corpus Linguistics",
   "license": "",
   "access": "Application Required"
  },
@@ -1157,7 +1157,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "7.5+ million tokens",
-  "task": "Social Media Analysis",
+  "task": "Corpus Linguistics",
   "license": "",
   "access": "Registration Required"
  },
@@ -1199,7 +1199,7 @@
   "downloadUrl": "https://huggingface.co/datasets/duxx/distilabel-intel-orca-dpo-pairs-tr/tree/main",
   "size": "9.2 MB",
   "scale": "3,979 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Preference Optimization",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -1325,7 +1325,7 @@
   "downloadUrl": "https://huggingface.co/datasets/umarigan/turkiye_finance_qa/tree/main",
   "size": "82.4 KB",
   "scale": "428 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Question Answering",
   "license": "",
   "access": "Open"
  },
@@ -1381,7 +1381,7 @@
   "downloadUrl": "",
   "size": "24.7 MB",
   "scale": "5,292 users; 100 tweets each",
-  "task": "Language Resource / Modeling",
+  "task": "Text Classification",
   "license": "",
   "access": "Open"
  },
@@ -1535,7 +1535,7 @@
   "downloadUrl": "https://huggingface.co/datasets/selimc/InstructPapers-TR/tree/main",
   "size": "9.9 MB",
   "scale": "11,550 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Question Answering",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -1563,7 +1563,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ituperceptron/turkish-math-186k/tree/main",
   "size": "130.2 MB",
   "scale": "185,937 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "",
   "access": "Open"
  },
@@ -1577,7 +1577,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ituperceptron/turkish_medical_reasoning/tree/main",
   "size": "40.8 MB",
   "scale": "7,208 rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "",
   "access": "Open"
  },
@@ -1619,7 +1619,7 @@
   "downloadUrl": "https://downloads.wortschatz-leipzig.de/corpora/tur-tr_web_2019_1M.tar.gz",
   "size": "219.8 MB (1M-sentence sample)",
   "scale": "1,000,000 Turkish sentences (1M sample)",
-  "task": "Language Resource / Modeling",
+  "task": "Language Modeling",
   "license": "",
   "access": "Open"
  },
@@ -1647,7 +1647,7 @@
   "downloadUrl": "https://github.com/onurgu/linguistic-features-in-turkish-word-representations/releases/download/v1.0/analogy-test-set.zip",
   "size": "127 KB",
   "scale": "15,133 noun and 14,231 verb inflection analogies",
-  "task": "Morphological Analysis",
+  "task": "Morphology & Text Processing",
   "license": "",
   "access": "Open"
  },
@@ -1703,7 +1703,7 @@
   "downloadUrl": "https://docs.google.com/forms/d/1Vje0ZJk2p6JxT2X3m4780c8PuALsjASnCX9T0ZT4fg8/viewform",
   "size": "",
   "scale": "2,000 Turkish-translated sentences",
-  "task": "Language Resource / Modeling",
+  "task": "Machine Translation",
   "license": "CC BY-SA 4.0",
   "access": "Registration Required"
  },
@@ -1745,7 +1745,7 @@
   "downloadUrl": "https://huggingface.co/datasets/erayalp/medium_turkish_math_reasoning/tree/main",
   "size": "311.0 KB",
   "scale": "1,085 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "",
   "access": "Open"
  },
@@ -1773,7 +1773,7 @@
   "downloadUrl": "https://huggingface.co/datasets/Metin/WikiRAG-TR/tree/main",
   "size": "20.7 MB",
   "scale": "5,999 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Question Answering",
   "license": "",
   "access": "Open"
  },
@@ -1801,7 +1801,7 @@
   "downloadUrl": "https://nli-tr.s3.eu-central-1.amazonaws.com/multinli_tr_1.0.zip",
   "size": "75.5 MB (compressed archive)",
   "scale": "412,702 Turkish sentence pairs",
-  "task": "Natural Language Inference",
+  "task": "Inference & Semantic Similarity",
   "license": "",
   "access": "Open"
  },
@@ -1857,7 +1857,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "",
-  "task": "Relation Extraction",
+  "task": "Text Classification",
   "license": "LDC User Agreement for Non-Members",
   "access": "Paid"
  },
@@ -1885,7 +1885,7 @@
   "downloadUrl": "http://www.kemik.yildiz.edu.tr/data/File/1150haber.rar",
   "size": "3.8 MB",
   "scale": "1,150 news articles across 5 categories",
-  "task": "Text Classification",
+  "task": "News Classification",
   "license": "",
   "access": "Open"
  },
@@ -1913,7 +1913,7 @@
   "downloadUrl": "https://huggingface.co/datasets/NovusResearch/gsm8k-Translated-TR/tree/main",
   "size": "5.5 MB",
   "scale": "8,792 rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "MIT",
   "access": "Open"
  },
@@ -1983,7 +1983,7 @@
   "downloadUrl": "https://coltekin.github.io/offensive-turkish/offenseval2020-turkish.zip",
   "size": "2.0 MB (compressed archive)",
   "scale": "35,284 Turkish tweets",
-  "task": "Text Classification",
+  "task": "Offensive Language & Hate Speech",
   "license": "CC BY 2.0",
   "access": "Open"
  },
@@ -1997,7 +1997,7 @@
   "downloadUrl": "https://huggingface.co/datasets/onur48/MetaMathQA-Turkish-corrected/tree/main",
   "size": "308.7 MB",
   "scale": "395,000 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "MIT",
   "access": "Open"
  },
@@ -2039,7 +2039,7 @@
   "downloadUrl": "https://huggingface.co/datasets/selimc/OpenThoughts-TR-18k/tree/main",
   "size": "202.8 MB",
   "scale": "17,657 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "MIT",
   "access": "Open"
  },
@@ -2053,7 +2053,7 @@
   "downloadUrl": "https://huggingface.co/datasets/malhajar/distilabel-intel-orca-dpo-pairs-tr/tree/main",
   "size": "43.5 MB",
   "scale": "9,120 Turkish rows",
-  "task": "Direct Preference Optimization",
+  "task": "Preference Optimization",
   "license": "MIT",
   "access": "Open"
  },
@@ -2067,7 +2067,7 @@
   "downloadUrl": "https://huggingface.co/datasets/malhajar/orca_dpo_pairs-tr/tree/main",
   "size": "16.1 MB",
   "scale": "10,846 Turkish rows",
-  "task": "Direct Preference Optimization",
+  "task": "Preference Optimization",
   "license": "MIT",
   "access": "Open"
  },
@@ -2151,7 +2151,7 @@
   "downloadUrl": "",
   "size": "23.9 GB (all languages)",
   "scale": "",
-  "task": "Language Modeling",
+  "task": "Corpus Linguistics",
   "license": "CC0 1.0",
   "access": "Open"
  },
@@ -2179,7 +2179,7 @@
   "downloadUrl": "https://huggingface.co/datasets/selimc/orpo-dpo-mix-TR-20k/tree/main",
   "size": "70.9 MB",
   "scale": "19,889 Turkish rows",
-  "task": "Direct Preference Optimization",
+  "task": "Preference Optimization",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -2193,7 +2193,7 @@
   "downloadUrl": "https://alt.qcri.org/semeval2016/task5/index.php?id=data-and-tools",
   "size": "",
   "scale": "300 Turkish restaurant reviews; 3,000 Turkish telecom tweets",
-  "task": "Language Resource / Modeling",
+  "task": "Sentiment Analysis",
   "license": "Academic non-commercial (META-SHARE NC-NoReD)",
   "access": "Registration Required"
  },
@@ -2207,7 +2207,7 @@
   "downloadUrl": "http://myweb.sabanciuniv.edu/rdehkharghani/files/2023/12/SentiTurkNet.zip",
   "size": "1.6 MB",
   "scale": "~15,000 synsets",
-  "task": "Language Resource / Modeling",
+  "task": "Lexical Resource",
   "license": "",
   "access": "Open"
  },
@@ -2235,7 +2235,7 @@
   "downloadUrl": "https://nli-tr.s3.eu-central-1.amazonaws.com/snli_tr_1.0.zip",
   "size": "40.3 MB (compressed archive)",
   "scale": "570,152 Turkish sentence pairs",
-  "task": "Natural Language Inference",
+  "task": "Inference & Semantic Similarity",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -2249,7 +2249,7 @@
   "downloadUrl": "",
   "size": "1.5 MB",
   "scale": "8,628 Turkish sentence pairs",
-  "task": "Semantic Textual Similarity",
+  "task": "Inference & Semantic Similarity",
   "license": "",
   "access": "Open"
  },
@@ -2277,7 +2277,7 @@
   "downloadUrl": "http://connective-lex.info/getfile.php?file=TCL.json",
   "size": "76 KB",
   "scale": "113 connectives; 248 orthographic variants",
-  "task": "Language Resource / Modeling",
+  "task": "Lexical Resource",
   "license": "",
   "access": "Open"
  },
@@ -2291,7 +2291,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "500,000-word subcorpus of the METU Turkish Corpus",
-  "task": "Language Resource / Modeling",
+  "task": "Corpus Linguistics",
   "license": "",
   "access": "Application Required"
  },
@@ -2305,7 +2305,7 @@
   "downloadUrl": "http://linguistics.berkeley.edu/~tell/telldata.zip",
   "size": "1.5 MB (compressed archive)",
   "scale": "30,000 Turkish words",
-  "task": "Pronunciation Lexicon",
+  "task": "Lexical Resource",
   "license": "",
   "access": "Open"
  },
@@ -2389,7 +2389,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "22 Turkish texts; 3,719 Turkish tokens",
-  "task": "Language Modeling",
+  "task": "Corpus Linguistics",
   "license": "LDC User Agreement for Non-Members",
   "access": "Paid"
  },
@@ -2417,7 +2417,7 @@
   "downloadUrl": "https://huggingface.co/datasets/alibayram/turkish_mmlu/tree/main",
   "size": "52.4 MB",
   "scale": "279,302 rows",
-  "task": "Multiple-Choice Question Answering",
+  "task": "Benchmarking",
   "license": "",
   "access": "Gated"
  },
@@ -2445,7 +2445,7 @@
   "downloadUrl": "https://huggingface.co/datasets/turkish-nlp-suite/turkish-morph-analysis/tree/main",
   "size": "17.0 MB",
   "scale": "210,972 Turkish rows",
-  "task": "Morphological Analysis",
+  "task": "Morphology & Text Processing",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -2473,7 +2473,7 @@
   "downloadUrl": "https://github.com/alisafaya/mukayese/releases/download/v0.0.1/mukayese-datasets.tar.gz",
   "size": "",
   "scale": "40,000 sentences; 456,000 words",
-  "task": "Sentence Segmentation",
+  "task": "Morphology & Text Processing",
   "license": "",
   "access": "Open"
  },
@@ -2487,7 +2487,7 @@
   "downloadUrl": "https://github.com/alisafaya/mukayese/releases/download/v0.0.1/mukayese-datasets.tar.gz",
   "size": "",
   "scale": "10,000 word pairs",
-  "task": "Spelling Correction",
+  "task": "Morphology & Text Processing",
   "license": "",
   "access": "Open"
  },
@@ -2529,7 +2529,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "1,048,132 tokens from 6,234 scientific abstracts",
-  "task": "Part-of-Speech Tagging",
+  "task": "Morphology & Text Processing",
   "license": "",
   "access": "Registration Required"
  },
@@ -2543,7 +2543,7 @@
   "downloadUrl": "",
   "size": "5.52 MB",
   "scale": "4,900 Turkish news documents (7 categories x 700 each)",
-  "task": "Text Classification",
+  "task": "News Classification",
   "license": "",
   "access": "Open"
  },
@@ -2557,7 +2557,7 @@
   "downloadUrl": "",
   "size": "232 KB",
   "scale": "1,002 Turkish sentence pairs",
-  "task": "Semantic Textual Similarity",
+  "task": "Inference & Semantic Similarity",
   "license": "",
   "access": "Open"
  },
@@ -2571,7 +2571,7 @@
   "downloadUrl": "",
   "size": "~14 KB (GitHub repo)",
   "scale": "698 blacklisted words and phrases",
-  "task": "Content Moderation",
+  "task": "Offensive Language & Hate Speech",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -2585,7 +2585,7 @@
   "downloadUrl": "https://huggingface.co/datasets/Toygar/turkish-offensive-language-detection/tree/main",
   "size": "7.2 MB",
   "scale": "53,005 labeled tweets",
-  "task": "Text Classification",
+  "task": "Offensive Language & Hate Speech",
   "license": "",
   "access": "Open"
  },
@@ -2627,7 +2627,7 @@
   "downloadUrl": "",
   "size": "~1.7 MB (GitHub repo)",
   "scale": "5,432 sentences",
-  "task": "Intent and Slot Classification",
+  "task": "Intent & Slot Filling",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -2655,7 +2655,7 @@
   "downloadUrl": "https://huggingface.co/datasets/turkish-nlp-suite/TurkishHateMap/tree/main",
   "size": "27.1 MB",
   "scale": "52,175 Turkish rows",
-  "task": "Text Classification",
+  "task": "Offensive Language & Hate Speech",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -2669,7 +2669,7 @@
   "downloadUrl": "https://huggingface.co/datasets/AliBugra/TURSpider/tree/main",
   "size": "2.1 MB",
   "scale": "8,659 training pairs; 1,034 development pairs",
-  "task": "Text-to-SQL",
+  "task": "Code Generation",
   "license": "",
   "access": "Open"
  },
@@ -2697,7 +2697,7 @@
   "downloadUrl": "https://huggingface.co/datasets/nisancoskun/turkish_general_knowledge_qa/tree/main",
   "size": "460.7 KB",
   "scale": "1,000 question-answer pairs",
-  "task": "Instruction Tuning",
+  "task": "Question Answering",
   "license": "MIT",
   "access": "Open"
  },
@@ -2711,7 +2711,7 @@
   "downloadUrl": "https://huggingface.co/datasets/umutphp/masallar/tree/main",
   "size": "7.7 MB",
   "scale": "1,528 Turkish rows",
-  "task": "",
+  "task": "Corpus Linguistics",
   "license": "MIT",
   "access": "Open"
  },
@@ -2725,7 +2725,7 @@
   "downloadUrl": "https://huggingface.co/datasets/OnerAYTAS/Turkish_prompt_injection_jailbreak_dataset/tree/main",
   "size": "27.3 MB",
   "scale": "approximately 20,500 Turkish prompts",
-  "task": "Benchmarking",
+  "task": "LLM Safety",
   "license": "",
   "access": "Open"
  },
@@ -2739,7 +2739,7 @@
   "downloadUrl": "https://huggingface.co/datasets/sixfingerdev/turkish-qa-multi-dialog-dataset/tree/main",
   "size": "7.5 MB",
   "scale": "~19,000 QA examples; ~2,000 dialogue sequences",
-  "task": "Question Answering; Dialogue Generation",
+  "task": "Question Answering; Instruction Tuning",
   "license": "",
   "access": "Open"
  },
@@ -2753,7 +2753,7 @@
   "downloadUrl": "https://huggingface.co/datasets/emre/ct_tree_of_thought_turkish/tree/main",
   "size": "28.8 MB",
   "scale": "639 Turkish rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "",
   "access": "Open"
  },
@@ -2795,7 +2795,7 @@
   "downloadUrl": "http://hdl.handle.net/11234/1-3247",
   "size": "68.4 MB (all languages)",
   "scale": "7,774 Turkish lexemes; 5,837 relations",
-  "task": "Morphological Analysis",
+  "task": "Morphology & Text Processing",
   "license": "CC BY-SA 3.0",
   "access": "Open"
  },
@@ -2823,7 +2823,7 @@
   "downloadUrl": "https://github.com/unimorph/tur",
   "size": "31.6 MB",
   "scale": "570,420 forms; 3,577 lemmas",
-  "task": "Language Resource / Modeling",
+  "task": "Morphology & Text Processing",
   "license": "CC BY-SA 3.0",
   "access": "Open"
  },
@@ -2893,7 +2893,7 @@
   "downloadUrl": "",
   "size": "419 KB (Turkish subset)",
   "scale": "12,321 broad; 2,784 narrow pronunciation pairs",
-  "task": "Pronunciation Lexicon",
+  "task": "Lexical Resource",
   "license": "",
   "access": "Open"
  },
@@ -2935,7 +2935,7 @@
   "downloadUrl": "https://huggingface.co/datasets/AIM-Intelligence/XL-SafetyBench/tree/main",
   "size": "14.6 MB",
   "scale": "550 Turkish rows",
-  "task": "Benchmarking",
+  "task": "LLM Safety",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -2949,7 +2949,7 @@
   "downloadUrl": "",
   "size": "278 KB (Turkish subset)",
   "scale": "500 test; 300 validation sentences",
-  "task": "Intent Classification; Slot Filling",
+  "task": "Intent & Slot Filling",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -2963,7 +2963,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ytu-ce-cosmos/gsm8k_tr/tree/main",
   "size": "5.0 MB",
   "scale": "8,792 rows",
-  "task": "Instruction Tuning",
+  "task": "Reasoning",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -2977,7 +2977,7 @@
   "downloadUrl": "",
   "size": "16.4 MB (all languages)",
   "scale": "100,000 Turkish tweets (v1); 60,310 (v2)",
-  "task": "Text Classification",
+  "task": "Offensive Language & Hate Speech",
   "license": "CC BY-NC-SA 4.0",
   "access": "Open"
  },
@@ -3005,7 +3005,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ytu-ce-cosmos/guardrail-tr/tree/main",
   "size": "106.3 MB",
   "scale": "405,270 prompts",
-  "task": "LLM Safety Classification",
+  "task": "LLM Safety",
   "license": "",
   "access": "Open"
  },
@@ -3047,7 +3047,7 @@
   "downloadUrl": "https://huggingface.co/datasets/tugrulbayrak/Syn-TurnTurk/tree/main",
   "size": "2.4 MB",
   "scale": "1,625 dialogues",
-  "task": "Dialogue Generation",
+  "task": "Instruction Tuning",
   "license": "",
   "access": "Open"
  },
@@ -3173,7 +3173,7 @@
   "downloadUrl": "https://huggingface.co/datasets/jafarisbarov/TUMLU-mini/tree/main",
   "size": "262.3 KB (Turkish subset)",
   "scale": "945 Turkish rows",
-  "task": "Multiple-Choice Question Answering",
+  "task": "Benchmarking",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -3215,7 +3215,7 @@
   "downloadUrl": "https://huggingface.co/datasets/CohereLabs/include-base-44/tree/main",
   "size": "149.9 KB (Turkish subset)",
   "scale": "568 Turkish rows",
-  "task": "Multiple-Choice Question Answering",
+  "task": "Benchmarking",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -3271,7 +3271,7 @@
   "downloadUrl": "https://huggingface.co/datasets/facebook/belebele/tree/main",
   "size": "1.1 MB (Turkish subset)",
   "scale": "900 Turkish rows",
-  "task": "Multiple-Choice Question Answering",
+  "task": "Question Answering",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -3453,7 +3453,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "~213 hours",
-  "task": "Automatic Speech Recognition; Keyword Search",
+  "task": "Automatic Speech Recognition; Keyword Spotting",
   "license": "IARPA Babel Turkish Agreement (Non-Member)",
   "access": "Paid"
  },
@@ -3537,7 +3537,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "6,491 Turkish pronunciation entries",
-  "task": "Pronunciation Lexicon",
+  "task": "Lexical Resource",
   "license": "ELRA VAR",
   "access": "Paid"
  },
@@ -3551,7 +3551,7 @@
   "downloadUrl": "https://huggingface.co/datasets/Codyfederer/tr-combined/tree/main",
   "size": "85.2 GB",
   "scale": "221,531 segments; 2,158 speakers",
-  "task": "Speech / Audio",
+  "task": "Automatic Speech Recognition; Text-to-Speech",
   "license": "CC BY 4.0",
   "access": "Gated"
  },
@@ -3593,7 +3593,7 @@
   "downloadUrl": "https://dl.fbaipublicfiles.com/covost/covost_v2.tr_en.tsv.tar.gz",
   "size": "281 KB (tr-en translations)",
   "scale": "12,365 Turkish-to-English translations",
-  "task": "Language Resource / Modeling",
+  "task": "Machine Translation",
   "license": "CC0 1.0",
   "access": "Open"
  },
@@ -3621,7 +3621,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "31,330 entries / 31,087 Turkish words",
-  "task": "Pronunciation Lexicon",
+  "task": "Lexical Resource",
   "license": "ELRA END USER / ELRA VAR",
   "access": "Paid"
  },
@@ -3649,7 +3649,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ysdede/khanacademy-turkish-math/tree/main",
   "size": "1.8 GB",
   "scale": "42,836 rows",
-  "task": "Speech / Audio",
+  "task": "Automatic Speech Recognition",
   "license": "",
   "access": "Open"
  },
@@ -3719,7 +3719,7 @@
   "downloadUrl": "https://huggingface.co/datasets/facebook/2M-Belebele/tree/main/data/lang=tur_Latn",
   "size": "5.47 GB (Turkish subset)",
   "scale": "300 Turkish rows",
-  "task": "Multiple-Choice Question Answering",
+  "task": "Question Answering",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -3733,7 +3733,7 @@
   "downloadUrl": "https://huggingface.co/datasets/WueNLP/belebele-fleurs/tree/main/data/tur_Latn",
   "size": "2.02 GB (Turkish subset)",
   "scale": "706 Turkish rows",
-  "task": "Multiple-Choice Question Answering",
+  "task": "Question Answering",
   "license": "CC BY-SA 4.0",
   "access": "Open"
  },
@@ -3747,7 +3747,7 @@
   "downloadUrl": "https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE/tree/main/tr-TR",
   "size": "720.9 MB (Turkish subset)",
   "scale": "2,148 Turkish clips; 2.3 hours",
-  "task": "Intent and Slot Classification; Automatic Speech Recognition",
+  "task": "Intent & Slot Filling; Automatic Speech Recognition",
   "license": "CC BY-NC-SA 4.0",
   "access": "Open"
  },
@@ -3789,7 +3789,7 @@
   "downloadUrl": "https://huggingface.co/datasets/MLCommons/ml_spoken_words/tree/main",
   "size": "1.27 GB (Turkish subset)",
   "scale": "75,097 keyword clips; 29 hours",
-  "task": "Keyword Search",
+  "task": "Keyword Spotting",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -3803,7 +3803,7 @@
   "downloadUrl": "",
   "size": "~265.7 MB (GitHub repo)",
   "scale": "1,735 recordings; 82 words; 4 emotions",
-  "task": "Speech / Audio",
+  "task": "Speech Emotion Recognition",
   "license": "",
   "access": "Open"
  },
@@ -3817,7 +3817,7 @@
   "downloadUrl": "https://huggingface.co/datasets/Berkesule/Turkish-Visual-Reasoning-Dataset/tree/main",
   "size": "146.6 MB",
   "scale": "3,775 rows",
-  "task": "Visual Reasoning",
+  "task": "Benchmarking",
   "license": "",
   "access": "Open"
  },
@@ -3831,7 +3831,7 @@
   "downloadUrl": "",
   "size": "75.6 GB",
   "scale": "12M+ synthetic scene-text images",
-  "task": "Scene Text Recognition",
+  "task": "OCR & Handwriting Recognition",
   "license": "CC BY-NC 4.0",
   "access": "Open"
  },
@@ -3845,7 +3845,7 @@
   "downloadUrl": "",
   "size": "167 MB",
   "scale": "",
-  "task": "Scene Text Recognition",
+  "task": "OCR & Handwriting Recognition",
   "license": "CC BY-NC 4.0",
   "access": "Open"
  },
@@ -3859,7 +3859,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "2,000+ images",
-  "task": "OCR",
+  "task": "OCR & Handwriting Recognition",
   "license": "FutureBeeAI AI Data License Agreement",
   "access": "Paid"
  },
@@ -3873,7 +3873,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "2,000+ images",
-  "task": "OCR",
+  "task": "OCR & Handwriting Recognition",
   "license": "FutureBeeAI AI Data License Agreement",
   "access": "Paid"
  },
@@ -3887,7 +3887,7 @@
   "downloadUrl": "https://chalearnlap.cvc.uab.es/dataset/40/description/",
   "size": "",
   "scale": "36,302 videos; 226 signs; 43 signers",
-  "task": "Isolated Sign Language Recognition",
+  "task": "Sign Language Recognition",
   "license": "Research use only",
   "access": "Registration Required"
  },
@@ -3901,7 +3901,7 @@
   "downloadUrl": "",
   "size": "",
   "scale": "22,542 videos; 744 signs; ~19 hours",
-  "task": "Isolated Sign Language Recognition",
+  "task": "Sign Language Recognition",
   "license": "Research use only",
   "access": "Application Required"
  },
@@ -3915,7 +3915,7 @@
   "downloadUrl": "https://huggingface.co/datasets/99eren99/LLaVA1.5-Data-Turkish/tree/main",
   "size": "1.0 GB",
   "scale": "",
-  "task": "Vision-Language",
+  "task": "Instruction Tuning",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -3929,7 +3929,7 @@
   "downloadUrl": "https://huggingface.co/datasets/OttomanNLP/Akis-Ottoman-Dataset/tree/main",
   "size": "583.0 MB",
   "scale": "8,036 line images",
-  "task": "Ottoman Turkish Handwriting Recognition",
+  "task": "OCR & Handwriting Recognition",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -3943,7 +3943,7 @@
   "downloadUrl": "https://huggingface.co/datasets/OttomanNLP/CHURRO-Ottoman-Turkish-Subset/tree/main",
   "size": "550.1 MB",
   "scale": "237 images",
-  "task": "Ottoman Turkish Handwriting Recognition",
+  "task": "OCR & Handwriting Recognition",
   "license": "",
   "access": "Open"
  },
@@ -3957,7 +3957,7 @@
   "downloadUrl": "https://huggingface.co/datasets/CohereLabs/AyaVisionBench/tree/main",
   "size": "58.1 MB",
   "scale": "135 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Benchmarking",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -3971,7 +3971,7 @@
   "downloadUrl": "https://huggingface.co/datasets/CohereLabs/m-WildVision/tree/main",
   "size": "134.8 MB",
   "scale": "500 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Benchmarking",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -3985,7 +3985,7 @@
   "downloadUrl": "https://huggingface.co/datasets/atasoglu/flickr30k-turkish/tree/main",
   "size": "4.3 GB",
   "scale": "31,014 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -3999,7 +3999,7 @@
   "downloadUrl": "https://vision.cs.hacettepe.edu.tr/files/ff1082bf8f613d4a67e4c89a697288e6.zip",
   "size": "0.95 MB (compressed archive)",
   "scale": "16,037 Turkish captions for 8,000 images",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -4013,7 +4013,7 @@
   "downloadUrl": "https://huggingface.co/datasets/atasoglu/flickr8k-turkish-detailed-captions/tree/main",
   "size": "1.1 GB",
   "scale": "8,000 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "CC0 1.0",
   "access": "Open"
  },
@@ -4027,7 +4027,7 @@
   "downloadUrl": "https://huggingface.co/datasets/atasoglu/flickr8k-turkish-mt/tree/main",
   "size": "1.1 GB",
   "scale": "8,000 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -4041,7 +4041,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ituperceptron/image-captioning-turkish/tree/main",
   "size": "63.8 GB",
   "scale": "1,046,234 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -4055,7 +4055,7 @@
   "downloadUrl": "https://huggingface.co/datasets/kesimeg/MMStar_tr/tree/main",
   "size": "42.2 MB",
   "scale": "1,500 Turkish rows",
-  "task": "Multimodal Benchmarking",
+  "task": "Benchmarking",
   "license": "",
   "access": "Open"
  },
@@ -4069,7 +4069,7 @@
   "downloadUrl": "https://huggingface.co/datasets/visheratin/laion-coco-nllb/tree/main",
   "size": "10.4 GB",
   "scale": "893,884 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "CC BY-NC 4.0",
   "access": "Open"
  },
@@ -4083,7 +4083,7 @@
   "downloadUrl": "https://huggingface.co/datasets/mcemilg/laion2B-multi-turkish-subset/tree/main",
   "size": "4.7 GB",
   "scale": "34,638,627 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -4097,7 +4097,7 @@
   "downloadUrl": "https://huggingface.co/datasets/berhaan/pisc-tr/tree/main",
   "size": "146.8 MB",
   "scale": "948 rows",
-  "task": "Vision-Language",
+  "task": "Visual Question Answering",
   "license": "Apache-2.0",
   "access": "Open"
  },
@@ -4111,7 +4111,7 @@
   "downloadUrl": "https://huggingface.co/datasets/MBZUAI/ALM-Bench/tree/main",
   "size": "2.13 GB (all languages)",
   "scale": "22,763 total; 305 Turkish",
-  "task": "Vision-Language",
+  "task": "Benchmarking",
   "license": "CC BY-NC 4.0",
   "access": "Open"
  },
@@ -4125,7 +4125,7 @@
   "downloadUrl": "https://huggingface.co/datasets/metu-yks/yksbench/tree/main",
   "size": "214.9 MB",
   "scale": "2,047 rows",
-  "task": "Multimodal Benchmarking",
+  "task": "Benchmarking",
   "license": "",
   "access": "Open"
  },
@@ -4139,7 +4139,7 @@
   "downloadUrl": "https://huggingface.co/datasets/muhammetfatihaktug/bilim_teknik_mini_colpali/tree/main",
   "size": "486.4 MB",
   "scale": "4,504 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Information Retrieval",
   "license": "MIT",
   "access": "Open"
  },
@@ -4153,7 +4153,7 @@
   "downloadUrl": "https://huggingface.co/datasets/nezahatkorkmaz/Turkish-medical-visual-question-answering-LLaVa-dataset/tree/main",
   "size": "17.9 MB",
   "scale": "314 images; 3,515 Turkish QA pairs",
-  "task": "Vision-Language",
+  "task": "Visual Question Answering",
   "license": "MIT",
   "access": "Open"
  },
@@ -4167,7 +4167,7 @@
   "downloadUrl": "https://huggingface.co/datasets/nezahatkorkmaz/unsloth-pmc-vqa-tr/tree/main",
   "size": "244.6 MB",
   "scale": "186,033 rows",
-  "task": "Vision-Language",
+  "task": "Visual Question Answering",
   "license": "",
   "access": "Open"
  },
@@ -4181,7 +4181,7 @@
   "downloadUrl": "https://huggingface.co/datasets/OttomanNLP/OpenITI-MAKHZAN-Ottoman-Lines/tree/main",
   "size": "566.1 MB",
   "scale": "3,654 line images",
-  "task": "Ottoman Turkish Handwriting Recognition",
+  "task": "OCR & Handwriting Recognition",
   "license": "CC BY-NC-SA 4.0",
   "access": "Open"
  },
@@ -4195,7 +4195,7 @@
   "downloadUrl": "https://huggingface.co/datasets/dijitaltarimkutuphanesi/OsmanlicaEkmekveNisastaKitabi/tree/main",
   "size": "3.5 MB",
   "scale": "16 page images",
-  "task": "OCR",
+  "task": "OCR & Handwriting Recognition",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -4209,7 +4209,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ozertuu/image-dataset/tree/main",
   "size": "856.3 MB",
   "scale": "26,002 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -4223,7 +4223,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ozertuu/turkish-image-description-datasetV2/tree/main",
   "size": "815.6 MB",
   "scale": "19,610 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -4237,7 +4237,7 @@
   "downloadUrl": "https://huggingface.co/datasets/neulab/PangeaInstruct/tree/main",
   "size": "789.4 GB",
   "scale": "",
-  "task": "Vision-Language",
+  "task": "Instruction Tuning",
   "license": "",
   "access": "Open"
  },
@@ -4251,7 +4251,7 @@
   "downloadUrl": "https://huggingface.co/datasets/umarigan/PD12M-Turkish/tree/main",
   "size": "3.6 GB",
   "scale": "12,249,454 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "CDLA-Permissive-2.0",
   "access": "Open"
  },
@@ -4265,7 +4265,7 @@
   "downloadUrl": "https://huggingface.co/datasets/selimc/tr-textbook-ColPali/tree/main",
   "size": "269.4 MB",
   "scale": "2,999 rows",
-  "task": "Vision-Language",
+  "task": "Information Retrieval",
   "license": "",
   "access": "Open"
  },
@@ -4279,7 +4279,7 @@
   "downloadUrl": "https://huggingface.co/datasets/TFLai/VisIT-Bench-tr/tree/main",
   "size": "335.4 MB",
   "scale": "574 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Benchmarking",
   "license": "",
   "access": "Open"
  },
@@ -4293,7 +4293,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ucsahin/TR-VLM-DPO-Dataset/tree/main",
   "size": "1.4 GB",
   "scale": "10,000 image-question examples",
-  "task": "Direct Preference Optimization",
+  "task": "Preference Optimization",
   "license": "",
   "access": "Open"
  },
@@ -4307,7 +4307,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ytu-ce-cosmos/tubitak-science-olympiad-tr/tree/main",
   "size": "528.9 MB",
   "scale": "2,698 Turkish rows",
-  "task": "Multimodal Benchmarking",
+  "task": "Benchmarking",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -4321,7 +4321,7 @@
   "downloadUrl": "https://huggingface.co/datasets/umarigan/turkish_clip_dataset_with_text_embeddings/tree/main",
   "size": "30.1 GB",
   "scale": "410,017 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -4335,7 +4335,7 @@
   "downloadUrl": "https://huggingface.co/datasets/emredeveloper/turkish-ocr/tree/main",
   "size": "409.7 MB",
   "scale": "1,388 images; 1,000 documented transcriptions",
-  "task": "OCR",
+  "task": "OCR & Handwriting Recognition",
   "license": "MIT",
   "access": "Open"
  },
@@ -4349,7 +4349,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ucsahin/Turkish-VLM-Mix-Benchmark/tree/main",
   "size": "4.43 GB",
   "scale": "35,288 rows",
-  "task": "Vision-Language Benchmarking",
+  "task": "Benchmarking",
   "license": "",
   "access": "Open"
  },
@@ -4363,7 +4363,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ytu-ce-cosmos/Turkish-LLaVA-Pretrain/tree/main",
   "size": "13.2 GB",
   "scale": "595,375 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Instruction Tuning",
   "license": "MIT",
   "access": "Open"
  },
@@ -4377,7 +4377,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ucsahin/COCO-OD-TR-Single-Objects-v2/tree/main",
   "size": "23.2 GB",
   "scale": "153,128 Turkish rows",
-  "task": "Vision-Language",
+  "task": "Object Detection",
   "license": "",
   "access": "Open"
  },
@@ -4391,7 +4391,7 @@
   "downloadUrl": "https://huggingface.co/datasets/umarigan/PD12M-Turkish-Images-cleaned_37k/tree/main",
   "size": "92.2 GB",
   "scale": "37,711 rows",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -4405,7 +4405,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ytu-ce-cosmos/turkce-kitap/tree/main",
   "size": "120.2 MB",
   "scale": "108,355 rows",
-  "task": "OCR",
+  "task": "OCR & Handwriting Recognition",
   "license": "",
   "access": "Open"
  },
@@ -4419,7 +4419,7 @@
   "downloadUrl": "https://huggingface.co/datasets/ytu-ce-cosmos/Turkish-LLaVA-Finetune/tree/main",
   "size": "996.5 MB",
   "scale": "522,611 rows",
-  "task": "Vision-Language",
+  "task": "Instruction Tuning",
   "license": "",
   "access": "Open"
  },
@@ -4433,7 +4433,7 @@
   "downloadUrl": "https://huggingface.co/datasets/Ethosoft/TR-DocVQA-Synth/tree/main",
   "size": "5.15 GB",
   "scale": "15,000 document images; 235,000 question-answer pairs",
-  "task": "Vision-Language",
+  "task": "Visual Question Answering",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -4447,7 +4447,7 @@
   "downloadUrl": "https://huggingface.co/datasets/WueNLP/mvl-sib/tree/main/data",
   "size": "203.7 MB (all languages)",
   "scale": "1,004 Turkish sentences",
-  "task": "Multimodal Benchmarking",
+  "task": "Benchmarking",
   "license": "",
   "access": "Open"
  },
@@ -4461,7 +4461,7 @@
   "downloadUrl": "",
   "size": "333.1 MB (all languages)",
   "scale": "3,600 images; 7,233 Turkish captions",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "CC BY 4.0",
   "access": "Open"
  },
@@ -4475,7 +4475,7 @@
   "downloadUrl": "https://dataverse.scholarsportal.info/dataset.xhtml?persistentId=doi:10.5683/SP3/42VZ4P",
   "size": "2.47 GB (all languages)",
   "scale": "1,180 Turkish statements",
-  "task": "Visual Reasoning",
+  "task": "Benchmarking",
   "license": "",
   "access": "Open"
  },
@@ -4489,7 +4489,7 @@
   "downloadUrl": "https://hucvl.github.io/MSVD-Turkish/en_tr.lc.nopunc.tsv.zip",
   "size": "26.0 MB (compressed archive)",
   "scale": "1,970 videos; 77,592 Turkish captions",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "",
   "access": "Open"
  },
@@ -4503,7 +4503,7 @@
   "downloadUrl": "https://github.com/adobe-research/Cross-lingual-Test-Dataset-XTD10/blob/main/XTD10/test_1kcaptions_tr.txt",
   "size": "71.8 KB (Turkish subset)",
   "scale": "1,000 Turkish captions",
-  "task": "Vision-Language",
+  "task": "Image Captioning",
   "license": "Adobe Research License",
   "access": "Open"
  },
@@ -4517,7 +4517,7 @@
   "downloadUrl": "",
   "size": "39.7 MB (Turkish subset)",
   "scale": "20,000 Turkish special-character images",
-  "task": "OCR",
+  "task": "OCR & Handwriting Recognition",
   "license": "",
   "access": "Open"
  },
@@ -4531,7 +4531,7 @@
   "downloadUrl": "https://huggingface.co/datasets/OsmanCan/turkphish-v2/tree/main",
   "size": "2.2 MB",
   "scale": "2,653 e-mails",
-  "task": "Text Classification; Phishing Detection",
+  "task": "Text Classification",
   "license": "CC BY 4.0",
   "access": "Open"
  }
