@@ -27,6 +27,9 @@
     "Text-to-Speech",
     "Keyword Spotting",
     "Speech Emotion Recognition",
+    "Voice Activity Detection",
+    "Speaker Verification",
+    "Audio Captioning",
     "Image Captioning",
     "Visual Question Answering",
     "Object Detection",
@@ -96,6 +99,14 @@
       {
         "heading": "Language Identification, Keyword Spotting & Emotion",
         "tasks": ["Language Identification", "Keyword Spotting", "Speech Emotion Recognition"]
+      },
+      {
+        "heading": "Voice Activity Detection & Speaker Verification",
+        "tasks": ["Voice Activity Detection", "Speaker Verification"]
+      },
+      {
+        "heading": "Audio Captioning",
+        "tasks": ["Audio Captioning"]
       },
       {
         "heading": "Spoken Language Understanding & Translation",
