@@ -17,9 +17,7 @@ Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/
 
 ## Contents
 
-- [Text, NLP & LLM](#text-nlp--llm) ({{count:Text, NLP & LLM}})
-- [Speech & Audio](#speech--audio) ({{count:Speech & Audio}})
-- [Vision, OCR & Multimodal](#vision-ocr--multimodal) ({{count:Vision, OCR & Multimodal}})
+{{toc}}
 
 Within each section, entries are grouped by primary task and sorted newest first. Each entry reads **name** — description, then `release date · scale · size · task · licence · access`. A fact that is missing could not be verified. [How to read an entry](#how-to-read-an-entry) explains the rest.
 

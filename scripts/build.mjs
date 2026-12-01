@@ -67,6 +67,33 @@ export function groupSection(category, list, taskGroups = loadTaskGroups()) {
     .map(b => ({ heading: b.heading, entries: sortSection(b.entries) }));
 }
 
+// Matches GitHub Markdown heading anchor generation (html-pipeline / github-slugger).
+export function githubAnchor(heading) {
+  return String(heading)
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+    .replace(/ /g, '-');
+}
+
+export function renderToc(data, taskGroups = loadTaskGroups()) {
+  const seen = new Map();
+  const anchorFor = heading => {
+    const base = githubAnchor(heading);
+    const n = seen.get(base) || 0;
+    seen.set(base, n + 1);
+    return n === 0 ? base : `${base}-${n}`;
+  };
+  return CATEGORIES.map(category => {
+    const list = data.filter(e => e.category === category);
+    const groups = groupSection(category, list, taskGroups);
+    return [
+      `- [${category}](#${anchorFor(category)}) (${list.length})`,
+      ...groups.map(g => `  - [${g.heading}](#${anchorFor(g.heading)}) (${g.entries.length})`)
+    ].join('\n');
+  }).join('\n');
+}
+
 export function renderSection(category, data, taskGroups = loadTaskGroups()) {
   return groupSection(category, data.filter(e => e.category === category), taskGroups)
     .map(g => `### ${g.heading}\n\n${g.entries.map(entryText).join('\n')}`)
@@ -75,7 +102,8 @@ export function renderSection(category, data, taskGroups = loadTaskGroups()) {
 
 export function renderReadme(template, data, taskGroups = loadTaskGroups()) {
   return template.replace(/\r\n/g, '\n').replace(/\{\{(\w+)(?::([^}]*))?\}\}/g, (_, kind, arg) => {
-    if (kind === 'total') return String(data.length);
+    if (kind === 'total' && arg === undefined) return String(data.length);
+    if (kind === 'toc' && arg === undefined) return renderToc(data, taskGroups);
     if (kind === 'count' && CATEGORIES.includes(arg)) return String(data.filter(e => e.category === arg).length);
     if (kind === 'entries' && CATEGORIES.includes(arg)) return renderSection(arg, data, taskGroups);
     throw new Error(`Unknown placeholder: ${_}`);

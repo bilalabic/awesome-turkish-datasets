@@ -1002,6 +1002,7 @@
         <div class="menu-panel">
           <button type="button" class="menu-item" id="downloadViewCsv" disabled>Current view as CSV</button>
           <button type="button" class="menu-item" id="downloadViewJson" disabled>Current view as JSON</button>
+          <a class="menu-item" href="./datasets.csv" download>Full catalog as CSV</a>
           <a class="menu-item" href="./datasets.json" download>Full catalog as JSON</a>
         </div>
       </details>
@@ -1491,15 +1492,22 @@
       function populateFilters() {
         const categories = [...new Set(state.datasets.map(d => d.category).filter(value => value && value !== '—'))].sort((a, b) => a.localeCompare(b, 'en'));
         const rank = value => (ACCESS_ORDER.includes(value) ? ACCESS_ORDER.indexOf(value) : ACCESS_ORDER.length);
-        const accessTypes = [...new Set(state.datasets.map(d => d.access).filter(value => value && value !== '—'))]
+        const accessCounts = new Map();
+        state.datasets.forEach(d => {
+          if (d.access && d.access !== '—') accessCounts.set(d.access, (accessCounts.get(d.access) || 0) + 1);
+        });
+        const accessTypes = [...accessCounts.keys()]
           .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, 'en'));
-        const tasks = [...new Set(
-          state.datasets.flatMap(d => d.task.split(';').map(task => task.trim()).filter(task => task && task !== '—'))
-        )].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+        const taskCounts = new Map();
+        state.datasets.forEach(d => {
+          const seen = new Set(d.task.split(';').map(task => task.trim()).filter(task => task && task !== '—'));
+          seen.forEach(task => taskCounts.set(task, (taskCounts.get(task) || 0) + 1));
+        });
+        const tasks = [...taskCounts.keys()].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 
         addOptions(els.category, categories);
-        addOptions(els.access, accessTypes);
-        addOptions(els.task, tasks);
+        addOptions(els.access, accessTypes, value => `${value} (${accessCounts.get(value)})`);
+        addOptions(els.task, tasks, value => `${value} (${taskCounts.get(value)})`);
 
         // most common licences first; entries with none go last as "Not stated"
         const licenseCounts = new Map();

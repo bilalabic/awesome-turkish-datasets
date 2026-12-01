@@ -55,13 +55,14 @@ if (!Array.isArray(data)) {
   process.exit(2);
 }
 
+let slugify;
 let assignSlugs;
 try {
   const templateHtml = readFileSync(join(root, '_web', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
   const slugSource = templateHtml.match(/\/\/ slug:start\n([\s\S]*?)\/\/ slug:end/);
   if (!slugSource) throw new Error('slug:start / slug:end markers not found');
-  ({ assignSlugs } = vm.runInNewContext(
-    `(() => {\n${slugSource[1]}\nreturn { assignSlugs };\n})()`,
+  ({ slugify, assignSlugs } = vm.runInNewContext(
+    `(() => {\n${slugSource[1]}\nreturn { slugify, assignSlugs };\n})()`,
     Object.create(null),
     { filename: '_web/index.html#slug' }
   ));
@@ -72,6 +73,22 @@ try {
 
 const expectedSlugs = assignSlugs(data.map(e => e.dataset));
 const entryBySlug = new Map(expectedSlugs.map((slug, i) => [slug, data[i]]));
+const taskLabels = e => (e.task || '').split(';').map(t => t.trim()).filter(t => t && t !== '—');
+function slugCountsOf(values) {
+  const counts = new Map();
+  for (const value of new Set(values.filter(Boolean))) {
+    const slug = slugify(value);
+    counts.set(slug, (counts.get(slug) || 0) + 1);
+  }
+  return counts;
+}
+const filterParam = (counts, value) => {
+  const slug = slugify(value);
+  return counts.get(slug) === 1 ? slug : value;
+};
+const categorySlugCounts = slugCountsOf(data.map(e => e.category));
+const taskSlugCounts = slugCountsOf(data.flatMap(taskLabels));
+const licenseSlugCounts = slugCountsOf(data.map(e => e.license || 'Not stated'));
 
 const errors = [];
 const err = (target, msg) => errors.push(`${target ? `${target}: ` : ''}${msg}`);
@@ -265,6 +282,75 @@ function inspectScripts(relPath, htmlText) {
   return { jsonLds };
 }
 
+function stripRawTextElements(htmlText) {
+  return htmlText
+    .replace(/<script\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/script\s*>/gi, '')
+    .replace(/<style\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/style\s*>/gi, '');
+}
+
+function inspectPageChrome(relPath, htmlText) {
+  const markup = stripRawTextElements(htmlText);
+  const hrefs = new Set();
+  const ids = new Set();
+
+  for (const m of markup.matchAll(/<[a-z][a-z0-9-]*\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi)) {
+    const id = getAttr(m[1], 'id');
+    if (id) ids.add(id);
+  }
+
+  let skipTarget = null;
+  for (const m of markup.matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi)) {
+    const attrs = m[1];
+    const rawHref = getAttr(attrs, 'href');
+    const href = rawHref === null ? null : unescapeXml(rawHref);
+    if (href !== null) hrefs.add(href);
+
+    const cls = (getAttr(attrs, 'class') || '').trim().split(/\s+/).filter(Boolean);
+    if (cls.includes('skip-link') && skipTarget === null) {
+      skipTarget = href ?? '';
+    }
+
+    const target = getAttr(attrs, 'target');
+    if (target && target.toLowerCase() === '_blank') {
+      const relTokens = new Set((getAttr(attrs, 'rel') || '').toLowerCase().trim().split(/\s+/).filter(Boolean));
+      if (!relTokens.has('noopener') || !relTokens.has('noreferrer')) {
+        err(relPath, `external link ${JSON.stringify(href || '')} with target="_blank" must set rel="noopener noreferrer"`);
+      }
+    }
+  }
+
+  if (skipTarget === null) {
+    err(relPath, 'missing .skip-link anchor');
+  } else if (!/^#[^\s#]+$/.test(skipTarget)) {
+    err(relPath, `.skip-link href must be a fragment target (found ${JSON.stringify(skipTarget)})`);
+  } else if (!ids.has(skipTarget.slice(1))) {
+    err(relPath, `.skip-link target ${JSON.stringify(skipTarget)} does not match any element id`);
+  }
+
+  let themeButton = null;
+  for (const m of markup.matchAll(/<button\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/button\s*>/gi)) {
+    if (getAttr(m[1], 'id') === 'themeToggle') {
+      themeButton = { attrs: m[1], body: m[2] };
+      break;
+    }
+  }
+  if (!themeButton) {
+    err(relPath, 'missing #themeToggle button');
+  } else {
+    const pressed = getAttr(themeButton.attrs, 'aria-pressed');
+    if (pressed !== 'true' && pressed !== 'false') {
+      err(relPath, `#themeToggle must set aria-pressed="false" or "true" (found ${JSON.stringify(pressed)})`);
+    }
+    const hasHiddenIcon = [...themeButton.body.matchAll(/<span\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi)]
+      .some(m => getAttr(m[1], 'aria-hidden') === 'true');
+    if (!hasHiddenIcon) {
+      err(relPath, '#themeToggle icon must be wrapped in <span aria-hidden="true">');
+    }
+  }
+
+  return { markup, hrefs };
+}
+
 // ---------------------------------------------------------------- required files
 
 const presentFiles = new Set();
@@ -305,6 +391,9 @@ if (presentFiles.has('datasets.csv')) {
   if (csvText.includes('\r')) {
     err('datasets.csv', 'contains CR (\\r); expected LF-only line endings');
   }
+  if (!csvText.endsWith('\n')) {
+    err('datasets.csv', 'missing trailing LF');
+  }
   const normalizedCsv = csvText.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   const parsed = parseCsvRfc4180(normalizedCsv);
   if (parsed.error) {
@@ -336,6 +425,24 @@ if (presentFiles.has('datasets.csv')) {
 if (presentFiles.has('index.html')) {
   const indexHtml = readFileSync(join(dir, 'index.html'), 'utf8');
   const { jsonLds } = inspectScripts('index.html', indexHtml);
+  const { markup: indexMarkup } = inspectPageChrome('index.html', indexHtml);
+
+  const menuMatch = indexMarkup.match(
+    /<details\b(?:[^>"']|"[^"]*"|'[^']*')*\bid=(?:"downloadMenu"|'downloadMenu'|downloadMenu(?=[\s/>]))(?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/details\s*>/i
+  );
+  if (!menuMatch) {
+    err('index.html', '<details id="downloadMenu"> not found');
+  } else {
+    const menuLinks = [...menuMatch[1].matchAll(/<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi)];
+    for (const targetFile of ['./datasets.csv', './datasets.json']) {
+      const link = menuLinks.find(m => getAttr(m[1], 'href') === targetFile);
+      if (!link) {
+        err('index.html', `#downloadMenu is missing static link to ${targetFile}`);
+      } else if (!hasAttr(link[1], 'download')) {
+        err('index.html', `#downloadMenu link to ${targetFile} is missing download attribute`);
+      }
+    }
+  }
 
   const appTagMatch = indexHtml.match(
     /<[a-z][a-z0-9-]*\b(?:[^>"']|"[^"]*"|'[^']*')*\bid=(?:"app"|'app'|app(?=[\s/>]))(?:[^>"']|"[^"]*"|'[^']*')*>/i
@@ -383,6 +490,7 @@ if (presentFiles.has('404.html')) {
     err('404.html', `contains template error token ${JSON.stringify(leak[0])}`);
   }
   inspectScripts('404.html', notFoundHtml);
+  inspectPageChrome('404.html', notFoundHtml);
 }
 
 // ---------------------------------------------------------------- detail pages
@@ -433,6 +541,7 @@ if (!existsSync(dDir) || !statSync(dDir).isDirectory()) {
     }
 
     const { jsonLds } = inspectScripts(relPath, detailHtml);
+    const { hrefs } = inspectPageChrome(relPath, detailHtml);
     const datasetLds = jsonLds.filter(obj => obj['@type'] === 'Dataset');
     if (datasetLds.length !== 1) {
       err(relPath, `expected 1 Dataset JSON-LD block, found ${datasetLds.length}`);
@@ -442,6 +551,25 @@ if (!existsSync(dDir) || !statSync(dDir).isDirectory()) {
     const ld = datasetLds[0];
     const entry = entryBySlug.get(slug);
     if (!entry) continue;
+
+    if (entry.category) {
+      const wantCategoryHref = `../../?category=${encodeURIComponent(filterParam(categorySlugCounts, entry.category))}`;
+      if (!hrefs.has(wantCategoryHref)) {
+        err(relPath, `missing category filter link ${JSON.stringify(wantCategoryHref)}`);
+      }
+    }
+    if (entry.license) {
+      const wantLicenseHref = `../../?license=${encodeURIComponent(filterParam(licenseSlugCounts, entry.license))}`;
+      if (!hrefs.has(wantLicenseHref)) {
+        err(relPath, `missing license filter link ${JSON.stringify(wantLicenseHref)}`);
+      }
+    }
+    for (const task of taskLabels(entry)) {
+      const wantTaskHref = `../../?task=${encodeURIComponent(filterParam(taskSlugCounts, task))}`;
+      if (!hrefs.has(wantTaskHref)) {
+        err(relPath, `missing task filter link ${JSON.stringify(wantTaskHref)}`);
+      }
+    }
 
     if (ld.name !== entry.dataset) {
       err(relPath, `Dataset JSON-LD name is ${JSON.stringify(ld.name)}, expected ${JSON.stringify(entry.dataset)}`);
