@@ -1,7 +1,7 @@
 <!-- Generated from datasets.json by scripts/build.mjs. Edit datasets.json (and scripts/readme.tmpl.md for prose), then run: node scripts/build.mjs -->
 # Awesome Turkish Datasets
 
-[![Datasets](https://img.shields.io/badge/datasets-352-555)](https://bilalabic.github.io/awesome-turkish-datasets/) [![Catalog licence](https://img.shields.io/badge/catalog_licence-CC_BY_4.0-555)](LICENSE)
+[![Datasets](https://img.shields.io/badge/datasets-358-555)](https://bilalabic.github.io/awesome-turkish-datasets/) [![Catalog licence](https://img.shields.io/badge/catalog_licence-CC_BY_4.0-555)](LICENSE)
 
 A curated, verified catalog of datasets for Turkish across language, speech, vision, and multimodal AI: text corpora, LLM instruction and benchmark sets, speech recordings, OCR and vision-language data.
 
@@ -11,7 +11,7 @@ Turkish datasets are scattered across dataset cards, university pages, shared-ta
 
 Paid, gated and registration-gated datasets are listed alongside open ones, with their conditions stated. What is left out: releases whose Turkish portion cannot be separated from the other languages, resources that turn out to be a model, a tool or a paper rather than data, and datasets with no obtainable copy anywhere. [METHODOLOGY.md](METHODOLOGY.md) has the full rules.
 
-**352 datasets** — 253 text/NLP · 40 speech · 59 vision/multimodal
+**358 datasets** — 253 text/NLP · 46 speech · 59 vision/multimodal
 
 Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, task, license and access
 
@@ -31,9 +31,11 @@ Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/
   - [Inference, Similarity & Information Retrieval](#inference-similarity--information-retrieval) (8)
   - [Corpus Linguistics & Language Identification](#corpus-linguistics--language-identification) (14)
   - [Lexical Resources](#lexical-resources) (23)
-- [Speech & Audio](#speech--audio) (40)
+- [Speech & Audio](#speech--audio) (46)
   - [Automatic Speech Recognition & Text-to-Speech](#automatic-speech-recognition--text-to-speech) (22)
   - [Language Identification, Keyword Spotting & Emotion](#language-identification-keyword-spotting--emotion) (7)
+  - [Voice Activity Detection & Speaker Verification](#voice-activity-detection--speaker-verification) (3)
+  - [Audio Captioning](#audio-captioning) (3)
   - [Spoken Language Understanding & Translation](#spoken-language-understanding--translation) (7)
   - [Pronunciation & Audio Lexicons](#pronunciation--audio-lexicons) (4)
 - [Vision, OCR & Multimodal](#vision-ocr--multimodal) (59)
@@ -660,6 +662,24 @@ Within each section, entries are grouped by primary task and sorted newest first
   2017-05-15 · 18.6 hours; 87 calls · 975 MB · Language Identification · LDC User Agreement for Non-Members · Paid
 - **[2009 NIST Language Recognition Evaluation Test Set](https://catalog.ldc.upenn.edu/LDC2014S06)** — Multilingual telephone and broadcast speech for language identification  
   2014-07 · 215 hours of speech across 23 languages and dialects · Language Identification · LDC User Agreement for Non-Members · Paid
+
+### Voice Activity Detection & Speaker Verification
+
+- **[Real-TurnTurk](https://huggingface.co/datasets/tugrulbayrak/Real-TurnTurk)** — Unscripted dyadic Turkish conversations with VAD and transcripts  
+  2026-08-25 · 6 conversations; 6 speakers; 1.94 hours; 1,642 turns; 2,489 segments · 3.16 GB · Voice Activity Detection; Automatic Speech Recognition · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/tugrulbayrak/Real-TurnTurk/tree/main)
+- **[Semantic-VAD EOT](https://huggingface.co/datasets/Scicom-intl/semantic-vad-eot)** — Multilingual end-of-turn detection clips with silence spans  
+  2026-07-04 · 17,215 Turkish turns (~17 hours), plus 17,215 telephony copies · 484.5 MB (Turkish subset) · Voice Activity Detection · Open · [Files](https://huggingface.co/datasets/Scicom-intl/semantic-vad-eot/tree/main)
+- **[VoxTube](https://github.com/IDRnD/VoxTube)** — Multilingual YouTube speaker recognition metadata and timestamps  
+  2023-06-05 · 97 Turkish speakers; 6,018 videos; 86,202 utterances; 95.8 hours · 1.43 MB (Turkish metadata) · Speaker Verification · CC BY-NC-SA 4.0 · Open · [Files](https://github.com/IDRnD/VoxTube/tree/main/resources)
+
+### Audio Captioning
+
+- **[Alania Turkish Speech Style Captions](https://huggingface.co/datasets/cloud0day3/alania-speech-captions-tr)** — Automatic bilingual speech-style captions for YODAS v3 Turkish  
+  2026-10-01 · 835,267 segments; 2,398 hours; 15,138 YODAS v3 videos · 127.0 MB (annotations) · Audio Captioning; Text-to-Speech · Open · [Files](https://huggingface.co/datasets/cloud0day3/alania-speech-captions-tr/tree/main/data)
+- **[Clotho Multilingual](https://huggingface.co/datasets/piyushsinghpasi/clotho-multilingual)** — Machine-translated multilingual Clotho audio captioning evaluation benchmark  
+  2026-01-10 · 5,225 Turkish captions; 1,045 audio clips · 2.09 GB (all languages) · Audio Captioning; Information Retrieval; Benchmarking · Open · [Files](https://huggingface.co/datasets/piyushsinghpasi/clotho-multilingual/tree/main)
+- **[AudioCaps Multilingual](https://huggingface.co/datasets/piyushsinghpasi/audiocaps-multilingual)** — Machine-translated multilingual AudioCaps audio captioning evaluation benchmark  
+  2026-01-09 · 4,785 Turkish captions; 957 audio clips · 625.1 MB (all languages) · Audio Captioning; Information Retrieval; Benchmarking · Open · [Files](https://huggingface.co/datasets/piyushsinghpasi/audiocaps-multilingual/tree/main)
 
 ### Spoken Language Understanding & Translation
 
