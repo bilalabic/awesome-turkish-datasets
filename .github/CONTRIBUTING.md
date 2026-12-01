@@ -57,3 +57,8 @@ Every submission is checked against its source, whoever sends it. Values may be 
 ## Code of conduct
 
 Participation in this repository is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md).
+
+## Security and accessibility
+
+- See the [Security Policy](../SECURITY.md) to report a vulnerability in the site or scripts, or to request urgent removal of a dataset that exposes personal data.
+- See the [Accessibility Statement](../ACCESSIBILITY.md) for the catalog site's accessibility practices, known limitations, and how to report an accessibility issue.
