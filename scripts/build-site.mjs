@@ -10,7 +10,7 @@
 // No dependencies.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { CATEGORIES, sortSection } from './build.mjs';
+import { KEYS, CATEGORIES, sortSection } from './build.mjs';
 
 const BASE = 'https://bilalabic.github.io/awesome-turkish-datasets/';
 const REPO = 'https://github.com/bilalabic/awesome-turkish-datasets';
@@ -59,21 +59,27 @@ function safeUrl(value) {
   }
 }
 
-// Same rules as the client, so the pre-rendered order is the order the page shows first.
+// Missing month or day sorts as 00, matching scripts/build.mjs and the client.
 function normalizeDate(value) {
-  const match = value.trim().match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
-  if (!match) return 0;
+  const match = String(value || '').trim().match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
+  if (!match) return '';
   const year = Number(match[1]);
-  const month = Number(match[2] || 1);
-  const day = Number(match[3] || 1);
-  if (month < 1 || month > 12 || day < 1 || day > 31) return 0;
-  const timestamp = Date.UTC(year, month - 1, day);
-  const date = new Date(timestamp);
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return 0;
-  return timestamp;
+  const month = match[2] === undefined ? 0 : Number(match[2]);
+  const day = match[3] === undefined ? 0 : Number(match[3]);
+  if (match[2] !== undefined && (month < 1 || month > 12)) return '';
+  if (match[3] !== undefined) {
+    if (day < 1 || day > 31) return '';
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return '';
+  }
+  return `${match[1]}-${match[2] || '00'}-${match[3] || '00'}`;
 }
-const newestFirst = (a, b) =>
-  normalizeDate(dash(b.released)) - normalizeDate(dash(a.released)) || a.dataset.localeCompare(b.dataset, 'tr');
+const newestFirst = (a, b) => {
+  const da = normalizeDate(a.released);
+  const db = normalizeDate(b.released);
+  if (da !== db) return da < db ? 1 : -1;
+  return a.dataset.localeCompare(b.dataset, 'tr');
+};
 
 function accessClass(access) {
   const value = access.toLowerCase();
@@ -90,7 +96,7 @@ const taskLabels = e => (e.task || '').split(';').map(t => t.trim()).filter(t =>
 // The slug function lives once, in index.html, between the marker comments.
 const slugSource = html.match(/\/\/ slug:start\n([\s\S]*?)\/\/ slug:end/);
 if (!slugSource) throw new Error('index.html: slug:start / slug:end markers not found');
-const { assignSlugs } = new Function(`${slugSource[1]}\nreturn { assignSlugs };`)();
+const { slugify, assignSlugs } = new Function(`${slugSource[1]}\nreturn { slugify, assignSlugs };`)();
 
 const slugs = assignSlugs(data.map(e => e.dataset), (name, slug) =>
   console.warn(`Warning: slug collision for "${name}", using "${slug}"`));
@@ -181,6 +187,31 @@ const detailStyle = `<style>
     @media (max-width: 480px) { .facts { grid-template-columns: 1fr; gap: 4px; padding: 16px; } .facts dd { margin-bottom: 8px; } }
   </style>`;
 
+const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230969da'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ET%3C/text%3E%3C/svg%3E" />`;
+const THEME_HEAD_SCRIPT = `<script>try { var t = localStorage.getItem('catalog-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>`;
+const THEME_BUTTON = '<button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>';
+const THEME_TOGGLE_SCRIPT = `<script>(function () {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+    function isDark() { return root.dataset.theme === 'dark' || (!root.dataset.theme && media.matches); }
+    function sync() {
+      var dark = isDark();
+      var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+    sync();
+    if (media.addEventListener) media.addEventListener('change', sync);
+    btn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('catalog-theme', next); } catch (e) {}
+      sync();
+    });
+  })();</script>`;
+
 const LICENSES = {
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
@@ -192,10 +223,14 @@ const LICENSES = {
   'CC BY-NC 3.0': 'https://creativecommons.org/licenses/by-nc/3.0/',
   'CC BY-NC-SA 3.0': 'https://creativecommons.org/licenses/by-nc-sa/3.0/',
   'CC BY-NC-ND 3.0': 'https://creativecommons.org/licenses/by-nc-nd/3.0/',
+  'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
+  'CC BY 2.0 FR': 'https://creativecommons.org/licenses/by/2.0/fr/',
   'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
   'Apache-2.0': 'https://www.apache.org/licenses/LICENSE-2.0',
   'MIT': 'https://opensource.org/licenses/MIT',
   'GPL-3.0': 'https://www.gnu.org/licenses/gpl-3.0.html',
+  'MPL-2.0': 'https://www.mozilla.org/MPL/2.0/',
+  'CDLA-Permissive-2.0': 'https://cdla.dev/permissive-2-0/',
   'ODC Attribution': 'https://opendatacommons.org/licenses/by/'
 };
 
@@ -206,7 +241,7 @@ function summaryOf(e) {
   text += '.';
   const contents = e.scale && e.size ? `${e.scale} (${e.size})` : e.scale || e.size;
   if (contents) text += ` It contains ${contents}.`;
-  text += ` Licence: ${e.license || 'not stated by the source'}.`;
+  text += ` License: ${e.license || 'not stated by the source'}.`;
   if (e.access) text += ` Access: ${e.access}.`;
   return text;
 }
@@ -240,7 +275,8 @@ function datasetLd(e, summary) {
   };
   const source = safeUrl(e.sourceUrl);
   if (source) ld.sameAs = source;
-  ld.isAccessibleForFree = e.access === 'Open';
+  if (e.access === 'Open') ld.isAccessibleForFree = true;
+  else if (e.access === 'Paid') ld.isAccessibleForFree = false;
   if (LICENSES[e.license]) ld.license = LICENSES[e.license];
   ld.inLanguage = 'tr';
   ld.keywords = [...new Set([...taskLabels(e), e.category, 'Turkish'].filter(Boolean))];
@@ -259,13 +295,17 @@ function renderDetail(e) {
   const source = safeUrl(e.sourceUrl);
   const download = safeUrl(e.downloadUrl);
   const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)} ↗\uFE0E</a>`;
+  const tasks = taskLabels(e);
+  const taskHtml = tasks.length
+    ? tasks.map(t => `<a href="../../?task=${encodeURIComponent(slugify(t))}">${esc(t)}</a>`).join('; ')
+    : '—';
   const rows = [
     ['Released', e.released ? esc(e.released) : '—'],
     ['Category', esc(e.category || '—')],
     ['Description', e.description ? esc(e.description) : '—'],
     ['Size', e.size ? esc(e.size) : '—'],
     ['Scale', e.scale ? esc(e.scale) : '—'],
-    ['Task', e.task ? esc(e.task) : '—'],
+    ['Task', taskHtml],
     ['License', e.license ? esc(e.license) : '—'],
     ['Access', e.access ? esc(e.access) : '—'],
     ['Source', source ? ext(source, source) : '—'],
@@ -280,6 +320,8 @@ function renderDetail(e) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${url}" />
@@ -289,10 +331,10 @@ function renderDetail(e) {
   <meta property="og:type" content="article" />
   <meta property="og:image" content="${OG_IMAGE}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230969da'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ET%3C/text%3E%3C/svg%3E" />
+  ${FAVICON}
   ${styleBlock}
   ${detailStyle}
-  <script>try { var t = localStorage.getItem('catalog-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  ${THEME_HEAD_SCRIPT}
   ${jsonLd(datasetLd(e, summary))}
 </head>
 <body>
@@ -304,6 +346,7 @@ function renderDetail(e) {
       </div>
       <div class="header-actions">
         <a class="button" href="../../">All datasets</a>
+        ${THEME_BUTTON}
       </div>
     </header>
 
@@ -331,6 +374,71 @@ ${list.map(o => `        <li><a href="../${o.slug}/">${esc(o.dataset)}</a></li>`
       </span>
     </footer>
   </main>
+  ${THEME_TOGGLE_SCRIPT}
+</body>
+</html>
+`;
+}
+
+// ---------------------------------------------------------------- 404 page
+
+const notFoundStyle = `<style>
+    .page.not-found { width: min(860px, calc(100% - 32px)); }
+    .not-found-card { margin: 24px 0; padding: 32px 24px; border-radius: var(--radius); background: var(--surface); }
+    .not-found-code { margin: 0 0 8px; color: var(--muted); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; }
+    .not-found-text { margin: 12px 0 0; max-width: 56ch; color: var(--muted); }
+    .not-found-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  </style>`;
+
+function render404() {
+  const title = `Page not found | ${SITE_NAME}`;
+  return `<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+  <title>${esc(title)}</title>
+  ${FAVICON}
+  ${styleBlock}
+  ${notFoundStyle}
+  ${THEME_HEAD_SCRIPT}
+</head>
+<body>
+  <main class="page not-found">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow"><a href="${BASE}">${SITE_NAME}</a></p>
+      </div>
+      <div class="header-actions">
+        <a class="button" href="${BASE}">All datasets</a>
+        ${THEME_BUTTON}
+      </div>
+    </header>
+
+    <section class="not-found-card" aria-labelledby="not-found-heading">
+      <p class="not-found-code">404</p>
+      <h1 id="not-found-heading">Page not found</h1>
+      <p class="not-found-text">This page does not exist. A dataset entry may have been renamed or removed if its source could no longer be verified.</p>
+      <div class="not-found-actions">
+        <a class="button" href="${BASE}">Back to catalog</a>
+        <a class="button" href="${REPO}" target="_blank" rel="noopener noreferrer">View repository ↗\uFE0E</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Every entry is checked against the dataset's own source before it is listed.</span>
+      <span class="footer-links">
+        <a href="${BASE}">Catalog</a>
+        <a href="${METHODOLOGY}" target="_blank" rel="noopener noreferrer">Methodology ↗\uFE0E</a>
+      </span>
+    </footer>
+  </main>
+  ${THEME_TOGGLE_SCRIPT}
 </body>
 </html>
 `;
@@ -352,13 +460,14 @@ Sitemap: ${BASE}sitemap.xml
 
 const llms = `# ${SITE_NAME}
 
-> ${SITE_TAGLINE}. ${data.length} entries, each with a release date, size, licence and access type.
+> ${SITE_TAGLINE}. ${data.length} entries, each with a release date, size, license and access type.
 
-Every entry is checked against the dataset's own source before it is listed. Dates, sizes, licences and access types are copied from that source, and a value the source does not state is left blank rather than guessed. An entry that cannot be verified is removed.
+Every entry is checked against the dataset's own source before it is listed. Dates, sizes, licenses and access types are copied from that source, and a value the source does not state is left blank rather than guessed. An entry that cannot be verified is removed.
 
 ## Catalog
 
 - [datasets.json](${BASE}datasets.json): the full catalog as JSON, one object per dataset
+- [datasets.csv](${BASE}datasets.csv): the full catalog as CSV, one row per dataset
 - [llms-full.txt](${BASE}llms-full.txt): every entry as Markdown, grouped by section
 - [Methodology](${METHODOLOGY}): how entries are verified
 
@@ -366,6 +475,13 @@ Every entry is checked against the dataset's own source before it is listed. Dat
 
 ${CATEGORIES.map(c => `- ${c}: ${count(c)} datasets`).join('\n')}
 `;
+
+// RFC 4180 quoting with LF line endings, matching the 12 documented KEYS.
+const csvField = value => (/[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
+const datasetsCsv = [
+  KEYS,
+  ...data.map(e => KEYS.map(k => String(e[k] ?? '')))
+].map(row => row.map(csvField).join(',')).join('\n') + '\n';
 
 function fullEntry(e) {
   const fields = [
@@ -399,7 +515,9 @@ const write = (file, text) => {
 mkdirSync(out, { recursive: true });
 rmSync(join(out, 'd'), { recursive: true, force: true });
 write('index.html', index);
+write('404.html', render404());
 copyFileSync(join(root, 'datasets.json'), join(out, 'datasets.json'));
+write('datasets.csv', datasetsCsv);
 for (const e of data) write(`d/${e.slug}/index.html`, renderDetail(e));
 write('sitemap.xml', sitemap);
 write('robots.txt', robots);
@@ -413,4 +531,4 @@ for (const name of readdirSync(join(root, '_web'))) {
   if (statSync(source).isFile()) copyFileSync(source, join(out, name));
 }
 
-console.log(`Built ${out}: index + ${data.length} detail pages, sitemap with ${data.length + 1} URLs.`);
+console.log(`Built ${out}: index + ${data.length} detail pages, 404, datasets.csv, sitemap with ${data.length + 1} URLs.`);
