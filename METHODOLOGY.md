@@ -184,7 +184,7 @@ Each entry in `datasets.json` has the following 12 fields, in this order. The RE
 | **downloadUrl**   | Direct location of the files, where one is known                                                     |
 | **size**          | Storage size, with a qualifier such as (Turkish subset) when needed; a leading `~` means approximate |
 | **scale**         | Samples, sentences, tokens, hours, images, pairs, etc.                                               |
-| **task**          | Primary task or intended use; several tasks are separated by `; `                                    |
+| **task**          | Controlled task label(s) (`scripts/task-groups.json`); primary task first, others separated by `; `  |
 | **license**       | Published license of the data itself; empty when it could not be established                         |
 | **access**        | Open, Gated, Registration Required, Application Required, or Paid                                    |
 
@@ -244,9 +244,9 @@ However, overlapping data should not be counted twice in future aggregate statis
 
 ## Ordering
 
-Datasets are grouped under the three main catalog sections.
+Datasets are organized under the three main catalog sections and grouped within each section under task subheadings defined in `scripts/task-groups.json`. When a dataset carries more than one task label, it is listed once under the group of its primary (first) task.
 
-Within each section, datasets should be ordered by release date from newest to oldest whenever reliable release information is available.
+Within each task group, datasets are ordered by release date from newest to oldest whenever reliable release information is available, with undated entries listed alphabetically at the end.
 
 ## Maintenance Principle
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 //
-// Generates README.md from datasets.json and scripts/readme.tmpl.md.
+// Generates README.md from datasets.json, scripts/task-groups.json and scripts/readme.tmpl.md.
 //
 //   node scripts/build.mjs           write README.md
 //   node scripts/build.mjs --check   exit 1 if README.md differs from the generated output
@@ -13,6 +13,14 @@ import { resolve, join } from 'node:path';
 export const KEYS = ['released', 'dataset', 'category', 'description', 'sourceUrl', 'downloadLabel',
   'downloadUrl', 'size', 'scale', 'task', 'license', 'access'];
 export const CATEGORIES = ['Text, NLP & LLM', 'Speech & Audio', 'Vision, OCR & Multimodal'];
+
+export function loadTaskGroups(filePath = join(import.meta.dirname, 'task-groups.json')) {
+  return JSON.parse(readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
+}
+
+export function primaryTask(entry) {
+  return String(entry?.task ?? '').split(';')[0].trim();
+}
 
 // One entry: a linked name and description, then the facts line.
 export function entryText(e) {
@@ -37,11 +45,39 @@ export function sortSection(list) {
   return [...dated, ...undated];
 }
 
-export function renderReadme(template, data) {
-  return template.replace(/\{\{(\w+)(?::([^}]*))?\}\}/g, (_, kind, arg) => {
+// Groups entries within a category by their primary (first) task in task-groups.json order,
+// skipping empty groups and sorting each group with sortSection.
+export function groupSection(category, list, taskGroups = loadTaskGroups()) {
+  const specs = taskGroups?.categories?.[category];
+  if (!Array.isArray(specs)) throw new Error(`No task groups configured for category: ${category}`);
+  const byTask = new Map();
+  const buckets = specs.map(g => {
+    const bucket = { heading: g.heading, entries: [] };
+    for (const task of g.tasks) byTask.set(task, bucket);
+    return bucket;
+  });
+  for (const e of list) {
+    const task = primaryTask(e);
+    const bucket = byTask.get(task);
+    if (!bucket) throw new Error(`No task group in "${category}" for "${e.dataset}" (primary task: "${task}")`);
+    bucket.entries.push(e);
+  }
+  return buckets
+    .filter(b => b.entries.length > 0)
+    .map(b => ({ heading: b.heading, entries: sortSection(b.entries) }));
+}
+
+export function renderSection(category, data, taskGroups = loadTaskGroups()) {
+  return groupSection(category, data.filter(e => e.category === category), taskGroups)
+    .map(g => `### ${g.heading}\n\n${g.entries.map(entryText).join('\n')}`)
+    .join('\n\n');
+}
+
+export function renderReadme(template, data, taskGroups = loadTaskGroups()) {
+  return template.replace(/\r\n/g, '\n').replace(/\{\{(\w+)(?::([^}]*))?\}\}/g, (_, kind, arg) => {
     if (kind === 'total') return String(data.length);
     if (kind === 'count' && CATEGORIES.includes(arg)) return String(data.filter(e => e.category === arg).length);
-    if (kind === 'entries' && CATEGORIES.includes(arg)) return sortSection(data.filter(e => e.category === arg)).map(entryText).join('\n');
+    if (kind === 'entries' && CATEGORIES.includes(arg)) return renderSection(arg, data, taskGroups);
     throw new Error(`Unknown placeholder: ${_}`);
   });
 }
@@ -52,8 +88,9 @@ if (import.meta.filename === resolve(process.argv[1] ?? '')) {
   if (args.some(a => a !== '--check')) { console.error('Usage: node scripts/build.mjs [--check]'); process.exit(2); }
   const root = resolve(import.meta.dirname, '..');
   const data = JSON.parse(readFileSync(join(root, 'datasets.json'), 'utf8'));
+  const taskGroups = loadTaskGroups(join(root, 'scripts', 'task-groups.json'));
   const outputs = {
-    'README.md': renderReadme(readFileSync(join(root, 'scripts', 'readme.tmpl.md'), 'utf8'), data)
+    'README.md': renderReadme(readFileSync(join(root, 'scripts', 'readme.tmpl.md'), 'utf8'), data, taskGroups)
   };
   if (args.includes('--check')) {
     const stale = Object.entries(outputs).filter(([f, text]) => {
