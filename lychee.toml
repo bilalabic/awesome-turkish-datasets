@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Keep the default lychee user agent; browser UAs trigger 403 on some hosts (e.g. dongnguyen.nl).
+cache = true
+max_cache_age = "7d"
+# Hugging Face rate-limits link checkers; scripts/hf-drift.mjs covers those entries.
+exclude = ['huggingface\.co']
+timeout = 45
+max_retries = 3
+retry_wait_time = 3
+host_concurrency = 4
+host_request_interval = "100ms"
+no_progress = true
+
+# catalog.elra.info takes ~11-16s per browse page and times out under default host concurrency (10).
+[hosts."catalog.elra.info"]
+concurrency = 2
+request_interval = "500ms"
+
+# Reduce transient 503 responses across 50+ github.com blob and repository links.
+[hosts."github.com"]
+concurrency = 4
+request_interval = "200ms"
