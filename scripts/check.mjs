@@ -8,19 +8,35 @@
 // Prints every error and exits 1 if there is at least one. No dependencies.
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import vm from 'node:vm';
 import { KEYS, CATEGORIES, entryText, groupSection, primaryTask } from './build.mjs';
 
 const ACCESS = ['Open', 'Gated', 'Registration Required', 'Application Required', 'Paid'];
 const LABELS = { 'Text, NLP & LLM': 'text/NLP', 'Speech & Audio': 'speech', 'Vision, OCR & Multimodal': 'vision/multimodal' };
+const BINARY_SIZE_UNIT_RE = /(?:^|[\s\d])(?:KiB|MiB|GiB|TiB)\b/i;
+const SIZE_RE = /^~?((?:0|[1-9]\d{0,2}(?:,\d{3})*|[1-9]\d*)(?:\.\d+)?) (?:B|KB|MB|GB|TB)(?: \(\S(?:[^()]*\S)?\))?$/;
 const root = resolve(import.meta.dirname, '..');
+
+const daysIn = (y, m) => (m === 2 ? ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31);
+const isRealDate = value => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  return y >= 1 && mo >= 1 && mo <= 12 && d >= 1 && d <= daysIn(y, mo);
+};
 
 const args = process.argv.slice(2);
 let today = null;
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--today' && args[i + 1]) today = args[++i];
+  if (args[i] === '--today' && today === null && i + 1 < args.length) today = args[++i];
   else { console.error('Usage: node scripts/check.mjs [--today YYYY-MM-DD]'); process.exit(2); }
 }
-if (!today) {
+if (today !== null) {
+  if (!isRealDate(today)) {
+    console.error(`Invalid --today value ${JSON.stringify(today)}: expected a real YYYY-MM-DD calendar date`);
+    process.exit(2);
+  }
+} else {
   const n = new Date(), p = v => String(v).padStart(2, '0');
   today = `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
 }
@@ -29,16 +45,38 @@ const errors = [];
 const err = (name, msg) => errors.push(`${name ? name + ': ' : ''}${msg}`);
 const q = JSON.stringify;
 
+let rawData;
 let data;
 let readme;
 let taskGroups;
-try { data = JSON.parse(readFileSync(join(root, 'datasets.json'), 'utf8').replace(/^\uFEFF/, '')); }
-catch (e) { console.error(`Cannot read datasets.json: ${e.message}`); process.exit(2); }
+let slugify;
+try {
+  rawData = readFileSync(join(root, 'datasets.json'), 'utf8');
+  data = JSON.parse(rawData.replace(/^\uFEFF/, ''));
+} catch (e) { console.error(`Cannot read datasets.json: ${e.message}`); process.exit(2); }
 try { readme = readFileSync(join(root, 'README.md'), 'utf8').replace(/^\uFEFF/, ''); }
 catch (e) { console.error(`Cannot read README.md: ${e.message}`); process.exit(2); }
 try { taskGroups = JSON.parse(readFileSync(join(root, 'scripts', 'task-groups.json'), 'utf8').replace(/^\uFEFF/, '')); }
 catch (e) { console.error(`Cannot read scripts/task-groups.json: ${e.message}`); process.exit(2); }
+try {
+  const templateHtml = readFileSync(join(root, '_web', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
+  const slugSource = templateHtml.match(/\/\/ slug:start\n([\s\S]*?)\/\/ slug:end/);
+  if (!slugSource) throw new Error('slug:start / slug:end markers not found');
+  ({ slugify } = vm.runInNewContext(
+    `(() => {\n${slugSource[1]}\nreturn { slugify };\n})()`,
+    Object.create(null),
+    { filename: '_web/index.html#slug' }
+  ));
+} catch (e) { console.error(`Cannot load slugify from _web/index.html: ${e.message}`); process.exit(2); }
 if (!Array.isArray(data)) { console.error('datasets.json must contain a top-level array'); process.exit(2); }
+
+// ---- canonical datasets.json format
+if (rawData.startsWith('\uFEFF')) err('datasets.json', 'contains UTF-8 BOM');
+if (rawData.includes('\r')) err('datasets.json', 'contains CR (\\r); expected LF-only line endings');
+const normalizedData = rawData.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+if (normalizedData !== `${JSON.stringify(data, null, 1)}\n`) {
+  err('datasets.json', 'is not in canonical format (expected JSON.stringify(data, null, 1) + "\\n")');
+}
 
 // ---- task-groups.json validation
 const vocabSet = new Set();
@@ -115,10 +153,25 @@ if (!taskGroups || typeof taskGroups !== 'object' || Array.isArray(taskGroups)) 
 }
 
 // ---- entry shape and values
-const daysIn = (y, m) => (m === 2 ? ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31);
 const isHttp = v => {
   if (/\s/.test(v)) return false;
   try { const u = new URL(v); return (u.protocol === 'http:' || u.protocol === 'https:') && u.hostname !== ''; } catch { return false; }
+};
+const isHfDatasetUrl = v => {
+  try {
+    const u = new URL(v);
+    return (u.protocol === 'http:' || u.protocol === 'https:')
+      && (u.hostname === 'huggingface.co' || u.hostname === 'www.huggingface.co')
+      && /^\/datasets\/[^/]+/.test(u.pathname);
+  } catch {
+    return false;
+  }
+};
+const rawSlugOf = name => {
+  const slug = slugify(name);
+  if (!slug) return '';
+  if (slug === 'dataset' && slugify(`${name} 1`) !== 'dataset-1') return '';
+  return slug;
 };
 const entries = [];
 data.forEach((e, i) => {
@@ -141,7 +194,9 @@ data.forEach((e, i) => {
   }
   if (!clean.dataset) err(name, 'dataset name is empty');
   if (!CATEGORIES.includes(clean.category)) err(name, `category ${q(clean.category)} is not one of the three sections`);
-  if (clean.access !== '' && !ACCESS.includes(clean.access)) err(name, `access ${q(clean.access)} is not one of: ${ACCESS.join(', ')}`);
+  if (!ACCESS.includes(clean.access)) {
+    err(name, clean.access === '' ? `access is empty (expected one of: ${ACCESS.join(', ')})` : `access ${q(clean.access)} is not one of: ${ACCESS.join(', ')}`);
+  }
   if (!clean.task) {
     err(name, 'task is empty');
   } else {
@@ -173,14 +228,51 @@ data.forEach((e, i) => {
         if (after) err(name, `released ${q(clean.released)} is after today (${today})`);
       }
     }
+    if (clean.released === '2022-03-02' && isHfDatasetUrl(clean.sourceUrl)) {
+      err(name, 'released "2022-03-02" is the Hugging Face Hub migration date, not a release date (METHODOLOGY.md)');
+    }
   }
   if (!isHttp(clean.sourceUrl)) err(name, `sourceUrl is not a valid http(s) URL: ${q(clean.sourceUrl)}`);
   if (clean.downloadUrl !== '' && !isHttp(clean.downloadUrl)) err(name, `downloadUrl is not a valid http(s) URL: ${q(clean.downloadUrl)}`);
+  if (clean.downloadUrl !== '' && clean.downloadLabel === '') {
+    err(name, 'downloadUrl is set but downloadLabel is empty');
+  } else if (clean.downloadUrl === '' && clean.downloadLabel !== '') {
+    err(name, `downloadLabel ${q(clean.downloadLabel)} is set but downloadUrl is empty`);
+  }
+  if (clean.size !== '') {
+    if (BINARY_SIZE_UNIT_RE.test(clean.size)) {
+      err(name, `size ${q(clean.size)} uses a binary unit (KiB/MiB/GiB/TiB); use decimal units (B, KB, MB, GB, TB)`);
+    } else {
+      const m = SIZE_RE.exec(clean.size);
+      if (!m) {
+        err(name, `size ${q(clean.size)} does not match decimal format ("~?<number> <B|KB|MB|GB|TB> [(qualifier)]")`);
+      } else if (!(Number(m[1].replace(/,/g, '')) > 0)) {
+        err(name, `size ${q(clean.size)} must be greater than zero`);
+      }
+    }
+  }
   entries.push(clean);
 });
 
 const seen = new Map();
-for (const e of entries) seen.set(e.dataset, (seen.get(e.dataset) || 0) + 1);
+const seenLower = new Map();
+const seenSlug = new Map();
+for (const e of entries) {
+  if (!e.dataset) continue;
+  seen.set(e.dataset, (seen.get(e.dataset) || 0) + 1);
+  const lower = e.dataset.toLowerCase();
+  const firstLower = seenLower.get(lower);
+  if (firstLower === undefined) seenLower.set(lower, e.dataset);
+  else if (firstLower !== e.dataset) err(e.dataset, `dataset name collides case-insensitively with ${q(firstLower)}`);
+  const slug = rawSlugOf(e.dataset);
+  if (!slug) {
+    err(e.dataset, 'dataset name produces an empty URL slug');
+  } else {
+    const firstSlug = seenSlug.get(slug);
+    if (firstSlug === undefined) seenSlug.set(slug, e.dataset);
+    else if (firstSlug !== e.dataset) err(e.dataset, `slug ${q(slug)} collides with ${q(firstSlug)}`);
+  }
+}
 for (const [n, c] of seen) if (c > 1) err(n, `dataset name appears ${c} times`);
 
 // ---- README parsing
