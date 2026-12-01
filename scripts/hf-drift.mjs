@@ -19,7 +19,7 @@ const LICENCES = {
   'cc-by-4.0': 'CC BY 4.0', 'cc-by-sa-4.0': 'CC BY-SA 4.0', 'cc-by-nc-4.0': 'CC BY-NC 4.0',
   'cc-by-nc-sa-4.0': 'CC BY-NC-SA 4.0', 'cc-by-nd-4.0': 'CC BY-ND 4.0', 'cc-by-nc-nd-4.0': 'CC BY-NC-ND 4.0',
   'cc-by-3.0': 'CC BY 3.0', 'cc-by-sa-3.0': 'CC BY-SA 3.0', 'cc-by-nc-3.0': 'CC BY-NC 3.0',
-  'cc-by-nc-sa-3.0': 'CC BY-NC-SA 3.0', 'cc-by-nc-nd-3.0': 'CC BY-NC-ND 3.0', 'cc-by-2.0': 'CC BY 2.0',
+  'cc-by-nc-sa-3.0': 'CC BY-NC-SA 3.0', 'cc-by-nc-nd-3.0': 'CC BY-NC-ND 3.0', 'cc-by-2.0': 'CC BY 2.0', 'cc-by-2.0-fr': 'CC BY 2.0 FR',
   'cc0-1.0': 'CC0 1.0', 'apache-2.0': 'Apache-2.0', 'mit': 'MIT',
   'mpl-2.0': 'MPL-2.0', 'gpl-3.0': 'GPL-3.0', 'lgpl-3.0': 'LGPL-3.0', 'bsd-3-clause': 'BSD-3-Clause',
   'odc-by': 'ODC Attribution', 'cdla-permissive-2.0': 'CDLA-Permissive-2.0', 'gemma': 'Gemma Terms of Use',
