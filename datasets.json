@@ -994,20 +994,6 @@
   "access": "Open"
  },
  {
-  "released": "2024-05",
-  "dataset": "alpaca-turkish-combined",
-  "category": "Text, NLP & LLM",
-  "description": "Merged Alpaca-style instruction datasets, Turkish",
-  "sourceUrl": "https://huggingface.co/datasets/cenfis/alpaca-turkish-combined",
-  "downloadLabel": "Files",
-  "downloadUrl": "https://huggingface.co/datasets/cenfis/alpaca-turkish-combined/tree/main",
-  "size": "25.8 MB",
-  "scale": "82,353 Turkish rows",
-  "task": "Instruction Tuning",
-  "license": "",
-  "access": "Open"
- },
- {
   "released": "2004-04",
   "dataset": "CHILDES/Aksu",
   "category": "Text, NLP & LLM",
@@ -2754,7 +2740,7 @@
   "size": "7.5 MB",
   "scale": "~19,000 QA examples; ~2,000 dialogue sequences",
   "task": "Question Answering; Dialogue Generation",
-  "license": "MIT",
+  "license": "",
   "access": "Open"
  },
  {
@@ -3686,13 +3672,13 @@
   "dataset": "YODAS v3",
   "category": "Speech & Audio",
   "description": "Weakly labeled multilingual YouTube speech, 48 kHz stereo",
-  "sourceUrl": "https://huggingface.co/datasets/espnet/yodas3",
+  "sourceUrl": "https://huggingface.co/datasets/espnet/yodas3.1",
   "downloadLabel": "Files",
-  "downloadUrl": "https://huggingface.co/datasets/espnet/yodas3/tree/main/data/tr",
+  "downloadUrl": "https://huggingface.co/datasets/espnet/yodas3.1/tree/main/data/tr",
   "size": "478.3 GB (Turkish subset)",
   "scale": "38,494 Turkish videos",
   "task": "Automatic Speech Recognition",
-  "license": "CC BY 3.0",
+  "license": "",
   "access": "Open"
  },
  {
@@ -3770,13 +3756,13 @@
   "dataset": "YODAS",
   "category": "Speech & Audio",
   "description": "YouTube speech with manual and automatic captions",
-  "sourceUrl": "https://huggingface.co/datasets/espnet/yodas",
+  "sourceUrl": "https://huggingface.co/datasets/espnet/yodas1.1",
   "downloadLabel": "Files",
-  "downloadUrl": "https://huggingface.co/datasets/espnet/yodas/tree/main",
+  "downloadUrl": "https://huggingface.co/datasets/espnet/yodas1.1/tree/main",
   "size": "443.4 GB (Turkish subset)",
   "scale": "4,656 hours (588.7 manual-caption; 4,067.7 automatic-caption)",
   "task": "Automatic Speech Recognition",
-  "license": "CC BY 3.0",
+  "license": "",
   "access": "Open"
  },
  {
@@ -4434,20 +4420,6 @@
   "size": "996.5 MB",
   "scale": "522,611 rows",
   "task": "Vision-Language",
-  "license": "",
-  "access": "Open"
- },
- {
-  "released": "2026-09-27",
-  "dataset": "Turkish OCR Noise Corpus, version 2",
-  "category": "Vision, OCR & Multimodal",
-  "description": "Rendered Turkish question-answer pages with synthetic OCR noise",
-  "sourceUrl": "https://huggingface.co/datasets/sfidan42/turkish-ocr-noise-corpus-v2",
-  "downloadLabel": "Files",
-  "downloadUrl": "https://huggingface.co/datasets/sfidan42/turkish-ocr-noise-corpus-v2/tree/main",
-  "size": "1.45 GB",
-  "scale": "5,198 pages; 31,188 images",
-  "task": "OCR",
   "license": "",
   "access": "Open"
  },
