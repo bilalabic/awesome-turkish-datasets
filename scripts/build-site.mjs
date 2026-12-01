@@ -237,6 +237,7 @@ const LICENSES = {
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
   'CC BY-NC 4.0': 'https://creativecommons.org/licenses/by-nc/4.0/',
   'CC BY-NC-SA 4.0': 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  'CC BY-ND 4.0': 'https://creativecommons.org/licenses/by-nd/4.0/',
   'CC BY-NC-ND 4.0': 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/',
   'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
@@ -249,9 +250,12 @@ const LICENSES = {
   'Apache-2.0': 'https://www.apache.org/licenses/LICENSE-2.0',
   'MIT': 'https://opensource.org/licenses/MIT',
   'GPL-3.0': 'https://www.gnu.org/licenses/gpl-3.0.html',
+  'LGPL-3.0': 'https://www.gnu.org/licenses/lgpl-3.0.html',
+  'BSD-3-Clause': 'https://opensource.org/licenses/BSD-3-Clause',
   'MPL-2.0': 'https://www.mozilla.org/MPL/2.0/',
   'CDLA-Permissive-2.0': 'https://cdla.dev/permissive-2-0/',
-  'ODC Attribution': 'https://opendatacommons.org/licenses/by/'
+  'ODC Attribution': 'https://opendatacommons.org/licenses/by/',
+  'Gemma Terms of Use': 'https://ai.google.dev/gemma/terms'
 };
 
 function summaryOf(e) {
