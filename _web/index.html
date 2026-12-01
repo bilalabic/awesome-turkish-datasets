@@ -156,6 +156,40 @@
       border: 0;
     }
 
+    .skip-link {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 20;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 8px 16px;
+      overflow: visible;
+      clip: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
     .subtitle {
       max-width: 760px;
       margin: 8px 0 0;
@@ -869,9 +903,20 @@
       }
     }
   </style>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('catalog-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // Storage access can be blocked; fall back to prefers-color-scheme.
+      }
+    })();
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#catalogTable">Skip to catalog</a>
   <noscript>
     <div class="noscript">This catalog needs JavaScript to search and filter. You can read the full list in the <a
         href="https://github.com/bilalabic/awesome-turkish-datasets#readme">README on GitHub</a>.</div>
@@ -890,7 +935,7 @@
         <a class="button" href="https://github.com/bilalabic/awesome-turkish-datasets" target="_blank"
           rel="noopener noreferrer">GitHub ↗&#xFE0E;</a>
         <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme"
-          title="Toggle color theme">◐</button>
+          aria-pressed="false" title="Toggle color theme"><span aria-hidden="true">◐</span></button>
       </div>
     </header>
 
@@ -962,18 +1007,19 @@
       </details>
     </div>
 
-    <section class="table-wrap" role="region" tabindex="0" aria-label="Dataset catalog">
+    <section class="table-wrap" id="catalogTable" role="region" tabindex="0" aria-label="Dataset catalog">
       <table>
-        <caption class="visually-hidden">Turkish datasets, sortable by release date and dataset name</caption>
+        <caption class="visually-hidden">Turkish datasets, sortable by release date, dataset name, and size</caption>
         <thead>
           <tr>
-            <th scope="col" id="dateTh"><button class="sort-button" type="button" data-sort="date">Released <span
+            <th scope="col" id="dateTh" aria-sort="descending"><button class="sort-button" type="button" data-sort="date">Released <span
                   class="sort-indicator" id="dateSortIndicator" aria-hidden="true">↓</span></button></th>
             <th scope="col" id="nameTh"><button class="sort-button" type="button" data-sort="name">Dataset <span
                   class="sort-indicator" id="nameSortIndicator" aria-hidden="true">↕&#xFE0E;</span></button></th>
             <th scope="col">Category</th>
             <th scope="col">Description</th>
-            <th scope="col">Size</th>
+            <th scope="col" id="sizeTh"><button class="sort-button" type="button" data-sort="size">Size <span
+                  class="sort-indicator" id="sizeSortIndicator" aria-hidden="true">↕&#xFE0E;</span></button></th>
             <th scope="col">Scale</th>
             <th scope="col">Task</th>
             <th scope="col">License</th>
@@ -1041,6 +1087,7 @@
       }
       // slug:end
 
+      const DEFAULT_SORT = 'date-desc';
       const state = {
         datasets: [],
         search: '',
@@ -1048,7 +1095,7 @@
         access: '',
         task: '',
         license: '',
-        sort: 'date-desc'
+        sort: DEFAULT_SORT
       };
 
       const NOT_STATED = 'Not stated';
@@ -1084,29 +1131,33 @@
         about: document.getElementById('aboutLine'),
         dateSortIndicator: document.getElementById('dateSortIndicator'),
         nameSortIndicator: document.getElementById('nameSortIndicator'),
+        sizeSortIndicator: document.getElementById('sizeSortIndicator'),
         dateTh: document.getElementById('dateTh'),
         nameTh: document.getElementById('nameTh'),
+        sizeTh: document.getElementById('sizeTh'),
         themeToggle: document.getElementById('themeToggle')
       };
 
+      // Missing month or day sorts as 00, matching scripts/build.mjs.
       function normalizeDate(value) {
-        const match = value.trim().match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
-        if (!match) return 0;
+        const match = String(value || '').trim().match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
+        if (!match) return '';
 
         const year = Number(match[1]);
-        const month = Number(match[2] || 1);
-        const day = Number(match[3] || 1);
-        if (month < 1 || month > 12 || day < 1 || day > 31) return 0;
+        const month = match[2] ? Number(match[2]) : 0;
+        const day = match[3] ? Number(match[3]) : 0;
+        if (month > 12 || (match[2] && month < 1)) return '';
+        if (day > 31 || (match[3] && day < 1)) return '';
+        if (month && day) {
+          const date = new Date(Date.UTC(year, month - 1, day));
+          if (
+            date.getUTCFullYear() !== year ||
+            date.getUTCMonth() !== month - 1 ||
+            date.getUTCDate() !== day
+          ) return '';
+        }
 
-        const timestamp = Date.UTC(year, month - 1, day);
-        const date = new Date(timestamp);
-        if (
-          date.getUTCFullYear() !== year ||
-          date.getUTCMonth() !== month - 1 ||
-          date.getUTCDate() !== day
-        ) return 0;
-
-        return timestamp;
+        return `${match[1]}-${match[2] || '00'}-${match[3] || '00'}`;
       }
 
       function normalizeSearchText(value) {
@@ -1267,6 +1318,15 @@
         return tr;
       }
 
+      // Undated entries ('') stay at the bottom in both directions.
+      function byDate(direction) {
+        return (a, b) => {
+          if (!a.dateKey !== !b.dateKey) return a.dateKey ? -1 : 1;
+          if (a.dateKey !== b.dateKey) return (a.dateKey < b.dateKey ? -1 : 1) * direction;
+          return a.dataset.localeCompare(b.dataset, 'tr');
+        };
+      }
+
       // Unknown sizes go last in both directions.
       function bySize(direction) {
         return (a, b) => {
@@ -1288,18 +1348,12 @@
         });
 
         filtered.sort((a, b) => {
-          if (state.sort === 'date-asc') {
-            const da = normalizeDate(a.released);
-            const db = normalizeDate(b.released);
-            // undated entries (0) stay at the bottom in both directions
-            if (!da !== !db) return da ? -1 : 1;
-            return da - db || a.dataset.localeCompare(b.dataset, 'tr');
-          }
+          if (state.sort === 'date-asc') return byDate(1)(a, b);
           if (state.sort === 'name-asc') return a.dataset.localeCompare(b.dataset, 'tr', { sensitivity: 'base' });
           if (state.sort === 'name-desc') return b.dataset.localeCompare(a.dataset, 'tr', { sensitivity: 'base' });
           if (state.sort === 'size-desc') return bySize(-1)(a, b);
           if (state.sort === 'size-asc') return bySize(1)(a, b);
-          return normalizeDate(b.released) - normalizeDate(a.released) || a.dataset.localeCompare(b.dataset, 'tr');
+          return byDate(-1)(a, b);
         });
 
         return filtered;
@@ -1352,14 +1406,74 @@
         updateSortIndicators();
       }
 
-      // Every state change goes through here, which keeps it ready for URL state later.
-      function applyState(patch) {
+      function matchOption(select, rawValue) {
+        if (!rawValue) return '';
+        const trimmed = rawValue.trim();
+        if (!trimmed) return '';
+        const lower = trimmed.toLowerCase();
+        const options = [...select.options].map(option => option.value).filter(Boolean);
+        const exact = options.find(value => value.toLowerCase() === lower);
+        if (exact) return exact;
+        if (!/[a-z0-9\u00c0-\u024f]/i.test(trimmed)) return '';
+        const targetSlug = slugify(trimmed);
+        return options.find(value => slugify(value) === targetSlug) || '';
+      }
+
+      function matchSort(rawValue) {
+        if (!rawValue) return DEFAULT_SORT;
+        const lower = rawValue.trim().toLowerCase();
+        const option = [...els.sort.options].find(opt => opt.value.toLowerCase() === lower);
+        return option ? option.value : DEFAULT_SORT;
+      }
+
+      function optionUrlValue(select, value) {
+        const slug = slugify(value);
+        const matches = [...select.options].filter(option => option.value && slugify(option.value) === slug);
+        return matches.length === 1 ? slug : value;
+      }
+
+      function readUrlState() {
+        const params = new URLSearchParams(window.location.search);
+        const rawSearch = params.get('q');
+        return {
+          search: rawSearch ? rawSearch.trim() : '',
+          category: matchOption(els.category, params.get('category')),
+          access: matchOption(els.access, params.get('access')),
+          task: matchOption(els.task, params.get('task')),
+          license: matchOption(els.license, params.get('license')),
+          sort: matchSort(params.get('sort'))
+        };
+      }
+
+      function writeUrlState() {
+        const params = new URLSearchParams();
+        const q = state.search.trim();
+        if (q) params.set('q', q);
+        FILTER_KEYS.forEach(key => {
+          if (state[key]) params.set(key, optionUrlValue(els[key], state[key]));
+        });
+        if (state.sort && state.sort !== DEFAULT_SORT) params.set('sort', state.sort);
+
+        const query = params.toString();
+        const nextUrl = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (nextUrl === currentUrl) return;
+        try {
+          window.history.replaceState(null, '', nextUrl);
+        } catch {
+          // History updates may be unavailable in restricted contexts.
+        }
+      }
+
+      // Every state change goes through here and keeps the URL in sync.
+      function applyState(patch, { syncUrl = true } = {}) {
         Object.assign(state, patch);
         if ('search' in patch) {
           clearTimeout(searchTimer);
-          els.search.value = state.search;
+          if (els.search.value !== state.search) els.search.value = state.search;
         }
         render();
+        if (syncUrl) writeUrlState();
       }
 
       const NO_FILTERS = { search: '', category: '', access: '', task: '', license: '' };
@@ -1409,9 +1523,10 @@
         const [key, direction] = state.sort.split('-');
         els.dateSortIndicator.textContent = state.sort === 'date-asc' ? '↑' : state.sort === 'date-desc' ? '↓' : '↕\uFE0E';
         els.nameSortIndicator.textContent = state.sort === 'name-asc' ? '↑' : state.sort === 'name-desc' ? '↓' : '↕\uFE0E';
+        els.sizeSortIndicator.textContent = state.sort === 'size-asc' ? '↑' : state.sort === 'size-desc' ? '↓' : '↕\uFE0E';
 
-        // aria-sort belongs only on the header that is currently sorted; size has no header button
-        const headers = { date: els.dateTh, name: els.nameTh };
+        // aria-sort belongs only on the header that is currently sorted
+        const headers = { date: els.dateTh, name: els.nameTh, size: els.sizeTh };
         Object.entries(headers).forEach(([name, th]) => {
           if (name === key) th.setAttribute('aria-sort', direction === 'asc' ? 'ascending' : 'descending');
           else th.removeAttribute('aria-sort');
@@ -1422,12 +1537,10 @@
         els.menu.open = false;
       }
       function bindEvents() {
-        els.search.addEventListener('input', event => {
-          const value = event.target.value;
+        els.search.addEventListener('input', () => {
           clearTimeout(searchTimer);
           searchTimer = setTimeout(() => {
-            state.search = value;
-            render();
+            applyState({ search: els.search.value });
           }, SEARCH_DEBOUNCE_MS);
         });
         els.search.addEventListener('keydown', event => {
@@ -1478,7 +1591,7 @@
           els.search.focus();
         }));
         els.reset.addEventListener('click', () => {
-          applyState({ ...NO_FILTERS, sort: 'date-desc' });
+          applyState({ ...NO_FILTERS, sort: DEFAULT_SORT });
           els.search.focus();
         });
 
@@ -1493,23 +1606,50 @@
         document.querySelectorAll('[data-sort]').forEach(button => {
           button.addEventListener('click', () => {
             const type = button.dataset.sort;
+            let nextSort;
             if (type === 'date') {
-              state.sort = state.sort === 'date-desc' ? 'date-asc' : 'date-desc';
+              nextSort = state.sort === 'date-desc' ? 'date-asc' : 'date-desc';
+            } else if (type === 'size') {
+              nextSort = state.sort === 'size-desc' ? 'size-asc' : 'size-desc';
             } else {
-              state.sort = state.sort === 'name-asc' ? 'name-desc' : 'name-asc';
+              nextSort = state.sort === 'name-asc' ? 'name-desc' : 'name-asc';
             }
-            applyState({ sort: state.sort });
+            applyState({ sort: nextSort });
           });
         });
 
-        els.themeToggle.addEventListener('click', () => {
-          const root = document.documentElement;
-          const current = root.dataset.theme;
-          const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const next = current === 'dark' || (!current && systemDark) ? 'light' : 'dark';
-          root.dataset.theme = next;
-          writeStoredTheme(next);
+        window.addEventListener('popstate', () => {
+          if (!state.datasets.length) return;
+          const next = readUrlState();
+          const changed = Object.keys(next).some(key => state[key] !== next[key]) || els.search.value !== next.search;
+          if (changed) applyState(next, { syncUrl: false });
         });
+
+        els.themeToggle.addEventListener('click', () => {
+          const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          writeStoredTheme(next);
+          updateThemeToggle();
+        });
+        if (darkMedia.addEventListener) darkMedia.addEventListener('change', updateThemeToggle);
+      }
+
+      const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function effectiveTheme() {
+        const explicit = document.documentElement.dataset.theme;
+        if (explicit === 'light' || explicit === 'dark') return explicit;
+        return darkMedia.matches ? 'dark' : 'light';
+      }
+
+      function updateThemeToggle() {
+        const isDark = effectiveTheme() === 'dark';
+        const label = isDark
+          ? 'Dark theme active, switch to light theme'
+          : 'Light theme active, switch to dark theme';
+        els.themeToggle.setAttribute('aria-pressed', String(isDark));
+        els.themeToggle.setAttribute('aria-label', label);
+        els.themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
       }
 
       function readStoredTheme() {
@@ -1531,6 +1671,7 @@
       function restoreTheme() {
         const saved = readStoredTheme();
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        updateThemeToggle();
       }
 
       // The 12 fields of datasets.json, in file order.
@@ -1580,6 +1721,7 @@
             license: dash(entry.license),
             access: dash(entry.access),
             licenseKey: dash(entry.license) === '—' ? NOT_STATED : dash(entry.license),
+            dateKey: normalizeDate(entry.released),
             bytes: parseSize(entry.size),
             raw: entry
           }));
@@ -1595,10 +1737,9 @@
             throw new Error('The catalog file contained no entries.');
           }
 
-
           populateFilters();
           updateStats();
-          render();
+          applyState(readUrlState(), { syncUrl: false });
         } catch (error) {
           console.error(error);
           els.resultCount.textContent = 'Catalog could not be loaded';
