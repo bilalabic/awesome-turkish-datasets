@@ -18,8 +18,31 @@ Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/
 ## Contents
 
 - [Text, NLP & LLM](#text-nlp--llm) (241)
+  - [Language Modeling](#language-modeling) (31)
+  - [Instruction Tuning, Preference Optimization & Code](#instruction-tuning-preference-optimization--code) (34)
+  - [Reasoning & Question Answering](#reasoning--question-answering) (23)
+  - [Benchmarking & LLM Safety](#benchmarking--llm-safety) (20)
+  - [Machine Translation & Summarization](#machine-translation--summarization) (26)
+  - [Sentiment Analysis](#sentiment-analysis) (16)
+  - [Offensive Language & Hate Speech](#offensive-language--hate-speech) (6)
+  - [Text & News Classification](#text--news-classification) (10)
+  - [Named Entity Recognition, Intent & Slot Filling](#named-entity-recognition-intent--slot-filling) (14)
+  - [Morphology, Syntax & Text Processing](#morphology-syntax--text-processing) (17)
+  - [Inference, Similarity & Information Retrieval](#inference-similarity--information-retrieval) (7)
+  - [Corpus Linguistics & Language Identification](#corpus-linguistics--language-identification) (14)
+  - [Lexical Resources](#lexical-resources) (23)
 - [Speech & Audio](#speech--audio) (32)
+  - [Automatic Speech Recognition & Text-to-Speech](#automatic-speech-recognition--text-to-speech) (17)
+  - [Language Identification, Keyword Spotting & Emotion](#language-identification-keyword-spotting--emotion) (6)
+  - [Spoken Language Understanding & Translation](#spoken-language-understanding--translation) (5)
+  - [Pronunciation & Audio Lexicons](#pronunciation--audio-lexicons) (4)
 - [Vision, OCR & Multimodal](#vision-ocr--multimodal) (51)
+  - [Image Captioning](#image-captioning) (15)
+  - [Visual Question Answering & Document Retrieval](#visual-question-answering--document-retrieval) (6)
+  - [Multimodal Instruction Tuning & Preference Optimization](#multimodal-instruction-tuning--preference-optimization) (5)
+  - [Multimodal Benchmarking](#multimodal-benchmarking) (11)
+  - [OCR & Handwriting Recognition](#ocr--handwriting-recognition) (11)
+  - [Object Detection & Sign Language Recognition](#object-detection--sign-language-recognition) (3)
 
 Within each section, entries are grouped by primary task and sorted newest first. Each entry reads **name** — description, then `release date · scale · size · task · licence · access`. A fact that is missing could not be verified. [How to read an entry](#how-to-read-an-entry) explains the rest.
 

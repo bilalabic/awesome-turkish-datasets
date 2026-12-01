@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import vm from 'node:vm';
-import { KEYS, CATEGORIES, entryText, groupSection, primaryTask } from './build.mjs';
+import { KEYS, CATEGORIES, entryText, githubAnchor, groupSection, primaryTask } from './build.mjs';
 
 const ACCESS = ['Open', 'Gated', 'Registration Required', 'Application Required', 'Paid'];
 const LABELS = { 'Text, NLP & LLM': 'text/NLP', 'Speech & Audio': 'speech', 'Vision, OCR & Multimodal': 'vision/multimodal' };
@@ -279,22 +279,73 @@ for (const [n, c] of seen) if (c > 1) err(n, `dataset name appears ${c} times`);
 const lines = readme.replace(/\r\n?/g, '\n').split('\n');
 const sections = new Map();
 const counts = { total: null, byLabel: {}, contents: {} };
+const toc = [];
+const tocByCategory = new Map();
+const headingAnchorCounts = new Map();
+const docHeadingAnchors = new Set();
+let sawContents = false;
+let inContents = false;
+let tocCategory = null;
 let cur = null;
 let curGroup = null;
 lines.forEach((line, i) => {
+  const anyHeading = /^#{1,6}\s+(.+?)\s*$/.exec(line);
+  if (anyHeading) {
+    const base = githubAnchor(anyHeading[1]);
+    const n = headingAnchorCounts.get(base) || 0;
+    headingAnchorCounts.set(base, n + 1);
+    docHeadingAnchors.add(n === 0 ? base : `${base}-${n}`);
+  }
   const t = /^\*\*(\d[\d,]*) datasets\*\* — (.*)$/.exec(line);
   if (t) {
     counts.total = Number(t[1].replace(/,/g, ''));
     for (const part of t[2].split(' · ')) { const m = /^(\d[\d,]*) (.+)$/.exec(part.trim()); if (m) counts.byLabel[m[2]] = Number(m[1].replace(/,/g, '')); }
     return;
   }
-  const c = /^- \[(.+?)\]\(#[^)]*\) \((\d[\d,]*)\)\s*$/.exec(line);
-  if (c && CATEGORIES.includes(c[1])) { counts.contents[c[1]] = Number(c[2].replace(/,/g, '')); return; }
   const h = /^##\s+(.+?)\s*$/.exec(line);
   if (h) {
+    inContents = h[1] === 'Contents';
+    if (inContents) {
+      if (sawContents) err(null, `section "Contents" appears twice (line ${i + 1})`);
+      sawContents = true;
+      tocCategory = null;
+    }
     curGroup = null;
     cur = CATEGORIES.includes(h[1]) ? { name: h[1], entries: [], groups: [], seenGroups: new Map() } : null;
     if (cur) { if (sections.has(h[1])) err(null, `section "${h[1]}" appears twice`); sections.set(h[1], cur); }
+    return;
+  }
+  if (inContents) {
+    const c = /^- \[(.+?)\]\(#([^)]*)\) \((\d[\d,]*)\)\s*$/.exec(line);
+    if (c) {
+      if (!CATEGORIES.includes(c[1])) {
+        err(null, `Contents: unexpected category link ${q(c[1])} (line ${i + 1})`);
+        tocCategory = null;
+        return;
+      }
+      const n = Number(c[3].replace(/,/g, ''));
+      counts.contents[c[1]] = n;
+      tocCategory = { category: c[1], anchor: c[2], count: n, lineNo: i + 1, groups: [] };
+      if (tocByCategory.has(c[1])) {
+        err(null, `Contents: category "${c[1]}" appears twice (lines ${tocByCategory.get(c[1]).lineNo} and ${i + 1})`);
+      } else {
+        tocByCategory.set(c[1], tocCategory);
+      }
+      toc.push(tocCategory);
+      return;
+    }
+    const sub = /^ {2}- \[(.+?)\]\(#([^)]*)\) \((\d[\d,]*)\)\s*$/.exec(line);
+    if (sub) {
+      if (!tocCategory) {
+        err(null, `Contents: task group link ${q(sub[1])} appears without a parent category (line ${i + 1})`);
+      } else {
+        tocCategory.groups.push({ heading: sub[1], anchor: sub[2], count: Number(sub[3].replace(/,/g, '')), lineNo: i + 1 });
+      }
+      return;
+    }
+    if (/^\s*-\s+/.test(line)) {
+      err(null, `Contents: malformed TOC item (line ${i + 1}): ${q(line)}`);
+    }
     return;
   }
   if (!cur) return;
@@ -360,6 +411,84 @@ else {
   for (const c of CATEGORIES) if (counts.byLabel[LABELS[c]] !== per[c]) err(null, `header says ${counts.byLabel[LABELS[c]]} ${LABELS[c]} but datasets.json has ${per[c]} in "${c}"`);
 }
 for (const c of CATEGORIES) if (counts.contents[c] !== per[c]) err(null, `Contents says ${counts.contents[c]} for "${c}" but datasets.json has ${per[c]}`);
+
+// ---- README Contents task-group TOC consistency
+if (!sawContents) {
+  err(null, 'README has no "## Contents" section');
+} else {
+  const tocCats = toc.map(item => item.category);
+  const uniqueTocCats = tocCats.filter((c, idx) => tocCats.indexOf(c) === idx);
+  const presentWantCats = CATEGORIES.filter(cat => tocByCategory.has(cat));
+  const catOrderMismatch = uniqueTocCats.findIndex((c, idx) => c !== presentWantCats[idx]);
+  if (catOrderMismatch >= 0) {
+    err(null, `Contents: category order differs at position ${catOrderMismatch + 1}: expected "${presentWantCats[catOrderMismatch]}", found "${uniqueTocCats[catOrderMismatch]}"`);
+  }
+
+  const seenTocAnchors = new Map();
+  const nextTocAnchor = heading => {
+    const base = githubAnchor(heading);
+    const n = seenTocAnchors.get(base) || 0;
+    seenTocAnchors.set(base, n + 1);
+    return n === 0 ? base : `${base}-${n}`;
+  };
+
+  for (const c of CATEGORIES) {
+    const wantCatAnchor = nextTocAnchor(c);
+    const tocEntry = tocByCategory.get(c);
+    const catMap = groupOf.get(c);
+    const validEntries = catMap ? entries.filter(e => e.category === c && catMap.has(primaryTask(e))) : [];
+    const expectedGroups = catMap ? groupSection(c, validEntries, taskGroups) : [];
+    const expectedTocGroups = expectedGroups.map(g => ({
+      heading: g.heading,
+      anchor: nextTocAnchor(g.heading),
+      count: g.entries.length
+    }));
+    if (!tocEntry) continue;
+
+    if (tocEntry.anchor !== wantCatAnchor) {
+      err(null, `Contents: anchor for "${c}" is "#${tocEntry.anchor}", expected "#${wantCatAnchor}" (line ${tocEntry.lineNo})`);
+    } else if (!docHeadingAnchors.has(tocEntry.anchor)) {
+      err(null, `Contents: anchor "#${tocEntry.anchor}" for "${c}" does not match any README heading (line ${tocEntry.lineNo})`);
+    }
+    if (!catMap) continue;
+
+    const expectedByHeading = new Map(expectedTocGroups.map(g => [g.heading, g]));
+    const seenSub = new Map();
+    for (const g of tocEntry.groups) {
+      if (seenSub.has(g.heading)) {
+        err(null, `Contents > ${c}: group "${g.heading}" appears twice (lines ${seenSub.get(g.heading)} and ${g.lineNo})`);
+      } else {
+        seenSub.set(g.heading, g.lineNo);
+      }
+      const exp = expectedByHeading.get(g.heading);
+      if (!exp) {
+        err(null, `Contents > ${c}: unexpected task group link "${g.heading}" (line ${g.lineNo})`);
+      } else {
+        if (g.anchor !== exp.anchor) {
+          err(null, `Contents > ${c}: anchor for "${g.heading}" is "#${g.anchor}", expected "#${exp.anchor}" (line ${g.lineNo})`);
+        } else if (!docHeadingAnchors.has(g.anchor)) {
+          err(null, `Contents > ${c}: anchor "#${g.anchor}" for "${g.heading}" does not match any README heading (line ${g.lineNo})`);
+        }
+        if (g.count !== exp.count) {
+          err(null, `Contents > ${c}: "${g.heading}" says (${g.count}) but group has ${exp.count} entries (line ${g.lineNo})`);
+        }
+      }
+    }
+
+    const missing = expectedTocGroups.filter(g => !seenSub.has(g.heading)).map(g => g.heading);
+    if (missing.length) {
+      err(null, `Contents > ${c}: missing task group link(s): ${missing.map(h => q(h)).join(', ')}`);
+    }
+    const haveOrder = tocEntry.groups
+      .map(g => g.heading)
+      .filter((h, idx, arr) => expectedByHeading.has(h) && arr.indexOf(h) === idx);
+    const wantOrder = expectedTocGroups.map(g => g.heading).filter(h => seenSub.has(h));
+    const orderAt = haveOrder.findIndex((h, idx) => h !== wantOrder[idx]);
+    if (orderAt >= 0) {
+      err(null, `Contents > ${c}: task group order differs at position ${orderAt + 1}: expected ${q(wantOrder[orderAt])}, found ${q(haveOrder[orderAt])}`);
+    }
+  }
+}
 
 // ---- README group order and within-group order (newest first, undated last)
 for (const c of CATEGORIES) {

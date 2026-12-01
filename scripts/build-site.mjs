@@ -103,6 +103,22 @@ const slugs = assignSlugs(data.map(e => e.dataset), (name, slug) =>
 data.forEach((e, i) => { e.slug = slugs[i]; });
 const pageUrl = e => `${BASE}d/${e.slug}/`;
 
+function slugCountsOf(values) {
+  const counts = new Map();
+  for (const value of new Set(values.filter(Boolean))) {
+    const slug = slugify(value);
+    counts.set(slug, (counts.get(slug) || 0) + 1);
+  }
+  return counts;
+}
+const filterParam = (counts, value) => {
+  const slug = slugify(value);
+  return counts.get(slug) === 1 ? slug : value;
+};
+const categorySlugCounts = slugCountsOf(data.map(e => e.category));
+const taskSlugCounts = slugCountsOf(data.flatMap(taskLabels));
+const licenseSlugCounts = slugCountsOf(data.map(e => e.license || 'Not stated'));
+
 // ---------------------------------------------------------------- counts
 
 const count = category => data.filter(e => e.category === category).length;
@@ -177,6 +193,8 @@ const detailStyle = `<style>
     .page.detail { width: min(860px, calc(100% - 32px)); }
     .crumbs { margin: 0 0 16px; color: var(--muted); font-size: 0.88rem; }
     .crumbs a { color: var(--muted); }
+    .crumbs a:hover { color: var(--text); }
+    #content:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
     .summary { margin: 16px 0 0; }
     .detail-description { margin: 8px 0 0; color: var(--muted); }
     .facts { display: grid; grid-template-columns: max-content 1fr; align-items: baseline; gap: 8px 24px; margin: 24px 0; padding: 24px; border-radius: var(--radius); background: var(--surface); }
@@ -188,8 +206,9 @@ const detailStyle = `<style>
   </style>`;
 
 const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230969da'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ET%3C/text%3E%3C/svg%3E" />`;
+const SKIP_LINK = '<a class="skip-link" href="#content">Skip to content</a>';
 const THEME_HEAD_SCRIPT = `<script>try { var t = localStorage.getItem('catalog-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>`;
-const THEME_BUTTON = '<button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>';
+const THEME_BUTTON = '<button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme" aria-pressed="false" title="Toggle color theme"><span aria-hidden="true">◐</span></button>';
 const THEME_TOGGLE_SCRIPT = `<script>(function () {
     var btn = document.getElementById('themeToggle');
     if (!btn) return;
@@ -198,9 +217,10 @@ const THEME_TOGGLE_SCRIPT = `<script>(function () {
     function isDark() { return root.dataset.theme === 'dark' || (!root.dataset.theme && media.matches); }
     function sync() {
       var dark = isDark();
-      var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      var label = dark ? 'Dark theme active, switch to light theme' : 'Light theme active, switch to dark theme';
+      btn.setAttribute('aria-pressed', String(dark));
       btn.setAttribute('aria-label', label);
-      btn.title = label;
+      btn.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
     }
     sync();
     if (media.addEventListener) media.addEventListener('change', sync);
@@ -294,19 +314,25 @@ function renderDetail(e) {
   const url = pageUrl(e);
   const source = safeUrl(e.sourceUrl);
   const download = safeUrl(e.downloadUrl);
-  const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)} ↗\uFE0E</a>`;
+  const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗\uFE0E</a>`;
+  const categoryHtml = e.category
+    ? `<a href="../../?category=${encodeURIComponent(filterParam(categorySlugCounts, e.category))}">${esc(e.category)}</a>`
+    : '—';
   const tasks = taskLabels(e);
   const taskHtml = tasks.length
-    ? tasks.map(t => `<a href="../../?task=${encodeURIComponent(slugify(t))}">${esc(t)}</a>`).join('; ')
+    ? tasks.map(t => `<a href="../../?task=${encodeURIComponent(filterParam(taskSlugCounts, t))}">${esc(t)}</a>`).join('; ')
+    : '—';
+  const licenseHtml = e.license
+    ? `<a href="../../?license=${encodeURIComponent(filterParam(licenseSlugCounts, e.license))}">${esc(e.license)}</a>`
     : '—';
   const rows = [
     ['Released', e.released ? esc(e.released) : '—'],
-    ['Category', esc(e.category || '—')],
+    ['Category', categoryHtml],
     ['Description', e.description ? esc(e.description) : '—'],
     ['Size', e.size ? esc(e.size) : '—'],
     ['Scale', e.scale ? esc(e.scale) : '—'],
     ['Task', taskHtml],
-    ['License', e.license ? esc(e.license) : '—'],
+    ['License', licenseHtml],
     ['Access', e.access ? esc(e.access) : '—'],
     ['Source', source ? ext(source, source) : '—'],
     ['Files', download ? ext(download, e.downloadLabel || 'Files') : '—']
@@ -338,11 +364,12 @@ function renderDetail(e) {
   ${jsonLd(datasetLd(e, summary))}
 </head>
 <body>
+  ${SKIP_LINK}
   <main class="page detail">
     <header class="topbar">
       <div>
         <p class="eyebrow"><a href="../../">${SITE_NAME}</a></p>
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Catalog</a> › ${esc(e.category)} › <span aria-current="page">${esc(e.dataset)}</span></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Catalog</a> › ${categoryHtml} › <span aria-current="page">${esc(e.dataset)}</span></nav>
       </div>
       <div class="header-actions">
         <a class="button" href="../../">All datasets</a>
@@ -350,14 +377,14 @@ function renderDetail(e) {
       </div>
     </header>
 
-    <h1>${esc(e.dataset)}</h1>
+    <h1 id="content" tabindex="-1">${esc(e.dataset)}</h1>
     <p class="summary">${esc(summary)}</p>${e.description ? `\n    <p class="detail-description">${esc(e.description)}</p>` : ''}
 
     <dl class="facts">
 ${rows.map(([k, v]) => `      <dt>${k}</dt><dd>${v}</dd>`).join('\n')}
     </dl>
 
-    <p><a href="${esc(report)}" target="_blank" rel="noopener">Report a problem with this entry ↗\uFE0E</a></p>
+    <p><a href="${esc(report)}" target="_blank" rel="noopener noreferrer">Report a problem with this entry ↗\uFE0E</a></p>
 
     <section aria-labelledby="related-heading">
       <h2 id="related-heading">Related datasets</h2>
@@ -384,6 +411,7 @@ ${list.map(o => `        <li><a href="../${o.slug}/">${esc(o.dataset)}</a></li>`
 
 const notFoundStyle = `<style>
     .page.not-found { width: min(860px, calc(100% - 32px)); }
+    #content:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
     .not-found-card { margin: 24px 0; padding: 32px 24px; border-radius: var(--radius); background: var(--surface); }
     .not-found-code { margin: 0 0 8px; color: var(--muted); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; }
     .not-found-text { margin: 12px 0 0; max-width: 56ch; color: var(--muted); }
@@ -409,6 +437,7 @@ function render404() {
   ${THEME_HEAD_SCRIPT}
 </head>
 <body>
+  ${SKIP_LINK}
   <main class="page not-found">
     <header class="topbar">
       <div>
@@ -420,7 +449,7 @@ function render404() {
       </div>
     </header>
 
-    <section class="not-found-card" aria-labelledby="not-found-heading">
+    <section class="not-found-card" id="content" tabindex="-1" aria-labelledby="not-found-heading">
       <p class="not-found-code">404</p>
       <h1 id="not-found-heading">Page not found</h1>
       <p class="not-found-text">This page does not exist. A dataset entry may have been renamed or removed if its source could no longer be verified.</p>
