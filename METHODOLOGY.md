@@ -167,7 +167,7 @@ Datasets published by companies, including paid ones, are listed on the same ter
 
 A dataset released by an individual or a company less than 30 days before it is submitted, without a paper or an institutional publisher, waits until it is 30 days old. A wait is not a rejection.
 
-Contributors do not need to update the dataset totals in the README. They are updated when a change is merged.
+Contributors do not need to edit `README.md` or update the dataset totals by hand. After editing `datasets.json`, run `node scripts/build.mjs` to regenerate `README.md` (including task groups and totals) and `node scripts/check.mjs` to validate the changes; CI checks that `README.md` is up to date on every pull request.
 
 ## Metadata
 
