@@ -1,7 +1,7 @@
 <!-- Generated from datasets.json by scripts/build.mjs. Edit datasets.json (and scripts/readme.tmpl.md for prose), then run: node scripts/build.mjs -->
 # Awesome Turkish Datasets
 
-[![Datasets](https://img.shields.io/badge/datasets-358-555)](https://bilalabic.github.io/awesome-turkish-datasets/) [![Catalog licence](https://img.shields.io/badge/catalog_licence-CC_BY_4.0-555)](LICENSE)
+[![Datasets](https://img.shields.io/badge/datasets-366-555)](https://bilalabic.github.io/awesome-turkish-datasets/) [![Catalog licence](https://img.shields.io/badge/catalog_licence-CC_BY_4.0-555)](LICENSE)
 
 A curated, verified catalog of datasets for Turkish across language, speech, vision, and multimodal AI: text corpora, LLM instruction and benchmark sets, speech recordings, OCR and vision-language data.
 
@@ -11,39 +11,39 @@ Turkish datasets are scattered across dataset cards, university pages, shared-ta
 
 Paid, gated and registration-gated datasets are listed alongside open ones, with their conditions stated. What is left out: releases whose Turkish portion cannot be separated from the other languages, resources that turn out to be a model, a tool or a paper rather than data, and datasets with no obtainable copy anywhere. [METHODOLOGY.md](METHODOLOGY.md) has the full rules.
 
-**358 datasets** — 253 text/NLP · 46 speech · 59 vision/multimodal
+**366 datasets** — 257 text/NLP · 48 speech · 61 vision/multimodal
 
 Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, task, license and access
 
 ## Contents
 
-- [Text, NLP & LLM](#text-nlp--llm) (253)
-  - [Language Modeling](#language-modeling) (34)
-  - [Instruction Tuning, Preference Optimization & Code](#instruction-tuning-preference-optimization--code) (35)
+- [Text, NLP & LLM](#text-nlp--llm) (257)
+  - [Language Modeling](#language-modeling) (35)
+  - [Instruction Tuning, Preference Optimization & Code](#instruction-tuning-preference-optimization--code) (37)
   - [Reasoning & Question Answering](#reasoning--question-answering) (25)
   - [Benchmarking & LLM Safety](#benchmarking--llm-safety) (21)
   - [Machine Translation & Summarization](#machine-translation--summarization) (28)
   - [Sentiment Analysis](#sentiment-analysis) (16)
   - [Offensive Language & Hate Speech](#offensive-language--hate-speech) (6)
   - [Text & News Classification](#text--news-classification) (10)
-  - [Named Entity Recognition, Intent & Slot Filling](#named-entity-recognition-intent--slot-filling) (16)
+  - [Named Entity Recognition, Intent & Slot Filling](#named-entity-recognition-intent--slot-filling) (17)
   - [Morphology, Syntax & Text Processing](#morphology-syntax--text-processing) (17)
   - [Inference, Similarity & Information Retrieval](#inference-similarity--information-retrieval) (8)
   - [Corpus Linguistics & Language Identification](#corpus-linguistics--language-identification) (14)
   - [Lexical Resources](#lexical-resources) (23)
-- [Speech & Audio](#speech--audio) (46)
+- [Speech & Audio](#speech--audio) (48)
   - [Automatic Speech Recognition & Text-to-Speech](#automatic-speech-recognition--text-to-speech) (22)
-  - [Language Identification, Keyword Spotting & Emotion](#language-identification-keyword-spotting--emotion) (7)
+  - [Language Identification, Keyword Spotting & Emotion](#language-identification-keyword-spotting--emotion) (9)
   - [Voice Activity Detection & Speaker Verification](#voice-activity-detection--speaker-verification) (3)
   - [Audio Captioning](#audio-captioning) (3)
   - [Spoken Language Understanding & Translation](#spoken-language-understanding--translation) (7)
   - [Pronunciation & Audio Lexicons](#pronunciation--audio-lexicons) (4)
-- [Vision, OCR & Multimodal](#vision-ocr--multimodal) (59)
+- [Vision, OCR & Multimodal](#vision-ocr--multimodal) (61)
   - [Image Captioning](#image-captioning) (16)
   - [Visual Question Answering & Document Retrieval](#visual-question-answering--document-retrieval) (9)
   - [Multimodal Instruction Tuning & Preference Optimization](#multimodal-instruction-tuning--preference-optimization) (5)
   - [Multimodal Benchmarking](#multimodal-benchmarking) (12)
-  - [OCR & Handwriting Recognition](#ocr--handwriting-recognition) (14)
+  - [OCR & Handwriting Recognition](#ocr--handwriting-recognition) (16)
   - [Object Detection & Sign Language Recognition](#object-detection--sign-language-recognition) (3)
 
 Within each section, entries are grouped by primary task and sorted newest first. Each entry reads **name** — description, then `release date · scale · size · task · licence · access`. A fact that is missing could not be verified. [How to read an entry](#how-to-read-an-entry) explains the rest.
@@ -52,6 +52,8 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 ### Language Modeling
 
+- **[Morfagen TBMM Tutanak](https://huggingface.co/datasets/morfagen/Morfagen_TBMM_Tutanak)** — Markdown Turkish parliamentary transcripts from TBMM PDF archives  
+  2026-11-18 · 34,427 entries (9,628 documents); 1,397,149 pages · 4.26 GB · Language Modeling · CC BY-NC 4.0 · Open · [Files](https://huggingface.co/datasets/morfagen/Morfagen_TBMM_Tutanak/tree/main)
 - **[GNACT](https://huggingface.co/datasets/boun-tabilab/turkish_parliamentary_data)** — Century of parliamentary transcripts, OCR-extracted text  
   2026-03-18 · 26,648 session transcripts; 1,936,297 pages · 7.2 GB · Language Modeling · CC BY-NC-SA 4.0 · Open · [Files](https://huggingface.co/datasets/boun-tabilab/turkish_parliamentary_data/tree/main)
 - **[temiz-wiki](https://huggingface.co/datasets/turkish-nlp-suite/temiz-Wiki)** — Cleaned Turkish Wikipedia text dump  
@@ -123,6 +125,10 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 ### Instruction Tuning, Preference Optimization & Code
 
+- **[ConvFill-TR-10k](https://huggingface.co/datasets/atasoglu/convfill-dataset-tr-10k)** — Synthetic Turkish voice-assistant filler dialogues derived from ConvFill  
+  2026-11-15 · 9,992 dialogues: 9,176 train, 405 validation, 411 test · 63.0 MB · Instruction Tuning · CC BY-SA 4.0 · Open · [Files](https://huggingface.co/datasets/atasoglu/convfill-dataset-tr-10k/tree/main)
+- **[FABLE-5.2-MAX-DATABASE](https://huggingface.co/datasets/KeremTT/FABLE-5.2-MAX-DATABASE)** — English-Turkish synthetic and multi-source LLM training compilation  
+  2026-11-09 · 57,413 Turkish rows (240,000 total) · 504.3 MB (all languages) · Instruction Tuning; Reasoning; Language Modeling · Open · [Files](https://huggingface.co/datasets/KeremTT/FABLE-5.2-MAX-DATABASE/tree/main)
 - **[Turkish-Python-instruction](https://huggingface.co/datasets/bysismo/Turkish-Python-instruction)** — Synthetic Python coding instructions  
   2026-07 · 4,876 rows · 2.8 MB · Instruction Tuning; Code Generation · CC BY-NC 4.0 · Open · [Files](https://huggingface.co/datasets/bysismo/Turkish-Python-instruction/tree/main)
 - **[Hermes Function Calling Türkçe](https://huggingface.co/datasets/Tuguberk/turkish-hermes-function-calling)** — Machine-translated function-calling and tool-use examples  
@@ -426,6 +432,8 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 ### Named Entity Recognition, Intent & Slot Filling
 
+- **[VBM695 Clinical Turkish Corpus](https://huggingface.co/datasets/burakozmen/vbm695-clinical-turkish-corpus)** — Template-based synthetic Turkish clinical dialogues, NER, test audio  
+  2026-11-09 · 160 sessions; 11,840 utterances; 275,905 tokens; 24 test clips (1.44 hours) · 195.8 MB · Named Entity Recognition; Summarization; Automatic Speech Recognition · Open · [Files](https://huggingface.co/datasets/burakozmen/vbm695-clinical-turkish-corpus/tree/main)
 - **[nm-kvkk-pii-6K](https://huggingface.co/datasets/newmindai/nm-kvkk-pii-6K)** — Synthetic Turkish documents with KVKK PII NER annotations  
   2026-09-17 · 5,780 synthetic documents; 28,761 mentions; 15,535 relations · 200.9 MB · Named Entity Recognition · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/newmindai/nm-kvkk-pii-6K/tree/main)
 - **[Turkish Privacy PII NER Dataset](https://huggingface.co/datasets/BTX24/turkish-privacy-pii-ner)** — Synthetic PII spans for named-entity recognition  
@@ -648,6 +656,10 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 ### Language Identification, Keyword Spotting & Emotion
 
+- **[Turkish Emotional Speech (100h)](https://huggingface.co/datasets/atasoglu/turkish-emotional-speech-100h)** — Synthetic expressive Turkish and code-switched emotional speech  
+  2026-11-03 · 94,397 clips; 100.9 hours; 5 synthetic voices · 17.1 GB · Speech Emotion Recognition; Text-to-Speech; Automatic Speech Recognition · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/atasoglu/turkish-emotional-speech-100h/tree/main)
+- **[Turkish Emotional Speech (11h)](https://huggingface.co/datasets/atasoglu/turkish-emotional-speech-11h)** — Synthetic expressive Turkish speech across eight emotions  
+  2026-11-01 · 9,783 clips; 11.06 hours; 5 synthetic voices · 1.76 GB · Speech Emotion Recognition; Text-to-Speech; Automatic Speech Recognition · Apache-2.0 · Open · [Files](https://huggingface.co/datasets/atasoglu/turkish-emotional-speech-11h/tree/main)
 - **[VoxLingua107 (Turkish)](https://huggingface.co/datasets/TalTechNLP/voxlingua107_wds)** — Speech data for language-identification models  
   2025-08 · 6,628 hours total; ~59 hours Turkish · ~6.9 GB (Turkish subset) · Language Identification · CC BY 4.0 · Open · [Files](https://huggingface.co/datasets/TalTechNLP/voxlingua107_wds/tree/main)
 - **[Multilingual Spoken Words Corpus (MSWC)](https://huggingface.co/datasets/MLCommons/ml_spoken_words)** — Forced-aligned Common Voice keyword clips, 50 languages  
@@ -811,6 +823,10 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 ### OCR & Handwriting Recognition
 
+- **[TurkishOCR-Bench](https://huggingface.co/datasets/moganai/TurkishOCR-Bench)** — Page-level Turkish OCR benchmark across ten document categories  
+  2026-11-10 · 488 page images; 368 documents; 10 categories · 255.8 MB · OCR & Handwriting Recognition; Benchmarking · Open · [Files](https://huggingface.co/datasets/moganai/TurkishOCR-Bench/tree/main)
+- **[Ottoman Turkish HTR Benchmark (Gold-500)](https://huggingface.co/datasets/OttomanNLP/benchmark-test-images)** — Unlabeled Ottoman manuscript lines for blind HTR benchmarking  
+  2026-11-07 · 500 unlabeled line images; 4 scripts · 49.2 MB (compressed archive) · OCR & Handwriting Recognition; Benchmarking · CC BY-NC 4.0 · Open · [Files](https://huggingface.co/datasets/OttomanNLP/benchmark-test-images/tree/main)
 - **[Ottoman Turkish Printed Pages](https://huggingface.co/datasets/enesyila/ottoman-turkish-printed-pages)** — Page images from 62 Ottoman printed volumes  
   2026-10-27 · 25,447 page images; 62 volumes · 8.25 GB · OCR & Handwriting Recognition · CC BY-NC 4.0 · Open · [Files](https://huggingface.co/datasets/enesyila/ottoman-turkish-printed-pages/tree/main)
 - **[Turkish Synthetic Documents](https://huggingface.co/datasets/moganai/turkish-synthetic-documents)** — Synthetic Turkish documents with OCR and QA  
