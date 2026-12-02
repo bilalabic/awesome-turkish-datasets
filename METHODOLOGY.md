@@ -165,7 +165,7 @@ Every submission is verified the same way, whoever sends it. A page written by t
 
 Datasets published by companies, including paid ones, are listed on the same terms as any other. Signs that a dataset exists mainly to promote something include fields that route users to a product or website, and the same submission sent to many lists at once. Neither sign decides on its own.
 
-A dataset released by an individual or a company less than 30 days before it is submitted, without a paper or an institutional publisher, waits until it is 30 days old. A wait is not a rejection.
+A dataset released by an individual or a company less than 14 days before it is submitted, without a paper or an institutional publisher, waits until it is 14 days old. A wait is not a rejection.
 
 Contributors do not need to edit `README.md` or update the dataset totals by hand. After editing `datasets.json`, run `node scripts/build.mjs` to regenerate `README.md` (including task groups and totals) and `node scripts/check.mjs` to validate the changes; CI checks that `README.md` is up to date on every pull request.
 

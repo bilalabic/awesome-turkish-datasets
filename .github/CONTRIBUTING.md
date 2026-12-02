@@ -38,7 +38,7 @@ You do not need to update README entries, task group headings or totals by hand:
 
 Authors are welcome to submit their own datasets. Please say whether you are the author, maintainer, employer or funder. A disclosed relationship does not count against a submission.
 
-A dataset released by an individual or a company less than 30 days earlier, with no paper or institutional publisher, waits until it is 30 days old. A wait is not a rejection.
+A dataset released by an individual or a company less than 14 days earlier, with no paper or institutional publisher, waits until it is 14 days old. A wait is not a rejection.
 
 ## What is not listed
 
