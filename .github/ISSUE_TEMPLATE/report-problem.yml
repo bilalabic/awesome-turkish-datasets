@@ -14,7 +14,7 @@ body:
       label: Problem type
       options:
         - dead link
-        - wrong licence
+        - wrong license
         - wrong size or scale
         - wrong date
         - duplicate

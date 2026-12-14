@@ -821,7 +821,7 @@ export function renderAnalysisMarkdown(summary) {
 
   const completenessRows = summary.completeness.map(c => {
     const note = c.field === 'license'
-      ? 'Left blank when source does not state a data licence or upstream terms conflict'
+      ? 'Left blank when source does not state a data license or upstream terms conflict'
       : c.field === 'released'
         ? 'Undated entries are excluded from time-series axes'
         : c.field === 'downloadUrl'
@@ -840,7 +840,7 @@ export function renderAnalysisMarkdown(summary) {
     '',
     '## Key Findings',
     '',
-    `- **Open access vs. permissive licensing:** ${t.open} of ${t.entries} entries (${t.openSharePct}%) are openly downloadable, but only **${t.openPermissive} (${t.openPermissiveSharePct}%)** carry an open permissive licence (\`CC0 1.0\`, \`CC BY\`, \`Apache-2.0\`, \`MIT\`, \`BSD-3-Clause\`, \`CDLA-Permissive-2.0\`, \`ODC Attribution\`). Another **${t.openUnstated} open entries (${t.openUnstatedShareOfOpenPct}% of open)** have their licence intentionally left blank because the source does not specify a data licence or upstream terms conflict.`,
+    `- **Open access vs. permissive licensing:** ${t.open} of ${t.entries} entries (${t.openSharePct}%) are openly downloadable, but only **${t.openPermissive} (${t.openPermissiveSharePct}%)** carry an open permissive license (\`CC0 1.0\`, \`CC BY\`, \`Apache-2.0\`, \`MIT\`, \`BSD-3-Clause\`, \`CDLA-Permissive-2.0\`, \`ODC Attribution\`). Another **${t.openUnstated} open entries (${t.openUnstatedShareOfOpenPct}% of open)** have their license intentionally left blank because the source does not specify a data license or upstream terms conflict.`,
     `- **Task-level bottlenecks:** **${zeroPerm.length} of ${t.primaryTaskCount} primary tasks** currently have zero open-permissive datasets, and **${scarceTasks.length} tasks** have 3 or fewer entries in total.`,
     `- **Recent release acceleration:** ${recentEra.total} of ${t.entries} entries (${recentSharePct}%) were released in ${recentEra.label}.`,
     `- **Platform concentration:** Canonical sources hosted on Hugging Face rose from **${earlyHfPct}%** (${earlyEra.label}) to **${recentHfPct}%** (${recentEra.label}), while persistent DOI repositories (Zenodo / OSF) account for **${doiTotal} entries (${doiPct}%)** across the entire catalog.`,
