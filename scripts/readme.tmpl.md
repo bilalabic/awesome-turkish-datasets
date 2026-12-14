@@ -13,9 +13,9 @@ Paid, gated and registration-gated datasets are listed alongside open ones, with
 
 **{{total}} datasets** — {{count:Text, NLP & LLM}} text/NLP · {{count:Speech & Audio}} speech · {{count:Vision, OCR & Multimodal}} vision/multimodal
 
-{{openCount}} entries are openly downloadable ({{openPermissiveCount}} under permissive licences; {{openUnstatedCount}} have unconfirmed or conflicting licences left blank). [Catalog analysis and charts →](analysis/README.md)
+{{openCount}} entries are openly downloadable ({{openPermissiveCount}} under permissive licences; {{openUnstatedCount}} have unconfirmed or conflicting licences left blank). [Catalog analysis and charts →](analysis/README.md) · [Interactive stats →](https://bilalabic.github.io/awesome-turkish-datasets/stats/)
 
-Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, task, license and access
+Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, task, license and access · [changelog](CHANGELOG.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/catalog-growth-dark.svg">
