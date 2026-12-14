@@ -13,7 +13,15 @@ Paid, gated and registration-gated datasets are listed alongside open ones, with
 
 **{{total}} datasets** — {{count:Text, NLP & LLM}} text/NLP · {{count:Speech & Audio}} speech · {{count:Vision, OCR & Multimodal}} vision/multimodal
 
+{{openCount}} entries are openly downloadable ({{openPermissiveCount}} under permissive licences; {{openUnstatedCount}} have unconfirmed or conflicting licences left blank). [Catalog analysis and charts →](analysis/README.md)
+
 Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, task, license and access
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/catalog-growth-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/catalog-growth.svg">
+  <img alt="Catalog growth by release year and modality" src="assets/catalog-growth.svg">
+</picture>
 
 ## Contents
 
@@ -61,4 +69,4 @@ The one rule is that every value must be traceable to an authoritative source: t
 
 ## License
 
-The catalog in this repository (README.md, datasets.json and METHODOLOGY.md) is licensed under [CC BY 4.0](LICENSE). The code of the searchable site and the scripts (_web/, scripts/ and .github/workflows/) is licensed under [Apache-2.0](LICENSES/Apache-2.0.txt). Each dataset carries its own license, listed above.
+The catalog in this repository (README.md, datasets.json, METHODOLOGY.md, analysis/ and assets/) is licensed under [CC BY 4.0](LICENSE). The code of the searchable site and the scripts (_web/, scripts/ and .github/workflows/) is licensed under [Apache-2.0](LICENSES/Apache-2.0.txt). Each dataset carries its own license, listed above.

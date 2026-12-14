@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 //
-// Generates README.md from datasets.json, scripts/task-groups.json and scripts/readme.tmpl.md.
+// Generates README.md, analysis/README.md, analysis/summary.json, and assets/*.svg
+// from datasets.json, scripts/task-groups.json and scripts/readme.tmpl.md.
 //
-//   node scripts/build.mjs           write README.md
-//   node scripts/build.mjs --check   exit 1 if README.md differs from the generated output
+//   node scripts/build.mjs           write generated files
+//   node scripts/build.mjs --check   exit 1 if any generated file differs
 //
 // No dependencies.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { resolve, join, dirname } from 'node:path';
+import { computeSummary, renderAnalysisArtifacts } from './build-analysis.mjs';
 
 export const KEYS = ['released', 'dataset', 'category', 'description', 'sourceUrl', 'downloadLabel',
   'downloadUrl', 'size', 'scale', 'task', 'license', 'access'];
@@ -100,9 +102,13 @@ export function renderSection(category, data, taskGroups = loadTaskGroups()) {
     .join('\n\n');
 }
 
-export function renderReadme(template, data, taskGroups = loadTaskGroups()) {
+export function renderReadme(template, data, taskGroups = loadTaskGroups(), summary = computeSummary(data)) {
+  const t = summary.totals;
   return template.replace(/\r\n/g, '\n').replace(/\{\{(\w+)(?::([^}]*))?\}\}/g, (_, kind, arg) => {
     if (kind === 'total' && arg === undefined) return String(data.length);
+    if (kind === 'openCount' && arg === undefined) return String(t.open);
+    if (kind === 'openPermissiveCount' && arg === undefined) return String(t.openPermissive);
+    if (kind === 'openUnstatedCount' && arg === undefined) return String(t.openUnstated);
     if (kind === 'toc' && arg === undefined) return renderToc(data, taskGroups);
     if (kind === 'count' && CATEGORIES.includes(arg)) return String(data.filter(e => e.category === arg).length);
     if (kind === 'entries' && CATEGORIES.includes(arg)) return renderSection(arg, data, taskGroups);
@@ -115,23 +121,30 @@ if (import.meta.filename === resolve(process.argv[1] ?? '')) {
   const args = process.argv.slice(2);
   if (args.some(a => a !== '--check')) { console.error('Usage: node scripts/build.mjs [--check]'); process.exit(2); }
   const root = resolve(import.meta.dirname, '..');
-  const data = JSON.parse(readFileSync(join(root, 'datasets.json'), 'utf8'));
+  const rawJson = readFileSync(join(root, 'datasets.json'), 'utf8');
+  const data = JSON.parse(rawJson);
   const taskGroups = loadTaskGroups(join(root, 'scripts', 'task-groups.json'));
+  const { summary, files: analysisFiles } = renderAnalysisArtifacts(data, rawJson);
   const outputs = {
-    'README.md': renderReadme(readFileSync(join(root, 'scripts', 'readme.tmpl.md'), 'utf8'), data, taskGroups)
+    'README.md': renderReadme(readFileSync(join(root, 'scripts', 'readme.tmpl.md'), 'utf8'), data, taskGroups, summary),
+    ...analysisFiles
   };
   if (args.includes('--check')) {
     const stale = Object.entries(outputs).filter(([f, text]) => {
       try { return readFileSync(join(root, f), 'utf8') !== text; } catch { return true; }
     }).map(([f]) => f);
     if (stale.length) {
-      console.error('README.md is out of date: run node scripts/build.mjs');
+      console.error('Generated files are out of date: run node scripts/build.mjs');
       console.error(`Differs from generated output: ${stale.join(', ')}`);
       process.exit(1);
     }
-    console.log(`README.md is up to date (${data.length} entries).`);
+    console.log(`Generated files are up to date (${data.length} entries, ${Object.keys(outputs).length} files).`);
   } else {
-    for (const [f, text] of Object.entries(outputs)) writeFileSync(join(root, f), text, { encoding: 'utf8' });
-    console.log(`Wrote README.md (${data.length} entries).`);
+    for (const [f, text] of Object.entries(outputs)) {
+      const target = join(root, f);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, text, { encoding: 'utf8' });
+    }
+    console.log(`Wrote ${Object.keys(outputs).length} generated files (${data.length} entries).`);
   }
 }

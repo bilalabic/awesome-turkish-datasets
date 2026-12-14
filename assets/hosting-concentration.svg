@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 316" width="860" height="316" role="img" aria-labelledby="title desc">
+  <title id="title">Awesome Turkish Datasets — Hosting Platform Concentration by Release Era</title>
+  <desc id="desc">Shift in canonical dataset hosting across release eras, showing Hugging Face concentration and persistent DOI archive coverage.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .title { font-size: 17px; font-weight: 650; fill: #24292f; }
+    .subtitle { font-size: 12px; fill: #5c6670; }
+    .axis-label { font-size: 11px; fill: #5c6670; }
+    .row-label { font-size: 12px; font-weight: 500; fill: #24292f; }
+    .val-label { font-size: 11px; font-weight: 600; fill: #24292f; }
+    .val-muted { font-size: 11px; fill: #5c6670; }
+    .legend { font-size: 11.5px; fill: #24292f; }
+    .bar-pct { font-size: 10.5px; font-weight: 600; }
+    .footer { font-size: 10.5px; fill: #5c6670; }
+  </style>
+  <rect x="0.5" y="0.5" width="859" height="315" rx="10" fill="#fbfbfc" stroke="#e4e7eb" />
+  <text x="24" y="34" class="title">Hosting Platform Concentration by Release Era</text>
+  <text x="24" y="53" class="subtitle">Share of canonical source URLs by hosting platform across release eras (100% stacked)</text>
+  <rect x="24" y="64" width="10" height="10" rx="2" fill="#0969da" />
+  <text x="39" y="73" class="legend">Hugging Face</text>
+  <rect x="135.8" y="64" width="10" height="10" rx="2" fill="#32383f" />
+  <text x="150.8" y="73" class="legend">GitHub</text>
+  <rect x="209.20000000000002" y="64" width="10" height="10" rx="2" fill="#cf6f69" />
+  <text x="224.20000000000002" y="73" class="legend">ELRA / LDC</text>
+  <rect x="308.20000000000005" y="64" width="10" height="10" rx="2" fill="#3d915a" />
+  <text x="323.20000000000005" y="73" class="legend">Zenodo / OSF (DOI)</text>
+  <rect x="458.40000000000003" y="64" width="10" height="10" rx="2" fill="#9aa5b1" />
+  <text x="473.40000000000003" y="73" class="legend">Academic &amp; Other</text>
+  <defs>
+    <clipPath id="hc-r0"><rect x="185" y="103.0" width="499" height="26" rx="4" /></clipPath>
+    <clipPath id="hc-r1"><rect x="185" y="147.0" width="499" height="26" rx="4" /></clipPath>
+    <clipPath id="hc-r2"><rect x="185" y="191.0" width="499" height="26" rx="4" /></clipPath>
+    <clipPath id="hc-r3"><rect x="185" y="235.0" width="499" height="26" rx="4" /></clipPath>
+  </defs>
+  <text x="173" y="120" text-anchor="end" class="row-label">All catalog (403)</text>
+  <g clip-path="url(#hc-r0)">
+    <rect x="185.0" y="103.0" width="299.6" height="26" fill="#0969da" />
+    <text x="334.8" y="120" text-anchor="middle" class="bar-pct" fill="#ffffff">60%</text>
+    <rect x="484.6" y="103.0" width="64.4" height="26" fill="#32383f" />
+    <text x="516.8" y="120" text-anchor="middle" class="bar-pct" fill="#ffffff">13%</text>
+    <rect x="549.0" y="103.0" width="35.9" height="26" fill="#cf6f69" />
+    <text x="567.0" y="120" text-anchor="middle" class="bar-pct" fill="#ffffff">7%</text>
+    <rect x="584.9" y="103.0" width="14.9" height="26" fill="#3d915a" />
+    <rect x="599.8" y="103.0" width="84.2" height="26" fill="#9aa5b1" />
+    <text x="641.9" y="120" text-anchor="middle" class="bar-pct" fill="#24292f">17%</text>
+  </g>
+  <rect x="185" y="103.0" width="499" height="26" fill="none" stroke="#e4e7eb" rx="4" />
+  <text x="696" y="120" class="val-muted"><tspan class="val-label">60% HF</tspan> · 3% DOI</text>
+  <line x1="24" y1="135" x2="836" y2="135" stroke="#e4e7eb" />
+  <text x="173" y="164" text-anchor="end" class="row-label">2022 and earlier (135)</text>
+  <g clip-path="url(#hc-r1)">
+    <rect x="185.0" y="147.0" width="59.1" height="26" fill="#0969da" />
+    <text x="214.6" y="164" text-anchor="middle" class="bar-pct" fill="#ffffff">12%</text>
+    <rect x="244.1" y="147.0" width="162.6" height="26" fill="#32383f" />
+    <text x="325.5" y="164" text-anchor="middle" class="bar-pct" fill="#ffffff">33%</text>
+    <rect x="406.8" y="147.0" width="66.5" height="26" fill="#cf6f69" />
+    <text x="440.0" y="164" text-anchor="middle" class="bar-pct" fill="#ffffff">13%</text>
+    <rect x="473.3" y="147.0" width="18.5" height="26" fill="#3d915a" />
+    <rect x="491.8" y="147.0" width="192.2" height="26" fill="#9aa5b1" />
+    <text x="587.9" y="164" text-anchor="middle" class="bar-pct" fill="#24292f">39%</text>
+  </g>
+  <rect x="185" y="147.0" width="499" height="26" fill="none" stroke="#e4e7eb" rx="4" />
+  <text x="696" y="164" class="val-muted"><tspan class="val-label">12% HF</tspan> · 3.7% DOI</text>
+  <text x="173" y="208" text-anchor="end" class="row-label">2023 (36)</text>
+  <g clip-path="url(#hc-r2)">
+    <rect x="185.0" y="191.0" width="360.4" height="26" fill="#0969da" />
+    <text x="365.2" y="208" text-anchor="middle" class="bar-pct" fill="#ffffff">72%</text>
+    <rect x="545.4" y="191.0" width="27.7" height="26" fill="#32383f" />
+    <rect x="573.1" y="191.0" width="97.0" height="26" fill="#cf6f69" />
+    <text x="621.6" y="208" text-anchor="middle" class="bar-pct" fill="#ffffff">19%</text>
+    <rect x="670.1" y="191.0" width="13.9" height="26" fill="#9aa5b1" />
+  </g>
+  <rect x="185" y="191.0" width="499" height="26" fill="none" stroke="#e4e7eb" rx="4" />
+  <text x="696" y="208" class="val-muted"><tspan class="val-label">72% HF</tspan> · 0% DOI</text>
+  <text x="173" y="252" text-anchor="end" class="row-label">2024–2026 (222)</text>
+  <g clip-path="url(#hc-r3)">
+    <rect x="185.0" y="235.0" width="449.5" height="26" fill="#0969da" />
+    <text x="409.8" y="252" text-anchor="middle" class="bar-pct" fill="#ffffff">90%</text>
+    <rect x="634.5" y="235.0" width="13.5" height="26" fill="#32383f" />
+    <rect x="648.0" y="235.0" width="9.0" height="26" fill="#cf6f69" />
+    <rect x="657.0" y="235.0" width="15.7" height="26" fill="#3d915a" />
+    <rect x="672.8" y="235.0" width="11.2" height="26" fill="#9aa5b1" />
+  </g>
+  <rect x="185" y="235.0" width="499" height="26" fill="none" stroke="#e4e7eb" rx="4" />
+  <text x="696" y="252" class="val-muted"><tspan class="val-label">90% HF</tspan> · 3.2% DOI</text>
+  <text x="24" y="300" class="footer">Source: datasets.json (403 entries; 10 undated entries included in All catalog only).</text>
+</svg>
