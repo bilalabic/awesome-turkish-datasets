@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { KEYS, CATEGORIES, sortSection } from './build.mjs';
+import { computeSummary, READINESS_TIERS, HOST_GROUPS } from './build-analysis.mjs';
 
 const BASE = 'https://bilalabic.github.io/awesome-turkish-datasets/';
 const REPO = 'https://github.com/bilalabic/awesome-turkish-datasets';
@@ -31,7 +32,9 @@ const out = resolve(outIndex === -1 ? '_site' : args[outIndex + 1]);
 
 const read = file => readFileSync(join(root, file), 'utf8').replace(/\r\n/g, '\n');
 const html = read('_web/index.html');
-const data = JSON.parse(read('datasets.json'));
+const rawJson = readFileSync(join(root, 'datasets.json'), 'utf8');
+const data = JSON.parse(rawJson);
+const summary = computeSummary(data, rawJson);
 
 // ---------------------------------------------------------------- helpers
 
@@ -116,6 +119,7 @@ const filterParam = (counts, value) => {
   return counts.get(slug) === 1 ? slug : value;
 };
 const categorySlugCounts = slugCountsOf(data.map(e => e.category));
+const accessSlugCounts = slugCountsOf(data.map(e => e.access));
 const taskSlugCounts = slugCountsOf(data.flatMap(taskLabels));
 const licenseSlugCounts = slugCountsOf(data.map(e => e.license || 'Not stated'));
 
@@ -377,6 +381,7 @@ function renderDetail(e) {
       </div>
       <div class="header-actions">
         <a class="button" href="../../">All datasets</a>
+        <a class="button" href="../../stats/">Stats</a>
         ${THEME_BUTTON}
       </div>
     </header>
@@ -401,6 +406,7 @@ ${list.map(o => `        <li><a href="../${o.slug}/">${esc(o.dataset)}</a></li>`
       <span>Every entry is checked against the dataset's own source before it is listed.</span>
       <span class="footer-links">
         <a href="../../">Catalog</a>
+        <a href="../../stats/">Stats</a>
         <a href="${METHODOLOGY}" target="_blank" rel="noopener noreferrer">Methodology ↗\uFE0E</a>
       </span>
     </footer>
@@ -449,6 +455,7 @@ function render404() {
       </div>
       <div class="header-actions">
         <a class="button" href="${BASE}">All datasets</a>
+        <a class="button" href="${BASE}stats/">Stats</a>
         ${THEME_BUTTON}
       </div>
     </header>
@@ -467,6 +474,439 @@ function render404() {
       <span>Every entry is checked against the dataset's own source before it is listed.</span>
       <span class="footer-links">
         <a href="${BASE}">Catalog</a>
+        <a href="${BASE}stats/">Stats</a>
+        <a href="${METHODOLOGY}" target="_blank" rel="noopener noreferrer">Methodology ↗\uFE0E</a>
+      </span>
+    </footer>
+  </main>
+  ${THEME_TOGGLE_SCRIPT}
+</body>
+</html>
+`;
+}
+
+// ---------------------------------------------------------------- stats page
+
+const statsStyle = `<style>
+    :root {
+      --tier-perm: #3d915a;
+      --tier-sa: #0969da;
+      --tier-nc: #8250df;
+      --tier-blank: #9aa5b1;
+      --tier-gated: #d0a03a;
+      --tier-paid: #cf6f69;
+      --host-gh: #32383f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --tier-perm: #5ea376;
+        --tier-sa: #5aa7f8;
+        --tier-nc: #a985ea;
+        --tier-blank: #57606a;
+        --tier-gated: #c4a259;
+        --tier-paid: #c47f7a;
+        --host-gh: #c9d1d9;
+      }
+    }
+    :root[data-theme="dark"] {
+      --tier-perm: #5ea376;
+      --tier-sa: #5aa7f8;
+      --tier-nc: #a985ea;
+      --tier-blank: #57606a;
+      --tier-gated: #c4a259;
+      --tier-paid: #c47f7a;
+      --host-gh: #c9d1d9;
+    }
+    .page.stats-page { width: min(1120px, calc(100% - 32px)); }
+    .crumbs { margin: 0 0 8px; color: var(--muted); font-size: 0.875rem; }
+    .crumbs a { color: var(--muted); }
+    .crumbs a:hover { color: var(--text); }
+    #content:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 24px 0 32px; }
+    .kpi-card { display: block; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: inherit; text-decoration: none; }
+    a.kpi-card:hover { background: var(--surface-strong); border-color: var(--accent); }
+    .kpi-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .kpi-value { display: block; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .kpi-label { display: block; margin-top: 4px; font-size: 0.875rem; font-weight: 600; }
+    .kpi-sub { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--muted); }
+    .stats-section { margin: 0 0 32px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+    .stats-section h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 650; }
+    .section-desc { margin: 0 0 16px; color: var(--muted); font-size: 0.875rem; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 16px; font-size: 0.8125rem; color: var(--text); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+    .stack-list { display: flex; flex-direction: column; gap: 12px; }
+    .stack-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 156px; align-items: center; gap: 12px; }
+    .stack-label { font-size: 0.875rem; font-weight: 500; color: var(--text); text-decoration: none; text-align: right; }
+    a.stack-label:hover { color: var(--accent); text-decoration: underline; }
+    .stack-track { display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+    .stack-seg { height: 100%; }
+    .stack-meta { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
+    .stack-meta strong { color: var(--text); font-weight: 600; }
+    .access-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .filter-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 0.8125rem; text-decoration: none; }
+    .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-pill strong { font-weight: 600; }
+    .growth-wrap svg { display: block; width: 100%; height: auto; }
+    .growth-details { margin-top: 12px; }
+    .growth-details summary { cursor: pointer; font-size: 0.8125rem; color: var(--muted); }
+    .task-bars { display: flex; flex-direction: column; gap: 6px; }
+    .task-row { display: grid; grid-template-columns: 230px minmax(0, 1fr) 108px; align-items: center; gap: 12px; padding: 3px 6px; border-radius: 6px; color: inherit; text-decoration: none; }
+    .task-row:hover { background: var(--surface); }
+    .task-row:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+    .task-name { font-size: 0.84rem; text-align: right; color: var(--text); }
+    .task-row:hover .task-name { color: var(--accent); }
+    .task-bar-outer { height: 14px; display: flex; align-items: center; }
+    .task-bar-inner { display: flex; height: 14px; border-radius: 3px; overflow: hidden; }
+    .task-count { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+    .task-count strong { color: var(--text); font-weight: 600; }
+    .zero-flag { color: var(--dot-paid); }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 32px; }
+    .two-col .stats-section { margin-bottom: 0; }
+    .rank-list { display: flex; flex-direction: column; gap: 8px; }
+    .rank-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 52px; align-items: center; gap: 10px; padding: 3px 6px; border-radius: 6px; color: inherit; text-decoration: none; font-size: 0.84rem; }
+    a.rank-row:hover { background: var(--surface); }
+    a.rank-row:hover .rank-name { color: var(--accent); }
+    .rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rank-track { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+    .rank-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .rank-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.8125rem; }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .mini-table th, .mini-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .mini-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .mini-table td.num, .mini-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .mini-table tr:last-child td { border-bottom: 0; }
+    .subhead { margin: 20px 0 10px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .stack-row { grid-template-columns: 140px minmax(0, 1fr) 128px; }
+      .task-row { grid-template-columns: 168px minmax(0, 1fr) 96px; }
+    }
+    @media (max-width: 600px) {
+      .stats-section { padding: 16px; }
+      .stack-row, .task-row { grid-template-columns: 1fr; gap: 4px; }
+      .stack-label, .task-name { text-align: left; }
+    }
+  </style>`;
+
+const TIER_VARS = {
+  openPermissive: 'var(--tier-perm)',
+  openShareAlike: 'var(--tier-sa)',
+  openNcOrCustom: 'var(--tier-nc)',
+  openUnstated: 'var(--tier-blank)',
+  gatedOrRegistration: 'var(--tier-gated)',
+  paid: 'var(--tier-paid)'
+};
+
+const HOST_VARS = {
+  huggingface: 'var(--accent)',
+  github: 'var(--host-gh)',
+  elraLdc: 'var(--tier-paid)',
+  doiArchive: 'var(--tier-perm)',
+  other: 'var(--tier-blank)'
+};
+
+function renderInlineGrowthSvg(s) {
+  const W = 820;
+  const H = 260;
+  const pad = { top: 24, right: 16, bottom: 32, left: 40 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+  const series = s.years.series;
+  const rawMax = Math.max(...series.map(x => x.total), 1);
+  const step = rawMax <= 100 ? 25 : 50;
+  const maxY = Math.max(step, Math.ceil((rawMax * 1.1) / step) * step);
+  const xStep = plotW / series.length;
+  const barW = Math.min(36, Math.max(16, Math.floor(xStep * 0.56)));
+  const yOf = v => pad.top + plotH - (v / maxY) * plotH;
+  const catVars = {
+    'Text, NLP & LLM': 'var(--accent)',
+    'Speech & Audio': 'var(--dot-open)',
+    'Vision, OCR & Multimodal': 'var(--dot-gated)'
+  };
+  const parts = [];
+  for (let v = 0; v <= maxY; v += step) {
+    const y = yOf(v).toFixed(1);
+    parts.push(`<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" ${v === 0 ? '' : 'stroke-dasharray="3 3"'} />`);
+    parts.push(`<text x="${pad.left - 8}" y="${Number(y) + 4}" text-anchor="end" fill="var(--muted)" font-size="11">${v}</text>`);
+  }
+  series.forEach((row, idx) => {
+    const cx = pad.left + (idx + 0.5) * xStep;
+    const x = cx - barW / 2;
+    let acc = 0;
+    for (const cat of CATEGORIES) {
+      const val = row.byCategory[cat] || 0;
+      if (val <= 0) continue;
+      const y1 = yOf(acc + val);
+      const y2 = yOf(acc);
+      parts.push(`<rect x="${x.toFixed(1)}" y="${y1.toFixed(1)}" width="${barW}" height="${Math.max(1, y2 - y1).toFixed(1)}" fill="${catVars[cat]}" />`);
+      acc += val;
+    }
+    if (row.total > 0) {
+      parts.push(`<text x="${cx.toFixed(1)}" y="${(yOf(row.total) - 5).toFixed(1)}" text-anchor="middle" fill="var(--muted)" font-size="11">${row.total}</text>`);
+    }
+    parts.push(`<text x="${cx.toFixed(1)}" y="${pad.top + plotH + 18}" text-anchor="middle" fill="var(--muted)" font-size="11">${esc(row.period)}</text>`);
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Annual dataset releases by modality from before 2016 to ${s.years.maxYear}">${parts.join('')}</svg>`;
+}
+
+function renderStatsPage() {
+  const t = summary.totals;
+  const title = `Catalog statistics | ${SITE_NAME}`;
+  const description = `Interactive statistics for ${t.entries} verified Turkish datasets across modalities, release years, licenses, tasks, and hosting platforms.`;
+  const url = `${BASE}stats/`;
+
+  const catHref = c => `../?category=${encodeURIComponent(filterParam(categorySlugCounts, c))}`;
+  const accHref = a => `../?access=${encodeURIComponent(filterParam(accessSlugCounts, a))}`;
+  const taskHref = task => `../?task=${encodeURIComponent(filterParam(taskSlugCounts, task))}`;
+  const licHref = lic => `../?license=${encodeURIComponent(filterParam(licenseSlugCounts, lic === '(unstated)' ? 'Not stated' : lic))}`;
+
+  const tierLegend = READINESS_TIERS.map(tier =>
+    `<span class="legend-item"><span class="swatch" style="background:${TIER_VARS[tier.key]}"></span>${esc(tier.label)}</span>`
+  ).join('');
+
+  const hostLegend = HOST_GROUPS.map(hg =>
+    `<span class="legend-item"><span class="swatch" style="background:${HOST_VARS[hg.key]}"></span>${esc(hg.label)}</span>`
+  ).join('');
+
+  const modalityRows = [
+    { label: 'All catalog', href: '../', total: t.entries, tiers: summary.readinessTiers.overall },
+    ...summary.categories.map(c => ({ label: c.name, href: catHref(c.name), total: c.count, tiers: c.tiers }))
+  ].map(row => {
+    const segs = READINESS_TIERS.map(tier => {
+      const n = row.tiers[tier.key] || 0;
+      if (!n) return '';
+      const w = ((n / row.total) * 100).toFixed(2);
+      return `<span class="stack-seg" style="width:${w}%;background:${TIER_VARS[tier.key]}" title="${esc(tier.label)}: ${n}"></span>`;
+    }).join('');
+    const permP = Math.round((row.tiers.openPermissive / row.total) * 100);
+    const openN = row.tiers.openPermissive + row.tiers.openShareAlike + row.tiers.openNcOrCustom + row.tiers.openUnstated;
+    const openP = Math.round((openN / row.total) * 100);
+    return `      <div class="stack-row">
+        <a class="stack-label" href="${esc(row.href)}">${esc(row.label)} (${row.total})</a>
+        <div class="stack-track" role="img" aria-label="${esc(row.label)}: ${permP}% open permissive, ${openP}% open">${segs}</div>
+        <span class="stack-meta"><strong>${permP}% perm.</strong> · ${openP}% open</span>
+      </div>`;
+  }).join('\n');
+
+  const accessPills = summary.access.map(a =>
+    `<a class="filter-pill" href="${esc(accHref(a.access))}"><span>${esc(a.access)}</span> <strong>${a.count}</strong> <span>(${a.sharePct}%)</span></a>`
+  ).join('\n        ');
+
+  const maxTaskTotal = Math.max(...summary.primaryTasks.map(x => x.total), 1);
+  const taskRows = summary.primaryTasks.map(item => {
+    const widthPct = ((item.total / maxTaskTotal) * 100).toFixed(2);
+    const segs = READINESS_TIERS.map(tier => {
+      const n = item.tiers[tier.key] || 0;
+      if (!n) return '';
+      const segPct = ((n / item.total) * 100).toFixed(2);
+      return `<span class="stack-seg" style="width:${segPct}%;background:${TIER_VARS[tier.key]}" title="${esc(tier.label)}: ${n}"></span>`;
+    }).join('');
+    const perm = item.tiers.openPermissive;
+    const permHtml = perm === 0 ? '<span class="zero-flag">0 perm.</span>' : `${perm} perm.`;
+    return `      <a class="task-row" href="${esc(taskHref(item.task))}">
+        <span class="task-name">${esc(item.task)}</span>
+        <span class="task-bar-outer"><span class="task-bar-inner" style="width:${widthPct}%">${segs}</span></span>
+        <span class="task-count"><strong>${item.total}</strong> (${permHtml})</span>
+      </a>`;
+  }).join('\n');
+
+  const topLicenses = summary.licenses.slice(0, 14);
+  const maxLic = Math.max(...topLicenses.map(l => l.count), 1);
+  const licenseRows = topLicenses.map(l => {
+    const label = l.license === '(unstated)' ? 'Not stated' : l.license;
+    const w = ((l.count / maxLic) * 100).toFixed(1);
+    return `        <a class="rank-row" href="${esc(licHref(l.license))}">
+          <span class="rank-name">${esc(label)}</span>
+          <span class="rank-track"><span class="rank-fill" style="width:${w}%"></span></span>
+          <span class="rank-val">${l.count}</span>
+        </a>`;
+  }).join('\n');
+
+  const eraRows = summary.hosting.byEra.map(era => {
+    const segs = HOST_GROUPS.map(hg => {
+      const n = era.counts[hg.key] || 0;
+      if (!n) return '';
+      const w = ((n / era.total) * 100).toFixed(2);
+      return `<span class="stack-seg" style="width:${w}%;background:${HOST_VARS[hg.key]}" title="${esc(hg.label)}: ${n}"></span>`;
+    }).join('');
+    const hfP = Math.round(((era.counts.huggingface || 0) / era.total) * 100);
+    return `        <div class="stack-row" style="grid-template-columns: 118px minmax(0, 1fr) 68px;">
+          <span class="stack-label">${esc(era.label)}</span>
+          <div class="stack-track" style="height:18px">${segs}</div>
+          <span class="stack-meta"><strong>${hfP}%</strong> HF</span>
+        </div>`;
+  }).join('\n');
+
+  const topDomainRows = summary.hosting.topDomains.slice(0, 8).map(d =>
+    `          <tr><td>${esc(d.domain)}</td><td class="num">${d.count}</td><td class="num">${d.sharePct}%</td></tr>`
+  ).join('\n');
+
+  const yearTableRows = summary.years.series.map(y =>
+    `          <tr><td>${esc(y.period)}</td><td class="num">${y.byCategory['Text, NLP & LLM']}</td><td class="num">${y.byCategory['Speech & Audio']}</td><td class="num">${y.byCategory['Vision, OCR & Multimodal']}</td><td class="num">${y.total}</td><td class="num">${y.cumulative}</td></tr>`
+  ).join('\n');
+
+  const completenessRows = summary.completeness.map(c =>
+    `          <tr><td><code>${esc(c.field)}</code></td><td class="num">${c.populated}</td><td class="num">${c.missing}</td><td class="num">${c.coveragePct}%</td></tr>`
+  ).join('\n');
+
+  const statsLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url,
+    isPartOf: { '@type': 'DataCatalog', name: SITE_NAME, url: BASE }
+  };
+
+  return `<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${url}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="${OG_IMAGE}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  ${FAVICON}
+  ${styleBlock}
+  ${statsStyle}
+  ${THEME_HEAD_SCRIPT}
+  ${jsonLd(statsLd)}
+</head>
+<body>
+  ${SKIP_LINK}
+  <main class="page stats-page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow"><a href="../">${SITE_NAME}</a></p>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Catalog</a> › <span aria-current="page">Stats</span></nav>
+        <h1 id="content" tabindex="-1">Catalog statistics</h1>
+        <p class="subtitle">Deterministic overview of ${t.entries.toLocaleString('en-US')} verified datasets. Click any modality, access type, task, or license to filter the catalog.</p>
+      </div>
+      <div class="header-actions">
+        <a class="button" href="../">All datasets</a>
+        <a class="button" href="${REPO}/blob/main/analysis/README.md" target="_blank" rel="noopener noreferrer">Analysis ↗\uFE0E</a>
+        ${THEME_BUTTON}
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Key catalog metrics">
+      <a class="kpi-card" href="../">
+        <span class="kpi-value">${t.entries.toLocaleString('en-US')}</span>
+        <span class="kpi-label">Verified datasets</span>
+        <span class="kpi-sub">${nText} text · ${nSpeech} speech · ${nVision} vision</span>
+      </a>
+      <a class="kpi-card" href="${esc(accHref('Open'))}">
+        <span class="kpi-value">${t.open.toLocaleString('en-US')}</span>
+        <span class="kpi-label">Open access (${t.openSharePct}%)</span>
+        <span class="kpi-sub">Publicly downloadable</span>
+      </a>
+      <div class="kpi-card">
+        <span class="kpi-value">${t.openPermissive.toLocaleString('en-US')}</span>
+        <span class="kpi-label">Open · Permissive (${t.openPermissiveSharePct}%)</span>
+        <span class="kpi-sub">CC0, CC BY, Apache, MIT, ODC</span>
+      </div>
+      <a class="kpi-card" href="${esc(accHref('Open'))}&amp;license=${encodeURIComponent(filterParam(licenseSlugCounts, 'Not stated'))}">
+        <span class="kpi-value">${t.openUnstated.toLocaleString('en-US')}</span>
+        <span class="kpi-label">Open · License unstated</span>
+        <span class="kpi-sub">${t.openUnstatedShareOfOpenPct}% of open entries left blank</span>
+      </a>
+    </section>
+
+    <section class="stats-section" aria-labelledby="readiness-heading">
+      <h2 id="readiness-heading">Access and license readiness</h2>
+      <p class="section-desc">Practical reuse breakdown across modalities. Blank licenses indicate unconfirmed or conflicting upstream terms per methodology.</p>
+      <div class="legend-row">${tierLegend}</div>
+      <div class="stack-list">
+${modalityRows}
+      </div>
+      <div class="access-pills" aria-label="Filter by access condition">
+        ${accessPills}
+      </div>
+    </section>
+
+    <section class="stats-section" aria-labelledby="growth-heading">
+      <h2 id="growth-heading">Releases by year</h2>
+      <p class="section-desc">${summary.years.datedEntries} dated entries shown (${summary.years.undatedEntries} undated entries excluded from the time axis).</p>
+      <div class="legend-row">
+        <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Text, NLP &amp; LLM</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--dot-open)"></span>Speech &amp; Audio</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--dot-gated)"></span>Vision, OCR &amp; Multimodal</span>
+      </div>
+      <div class="growth-wrap">${renderInlineGrowthSvg(summary)}</div>
+      <details class="growth-details">
+        <summary>View annual release table</summary>
+        <table class="mini-table">
+          <thead><tr><th>Period</th><th class="num">Text</th><th class="num">Speech</th><th class="num">Vision</th><th class="num">Total</th><th class="num">Cumulative</th></tr></thead>
+          <tbody>
+${yearTableRows}
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="stats-section" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Primary tasks and license gaps</h2>
+      <p class="section-desc">All ${summary.primaryTasks.length} primary tasks sorted by entry count. ${t.zeroPermissiveTaskCount} primary tasks currently have zero open-permissive datasets. Click any row to view matching entries.</p>
+      <div class="legend-row">${tierLegend}</div>
+      <div class="task-bars">
+${taskRows}
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="stats-section" aria-labelledby="licenses-heading">
+        <h2 id="licenses-heading">Top licenses</h2>
+        <p class="section-desc">Click any license to filter the catalog.</p>
+        <div class="rank-list">
+${licenseRows}
+        </div>
+      </section>
+
+      <section class="stats-section" aria-labelledby="hosting-heading">
+        <h2 id="hosting-heading">Hosting concentration</h2>
+        <p class="section-desc">Canonical source hosts by release era (${summary.hosting.undatedTotal} undated entries omitted from era rows).</p>
+        <div class="legend-row">${hostLegend}</div>
+        <div class="stack-list">
+${eraRows}
+        </div>
+        <h3 class="subhead">Top canonical domains</h3>
+        <table class="mini-table">
+          <thead><tr><th>Domain</th><th class="num">Entries</th><th class="num">Share</th></tr></thead>
+          <tbody>
+${topDomainRows}
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="stats-section" aria-labelledby="completeness-heading">
+      <h2 id="completeness-heading">Metadata completeness</h2>
+      <p class="section-desc">Fields are populated only when verifiable from canonical sources (SHA-256: <code>${summary.source.sha256.slice(0, 12)}</code>).</p>
+      <table class="mini-table">
+        <thead><tr><th>Field</th><th class="num">Populated</th><th class="num">Blank</th><th class="num">Coverage</th></tr></thead>
+        <tbody>
+${completenessRows}
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>Every entry is checked against the dataset's own source before it is listed.</span>
+      <span class="footer-links">
+        <a href="../">Catalog</a>
+        <a href="../datasets.json" download>datasets.json</a>
         <a href="${METHODOLOGY}" target="_blank" rel="noopener noreferrer">Methodology ↗\uFE0E</a>
       </span>
     </footer>
@@ -481,7 +921,7 @@ function render404() {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[BASE, ...data.map(pageUrl)].map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
+${[BASE, `${BASE}stats/`, ...data.map(pageUrl)].map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
 </urlset>
 `;
 
@@ -501,6 +941,7 @@ Every entry is checked against the dataset's own source before it is listed. Dat
 
 - [datasets.json](${BASE}datasets.json): the full catalog as JSON, one object per dataset
 - [datasets.csv](${BASE}datasets.csv): the full catalog as CSV, one row per dataset
+- [Catalog statistics](${BASE}stats/): interactive breakdown by modality, year, access, license, task, and host
 - [llms-full.txt](${BASE}llms-full.txt): every entry as Markdown, grouped by section
 - [Methodology](${METHODOLOGY}): how entries are verified
 
@@ -547,7 +988,9 @@ const write = (file, text) => {
 
 mkdirSync(out, { recursive: true });
 rmSync(join(out, 'd'), { recursive: true, force: true });
+rmSync(join(out, 'stats'), { recursive: true, force: true });
 write('index.html', index);
+write('stats/index.html', renderStatsPage());
 write('404.html', render404());
 copyFileSync(join(root, 'datasets.json'), join(out, 'datasets.json'));
 write('datasets.csv', datasetsCsv);
@@ -564,4 +1007,4 @@ for (const name of readdirSync(join(root, '_web'))) {
   if (statSync(source).isFile()) copyFileSync(source, join(out, name));
 }
 
-console.log(`Built ${out}: index + ${data.length} detail pages, 404, datasets.csv, sitemap with ${data.length + 1} URLs.`);
+console.log(`Built ${out}: index + stats + ${data.length} detail pages, 404, datasets.csv, sitemap with ${data.length + 2} URLs.`);

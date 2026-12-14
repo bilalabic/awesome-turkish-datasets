@@ -13,6 +13,7 @@ import { KEYS } from './build.mjs';
 
 const REQUIRED_FILES = [
   'index.html',
+  'stats/index.html',
   '404.html',
   'datasets.json',
   'datasets.csv',
@@ -481,6 +482,34 @@ if (presentFiles.has('index.html')) {
   }
 }
 
+// ---------------------------------------------------------------- stats/index.html
+
+if (presentFiles.has('stats/index.html')) {
+  const statsHtml = readFileSync(join(dir, 'stats/index.html'), 'utf8');
+  const leak = TEMPLATE_LEAK_RE.exec(statsHtml);
+  if (leak) {
+    err('stats/index.html', `contains template error token ${JSON.stringify(leak[0])}`);
+  }
+  const { jsonLds } = inspectScripts('stats/index.html', statsHtml);
+  const { hrefs } = inspectPageChrome('stats/index.html', statsHtml);
+  if (!jsonLds.some(obj => obj['@type'] === 'WebPage')) {
+    err('stats/index.html', 'expected a WebPage JSON-LD block');
+  }
+  for (const cat of new Set(data.map(e => e.category).filter(Boolean))) {
+    const wantHref = `../?category=${encodeURIComponent(filterParam(categorySlugCounts, cat))}`;
+    if (!hrefs.has(wantHref)) {
+      err('stats/index.html', `missing category filter link ${JSON.stringify(wantHref)}`);
+    }
+  }
+  const primaryTasks = new Set(data.map(e => String(e.task || '').split(';')[0].trim()).filter(Boolean));
+  for (const task of primaryTasks) {
+    const wantHref = `../?task=${encodeURIComponent(filterParam(taskSlugCounts, task))}`;
+    if (!hrefs.has(wantHref)) {
+      err('stats/index.html', `missing primary task filter link ${JSON.stringify(wantHref)}`);
+    }
+  }
+}
+
 // ---------------------------------------------------------------- 404.html
 
 if (presentFiles.has('404.html')) {
@@ -599,8 +628,11 @@ if (presentFiles.has('sitemap.xml')) {
 
   const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => unescapeXml(m[1].trim()));
   sitemapLocCount = locs.length;
-  if (locs.length !== data.length + 1) {
-    err('sitemap.xml', `expected ${data.length + 1} <loc> entries, found ${locs.length}`);
+  if (locs.length !== data.length + 2) {
+    err('sitemap.xml', `expected ${data.length + 2} <loc> entries, found ${locs.length}`);
+  }
+  if (!locs.some(loc => /\/stats\/$/.test(loc))) {
+    err('sitemap.xml', 'missing <loc> URL for stats/');
   }
 
   const seenLocs = new Set();

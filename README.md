@@ -13,9 +13,9 @@ Paid, gated and registration-gated datasets are listed alongside open ones, with
 
 **403 datasets** — 286 text/NLP · 55 speech · 62 vision/multimodal
 
-341 entries are openly downloadable (111 under permissive licences; 146 have unconfirmed or conflicting licences left blank). [Catalog analysis and charts →](analysis/README.md)
+341 entries are openly downloadable (111 under permissive licences; 146 have unconfirmed or conflicting licences left blank). [Catalog analysis and charts →](analysis/README.md) · [Interactive stats →](https://bilalabic.github.io/awesome-turkish-datasets/stats/)
 
-Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, task, license and access
+Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, task, license and access · [changelog](CHANGELOG.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/catalog-growth-dark.svg">
