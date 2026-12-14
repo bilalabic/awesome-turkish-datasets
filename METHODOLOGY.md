@@ -167,7 +167,7 @@ Datasets published by companies, including paid ones, are listed on the same ter
 
 A dataset released by an individual or a company less than 14 days before it is submitted, without a paper or an institutional publisher, waits until it is 14 days old. A wait is not a rejection.
 
-Contributors do not need to edit `README.md` or update the dataset totals by hand. After editing `datasets.json`, run `node scripts/build.mjs` to regenerate `README.md` (including task groups and totals) and `node scripts/check.mjs` to validate the changes; CI checks that `README.md` is up to date on every pull request.
+Contributors do not need to edit `README.md`, `analysis/`, or `assets/` by hand. After editing `datasets.json`, run `node scripts/build.mjs` to regenerate `README.md` (including task groups and totals), `analysis/`, and `assets/`, and run `node scripts/check.mjs` to validate the changes; CI checks that all generated files are up to date on every pull request.
 
 ## Metadata
 
@@ -179,7 +179,7 @@ Each entry in `datasets.json` has the following 12 fields, in this order. The RE
 | **dataset**       | Official dataset name                                                                                |
 | **category**      | Section of the README: Text, NLP & LLM; Speech & Audio; or Vision, OCR & Multimodal                  |
 | **description**   | Short description drawn from the official page, paper, or dataset card                               |
-| **sourceUrl**     | Canonical source: dataset card, repository, catalogue record, or project page                        |
+| **sourceUrl**     | Canonical source: dataset card, repository, catalog record, or project page                          |
 | **downloadLabel** | Link text for the download link (usually `Files`)                                                    |
 | **downloadUrl**   | Direct location of the files, where one is known                                                     |
 | **size**          | Storage size, with a qualifier such as (Turkish subset) when needed; a leading `~` means approximate |

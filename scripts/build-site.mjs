@@ -537,6 +537,8 @@ const statsStyle = `<style>
     .swatch { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
     .stack-list { display: flex; flex-direction: column; gap: 12px; }
     .stack-row { display: grid; grid-template-columns: 200px minmax(0, 1fr) 156px; align-items: center; gap: 12px; }
+    .stack-row.era-row { grid-template-columns: 126px minmax(0, 1fr) 68px; }
+    .stack-row.era-row .stack-track { height: 18px; }
     .stack-label { font-size: 0.875rem; font-weight: 500; color: var(--text); text-decoration: none; text-align: right; }
     a.stack-label:hover { color: var(--accent); text-decoration: underline; }
     .stack-track { display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
@@ -568,24 +570,32 @@ const statsStyle = `<style>
     a.rank-row:hover { background: var(--surface); }
     a.rank-row:hover .rank-name { color: var(--accent); }
     .rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .rank-track { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
-    .rank-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .rank-track { display: block; height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+    .rank-fill { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
     .rank-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.8125rem; }
-    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    .mini-table th, .mini-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    .mini-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
-    .mini-table td.num, .mini-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .mini-table tr:last-child td { border-bottom: 0; }
+    .mini-table-wrap { overflow-x: auto; max-width: 100%; }
+    table.mini-table { display: table; width: 100%; min-width: 0; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    table.mini-table thead { display: table-header-group; position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+    table.mini-table tbody { display: table-row-group; }
+    table.mini-table tr { display: table-row; margin: 0; padding: 0; border: 0; border-radius: 0; }
+    table.mini-table th, table.mini-table td { display: table-cell; position: static; padding: 8px 10px; border-bottom: 1px solid var(--border); background: transparent; box-shadow: none; text-align: left; text-transform: none; letter-spacing: 0; vertical-align: middle; }
+    table.mini-table td::before { display: none; content: none; }
+    table.mini-table th { color: var(--muted); font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+    table.mini-table th:nth-child(5), table.mini-table td:nth-child(5) { text-align: right; }
+    table.mini-table td.num, table.mini-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.mini-table tbody tr:last-child td { border-bottom: 0; }
     .subhead { margin: 20px 0 10px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
     @media (max-width: 900px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two-col { grid-template-columns: 1fr; }
       .stack-row { grid-template-columns: 140px minmax(0, 1fr) 128px; }
+      .stack-row.era-row { grid-template-columns: 126px minmax(0, 1fr) 68px; }
       .task-row { grid-template-columns: 168px minmax(0, 1fr) 96px; }
     }
     @media (max-width: 600px) {
       .stats-section { padding: 16px; }
-      .stack-row, .task-row { grid-template-columns: 1fr; gap: 4px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .stack-row, .stack-row.era-row, .task-row { grid-template-columns: 1fr; gap: 4px; }
       .stack-label, .task-name { text-align: left; }
     }
   </style>`;
@@ -732,9 +742,9 @@ function renderStatsPage() {
       return `<span class="stack-seg" style="width:${w}%;background:${HOST_VARS[hg.key]}" title="${esc(hg.label)}: ${n}"></span>`;
     }).join('');
     const hfP = Math.round(((era.counts.huggingface || 0) / era.total) * 100);
-    return `        <div class="stack-row" style="grid-template-columns: 118px minmax(0, 1fr) 68px;">
+    return `        <div class="stack-row era-row">
           <span class="stack-label">${esc(era.label)}</span>
-          <div class="stack-track" style="height:18px">${segs}</div>
+          <div class="stack-track">${segs}</div>
           <span class="stack-meta"><strong>${hfP}%</strong> HF</span>
         </div>`;
   }).join('\n');
@@ -847,12 +857,14 @@ ${modalityRows}
       <div class="growth-wrap">${renderInlineGrowthSvg(summary)}</div>
       <details class="growth-details">
         <summary>View annual release table</summary>
-        <table class="mini-table">
-          <thead><tr><th>Period</th><th class="num">Text</th><th class="num">Speech</th><th class="num">Vision</th><th class="num">Total</th><th class="num">Cumulative</th></tr></thead>
-          <tbody>
+        <div class="mini-table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>Period</th><th class="num">Text</th><th class="num">Speech</th><th class="num">Vision</th><th class="num">Total</th><th class="num">Cumulative</th></tr></thead>
+            <tbody>
 ${yearTableRows}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       </details>
     </section>
 
@@ -882,24 +894,28 @@ ${licenseRows}
 ${eraRows}
         </div>
         <h3 class="subhead">Top canonical domains</h3>
-        <table class="mini-table">
-          <thead><tr><th>Domain</th><th class="num">Entries</th><th class="num">Share</th></tr></thead>
-          <tbody>
+        <div class="mini-table-wrap">
+          <table class="mini-table">
+            <thead><tr><th>Domain</th><th class="num">Entries</th><th class="num">Share</th></tr></thead>
+            <tbody>
 ${topDomainRows}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
 
     <section class="stats-section" aria-labelledby="completeness-heading">
       <h2 id="completeness-heading">Metadata completeness</h2>
       <p class="section-desc">Fields are populated only when verifiable from canonical sources (SHA-256: <code>${summary.source.sha256.slice(0, 12)}</code>).</p>
-      <table class="mini-table">
-        <thead><tr><th>Field</th><th class="num">Populated</th><th class="num">Blank</th><th class="num">Coverage</th></tr></thead>
-        <tbody>
+      <div class="mini-table-wrap">
+        <table class="mini-table">
+          <thead><tr><th>Field</th><th class="num">Populated</th><th class="num">Blank</th><th class="num">Coverage</th></tr></thead>
+          <tbody>
 ${completenessRows}
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <footer>

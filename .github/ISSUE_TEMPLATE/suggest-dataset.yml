@@ -38,7 +38,7 @@ body:
   - type: input
     id: license
     attributes:
-      label: Licence as stated where the data is distributed
+      label: License as stated where the data is distributed
   - type: dropdown
     id: access
     attributes:

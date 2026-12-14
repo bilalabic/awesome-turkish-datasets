@@ -5,7 +5,7 @@ Deterministic profile of **403 verified datasets** in [`datasets.json`](../datas
 
 ## Key Findings
 
-- **Open access vs. permissive licensing:** 341 of 403 entries (84.6%) are openly downloadable, but only **111 (27.5%)** carry an open permissive licence (`CC0 1.0`, `CC BY`, `Apache-2.0`, `MIT`, `BSD-3-Clause`, `CDLA-Permissive-2.0`, `ODC Attribution`). Another **146 open entries (42.8% of open)** have their licence intentionally left blank because the source does not specify a data licence or upstream terms conflict.
+- **Open access vs. permissive licensing:** 341 of 403 entries (84.6%) are openly downloadable, but only **111 (27.5%)** carry an open permissive license (`CC0 1.0`, `CC BY`, `Apache-2.0`, `MIT`, `BSD-3-Clause`, `CDLA-Permissive-2.0`, `ODC Attribution`). Another **146 open entries (42.8% of open)** have their license intentionally left blank because the source does not specify a data license or upstream terms conflict.
 - **Task-level bottlenecks:** **7 of 35 primary tasks** currently have zero open-permissive datasets, and **9 tasks** have 3 or fewer entries in total.
 - **Recent release acceleration:** 222 of 403 entries (55.1%) were released in 2024–2026.
 - **Platform concentration:** Canonical sources hosted on Hugging Face rose from **11.9%** (2022 and earlier) to **90.1%** (2024–2026), while persistent DOI repositories (Zenodo / OSF) account for **12 entries (3%)** across the entire catalog.
@@ -77,7 +77,7 @@ Deterministic profile of **403 verified datasets** in [`datasets.json`](../datas
 | `size` | 354 / 403 | 87.8% | 49 | Blank when stored download size could not be measured from the source |
 | `scale` | 394 / 403 | 97.8% | 9 | Verified from canonical source |
 | `task` | 403 / 403 | 100% | 0 | Verified from canonical source |
-| `license` | 237 / 403 | 58.8% | 166 | Left blank when source does not state a data licence or upstream terms conflict |
+| `license` | 237 / 403 | 58.8% | 166 | Left blank when source does not state a data license or upstream terms conflict |
 | `downloadUrl` | 328 / 403 | 81.4% | 75 | Blank when files require manual request, registration, or purchase |
 
 ## Methodology Notes

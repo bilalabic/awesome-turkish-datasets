@@ -10,7 +10,7 @@ The catalog lists datasets for Turkish across language, speech, vision and multi
 
 **Open an issue.** No Git needed. Use the forms to [suggest a dataset](https://github.com/bilalabic/awesome-turkish-datasets/issues/new?template=suggest-dataset.yml) or [report a problem](https://github.com/bilalabic/awesome-turkish-datasets/issues/new?template=report-problem.yml) with an entry.
 
-**Send a pull request.** Edit only `datasets.json`, plus `scripts/readme.tmpl.md` if you are changing prose. Do not edit `README.md` by hand. Using Node.js 24, run:
+**Send a pull request.** Edit only `datasets.json`, plus `scripts/readme.tmpl.md` if you are changing prose. Do not edit `README.md`, `analysis/`, or `assets/` by hand. Using Node.js 24, run:
 
 ```sh
 node scripts/build.mjs
@@ -19,7 +19,7 @@ node scripts/build-site.mjs --out _site
 node scripts/check-site.mjs --dir _site
 ```
 
-`node scripts/build.mjs` regenerates `README.md` (including entries, task group headings and totals) from `datasets.json`, `scripts/task-groups.json` and `scripts/readme.tmpl.md`. `node scripts/check.mjs` validates the entries and `README.md` against the conventions below. The last two commands build and validate the static site in `_site` (ignored by Git). CI runs `node scripts/check.mjs`, `node scripts/build.mjs --check`, `node scripts/build-site.mjs --out _site` and `node scripts/check-site.mjs --dir _site` on Node.js 24 for every pull request.
+`node scripts/build.mjs` regenerates `README.md` (including entries, task group headings and totals), `analysis/README.md`, `analysis/summary.json`, and `assets/*.svg` from `datasets.json`, `scripts/task-groups.json` and `scripts/readme.tmpl.md`. `node scripts/check.mjs` validates the entries and `README.md` against the conventions below. The last two commands build and validate the static site in `_site` (ignored by Git). CI runs `node scripts/check.mjs`, `node scripts/build.mjs --check`, `node scripts/build-site.mjs --out _site` and `node scripts/check-site.mjs --dir _site` on Node.js 24 for every pull request.
 
 ## Entry fields
 
@@ -28,11 +28,11 @@ node scripts/check-site.mjs --dir _site
 - **Release date:** the earliest verifiable public release. For a dataset first published on Hugging Face, that is when its repository was created. The 2022-03-02 date Hugging Face shows for migrated datasets is not a release date.
 - **Size:** the size of the data files, in decimal units (KB, MB, GB).
 - **Task:** one or more controlled labels from [`scripts/task-groups.json`](../scripts/task-groups.json), with the primary task first and additional labels separated by `; `.
-- **Licence:** recorded only when it covers the data, not just the code or documentation. Leave it blank when the dataset's own sources disagree.
+- **License:** recorded only when it covers the data, not just the code or documentation. Leave it blank when the dataset's own sources disagree.
 - **Access:** one of `Open`, `Gated`, `Registration Required`, `Application Required` or `Paid`.
 - **Description:** 8 words or fewer. Say when the data is synthetic, translated or derived.
 
-You do not need to update README entries, task group headings or totals by hand: running `node scripts/build.mjs` updates them automatically from `datasets.json`, and CI checks that `README.md` is up to date with `node scripts/build.mjs --check`.
+You do not need to update README entries, task group headings, totals, analysis tables, or charts by hand: running `node scripts/build.mjs` updates them automatically from `datasets.json`, and CI verifies all generated files with `node scripts/build.mjs --check`.
 
 ## Disclosure
 
