@@ -121,7 +121,8 @@ const filterParam = (counts, value) => {
 const categorySlugCounts = slugCountsOf(data.map(e => e.category));
 const accessSlugCounts = slugCountsOf(data.map(e => e.access));
 const taskSlugCounts = slugCountsOf(data.flatMap(taskLabels));
-const licenseSlugCounts = slugCountsOf(data.map(e => e.license || 'Not stated'));
+const LICENSE_TIERS = ['Permissive', 'ShareAlike', 'NC / Custom', 'Not stated'];
+const licenseSlugCounts = slugCountsOf([...LICENSE_TIERS, ...data.map(e => e.license || 'Not stated')]);
 
 // ---------------------------------------------------------------- counts
 
@@ -546,6 +547,7 @@ const statsStyle = `<style>
     .stack-meta { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
     .stack-meta strong { color: var(--text); font-weight: 600; }
     .access-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .pill-group-label { width: 100%; margin: 0 0 2px; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .filter-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 0.8125rem; text-decoration: none; }
     .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
     .filter-pill strong { font-weight: 600; }
@@ -704,6 +706,18 @@ function renderStatsPage() {
     `<a class="filter-pill" href="${esc(accHref(a.access))}"><span>${esc(a.access)}</span> <strong>${a.count}</strong> <span>(${a.sharePct}%)</span></a>`
   ).join('\n        ');
 
+  const openTierPills = [
+    { key: 'openPermissive', tier: 'Permissive', label: 'Open · Permissive' },
+    { key: 'openShareAlike', tier: 'ShareAlike', label: 'Open · ShareAlike' },
+    { key: 'openNcOrCustom', tier: 'NC / Custom', label: 'Open · NC / Custom' },
+    { key: 'openUnstated', tier: 'Not stated', label: 'Open · Unstated' }
+  ].map(item => {
+    const count = summary.readinessTiers.overall[item.key] || 0;
+    const share = t.entries ? Number(((count / t.entries) * 100).toFixed(1)) : 0;
+    const href = `${accHref('Open')}&license=${encodeURIComponent(filterParam(licenseSlugCounts, item.tier))}`;
+    return `<a class="filter-pill" href="${esc(href)}"><span class="swatch" style="background:${TIER_VARS[item.key]}"></span><span>${esc(item.label)}</span> <strong>${count}</strong> <span>(${share}%)</span></a>`;
+  }).join('\n        ');
+
   const maxTaskTotal = Math.max(...summary.primaryTasks.map(x => x.total), 1);
   const taskRows = summary.primaryTasks.map(item => {
     const widthPct = ((item.total / maxTaskTotal) * 100).toFixed(2);
@@ -802,7 +816,7 @@ function renderStatsPage() {
         <p class="eyebrow"><a href="../">${SITE_NAME}</a></p>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Catalog</a> › <span aria-current="page">Stats</span></nav>
         <h1 id="content" tabindex="-1">Catalog statistics</h1>
-        <p class="subtitle">Deterministic overview of ${t.entries.toLocaleString('en-US')} verified datasets. Click any modality, access type, task, or license to filter the catalog.</p>
+        <p class="subtitle">Deterministic overview of ${t.entries.toLocaleString('en-US')} verified datasets. Click any modality, reuse tier, access type, task, or license to filter the catalog.</p>
       </div>
       <div class="header-actions">
         <a class="button" href="../">All datasets</a>
@@ -822,11 +836,11 @@ function renderStatsPage() {
         <span class="kpi-label">Open access (${t.openSharePct}%)</span>
         <span class="kpi-sub">Publicly downloadable</span>
       </a>
-      <div class="kpi-card">
+      <a class="kpi-card" href="${esc(accHref('Open'))}&amp;license=${encodeURIComponent(filterParam(licenseSlugCounts, 'Permissive'))}">
         <span class="kpi-value">${t.openPermissive.toLocaleString('en-US')}</span>
         <span class="kpi-label">Open · Permissive (${t.openPermissiveSharePct}%)</span>
         <span class="kpi-sub">CC0, CC BY, Apache, MIT, ODC</span>
-      </div>
+      </a>
       <a class="kpi-card" href="${esc(accHref('Open'))}&amp;license=${encodeURIComponent(filterParam(licenseSlugCounts, 'Not stated'))}">
         <span class="kpi-value">${t.openUnstated.toLocaleString('en-US')}</span>
         <span class="kpi-label">Open · License unstated</span>
@@ -841,7 +855,12 @@ function renderStatsPage() {
       <div class="stack-list">
 ${modalityRows}
       </div>
+      <div class="access-pills" aria-label="Filter by open reuse tier">
+        <span class="pill-group-label">Open reuse tiers</span>
+        ${openTierPills}
+      </div>
       <div class="access-pills" aria-label="Filter by access condition">
+        <span class="pill-group-label">Access conditions</span>
         ${accessPills}
       </div>
     </section>
