@@ -249,6 +249,7 @@ const LICENSES = {
   'CC BY-NC 3.0': 'https://creativecommons.org/licenses/by-nc/3.0/',
   'CC BY-NC-SA 3.0': 'https://creativecommons.org/licenses/by-nc-sa/3.0/',
   'CC BY-NC-ND 3.0': 'https://creativecommons.org/licenses/by-nc-nd/3.0/',
+  'CC BY 2.5': 'https://creativecommons.org/licenses/by/2.5/',
   'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/',
   'CC BY 2.0 FR': 'https://creativecommons.org/licenses/by/2.0/fr/',
   'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',

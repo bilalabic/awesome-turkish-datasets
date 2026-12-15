@@ -1,14 +1,14 @@
 <!-- Generated from datasets.json by scripts/build.mjs. Do not edit by hand; run: node scripts/build.mjs -->
 # Catalog Analysis
 
-Deterministic profile of **424 verified datasets** in [`datasets.json`](../datasets.json) (SHA-256: `48e9840a67ab`, machine-readable snapshot: [`summary.json`](summary.json)).
+Deterministic profile of **440 verified datasets** in [`datasets.json`](../datasets.json) (SHA-256: `c018fc090cd5`, machine-readable snapshot: [`summary.json`](summary.json)).
 
 ## Key Findings
 
-- **Open access vs. permissive licensing:** 361 of 424 entries (85.1%) are openly downloadable, but only **120 (28.3%)** carry an open permissive license (`CC0 1.0`, `CC BY`, `Apache-2.0`, `MIT`, `BSD-3-Clause`, `CDLA-Permissive-2.0`, `ODC Attribution`). Another **155 open entries (42.9% of open)** have their license intentionally left blank because the source does not specify a data license or upstream terms conflict.
-- **Task-level bottlenecks:** **4 of 35 primary tasks** currently have zero open-permissive datasets, and **6 tasks** have 3 or fewer entries in total.
-- **Recent release acceleration:** 238 of 424 entries (56.1%) were released in 2024–2026.
-- **Platform concentration:** Canonical sources hosted on Hugging Face rose from **12.4%** (2022 and earlier) to **89.5%** (2024–2026), while persistent DOI repositories (Zenodo / OSF) account for **14 entries (3.3%)** across the entire catalog.
+- **Open access vs. permissive licensing:** 377 of 440 entries (85.7%) are openly downloadable, but only **132 (30%)** carry an open permissive license (`CC0 1.0`, `CC BY`, `Apache-2.0`, `MIT`, `BSD-3-Clause`, `CDLA-Permissive-2.0`, `ODC Attribution`). Another **158 open entries (41.9% of open)** have their license intentionally left blank because the source does not specify a data license or upstream terms conflict.
+- **Task-level bottlenecks:** **1 of 35 primary tasks** currently have zero open-permissive datasets, and **5 tasks** have 3 or fewer entries in total.
+- **Recent release acceleration:** 254 of 440 entries (57.7%) were released in 2024–2026.
+- **Platform concentration:** Canonical sources hosted on Hugging Face rose from **12.4%** (2022 and earlier) to **89%** (2024–2026), while persistent DOI repositories (Zenodo / OSF) account for **16 entries (3.6%)** across the entire catalog.
 
 ## Catalog Growth
 
@@ -28,10 +28,10 @@ Deterministic profile of **424 verified datasets** in [`datasets.json`](../datas
 
 | Scope | Entries | Open · Permissive | Open · ShareAlike | Open · NC / Custom | Open · Unstated | Gated / Reg. | Paid |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **All catalog** | 424 | 120 (28.3%) | 51 | 35 | 155 (36.6%) | 32 | 31 |
-| Text, NLP & LLM | 300 | 85 (28.3%) | 46 | 20 | 108 (36%) | 24 | 17 |
-| Speech & Audio | 57 | 15 (26.3%) | 4 | 4 | 17 (29.8%) | 5 | 12 |
-| Vision, OCR & Multimodal | 67 | 20 (29.9%) | 1 | 11 | 30 (44.8%) | 3 | 2 |
+| **All catalog** | 440 | 132 (30%) | 52 | 35 | 158 (35.9%) | 32 | 31 |
+| Text, NLP & LLM | 307 | 92 (30%) | 46 | 20 | 108 (35.2%) | 24 | 17 |
+| Speech & Audio | 61 | 16 (26.2%) | 4 | 4 | 20 (32.8%) | 5 | 12 |
+| Vision, OCR & Multimodal | 72 | 24 (33.3%) | 2 | 11 | 30 (41.7%) | 3 | 2 |
 
 ## Primary Tasks and License Gaps
 
@@ -41,14 +41,11 @@ Deterministic profile of **424 verified datasets** in [`datasets.json`](../datas
   <img alt="Primary tasks by license readiness" src="../assets/task-license-gaps.svg">
 </picture>
 
-### Primary Tasks Without Open-Permissive Datasets (4)
+### Primary Tasks Without Open-Permissive Datasets (1)
 
 | Primary task | Entries | Open · ShareAlike | Open · NC / Custom | Open · Unstated | Gated / Reg. / Paid |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| News Classification | 4 | 0 | 0 | 4 | 0 |
 | Audio Captioning | 3 | 0 | 0 | 3 | 0 |
-| Object Detection | 1 | 0 | 0 | 1 | 0 |
-| Speaker Verification | 1 | 0 | 1 | 0 | 0 |
 
 ## Hosting Concentration and Archival Risk
 
@@ -60,22 +57,22 @@ Deterministic profile of **424 verified datasets** in [`datasets.json`](../datas
 
 | Era | Entries | Hugging Face | GitHub | ELRA / LDC | Zenodo / OSF (DOI) | Academic & Other |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **All catalog** | 424 | 257 (60.6%) | 57 (13.4%) | 29 | 14 (3.3%) | 67 |
+| **All catalog** | 440 | 270 (61.4%) | 58 (13.2%) | 29 | 16 (3.6%) | 67 |
 | 2022 and earlier | 137 | 17 (12.4%) | 45 (32.8%) | 18 | 6 (4.4%) | 51 |
 | 2023 | 39 | 27 (69.2%) | 4 (10.3%) | 7 | 0 (0%) | 1 |
-| 2024–2026 | 238 | 213 (89.5%) | 8 (3.4%) | 4 | 8 (3.4%) | 5 |
+| 2024–2026 | 254 | 226 (89%) | 9 (3.5%) | 4 | 10 (3.9%) | 5 |
 
 ## Metadata Completeness
 
 | Field | Populated | Coverage | Blank | Notes |
 | :--- | ---: | ---: | ---: | :--- |
-| `released` | 414 / 424 | 97.6% | 10 | Undated entries are excluded from time-series axes |
-| `description` | 424 / 424 | 100% | 0 | Verified from canonical source |
-| `size` | 374 / 424 | 88.2% | 50 | Blank when stored download size could not be measured from the source |
-| `scale` | 415 / 424 | 97.9% | 9 | Verified from canonical source |
-| `task` | 424 / 424 | 100% | 0 | Verified from canonical source |
-| `license` | 249 / 424 | 58.7% | 175 | Left blank when source does not state a data license or upstream terms conflict |
-| `downloadUrl` | 348 / 424 | 82.1% | 76 | Blank when files require manual request, registration, or purchase |
+| `released` | 430 / 440 | 97.7% | 10 | Undated entries are excluded from time-series axes |
+| `description` | 440 / 440 | 100% | 0 | Verified from canonical source |
+| `size` | 390 / 440 | 88.6% | 50 | Blank when stored download size could not be measured from the source |
+| `scale` | 431 / 440 | 98% | 9 | Verified from canonical source |
+| `task` | 440 / 440 | 100% | 0 | Verified from canonical source |
+| `license` | 262 / 440 | 59.5% | 178 | Left blank when source does not state a data license or upstream terms conflict |
+| `downloadUrl` | 363 / 440 | 82.5% | 77 | Blank when files require manual request, registration, or purchase |
 
 ## Methodology Notes
 
