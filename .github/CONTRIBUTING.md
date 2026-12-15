@@ -23,7 +23,7 @@ node scripts/check-site.mjs --dir _site
 
 ## Entry fields
 
-[How to read an entry](../README.md#how-to-read-an-entry) in the README explains the layout. In short:
+Each entry in `datasets.json` has 16 ordered string fields (`""` when unknown or inapplicable); see [METHODOLOGY.md](../METHODOLOGY.md#metadata) and [How to read an entry](../README.md#how-to-read-an-entry). In short:
 
 - **Release date:** the earliest verifiable public release. For a dataset first published on Hugging Face, that is when its repository was created. The 2022-03-02 date Hugging Face shows for migrated datasets is not a release date.
 - **Size:** the size of the data files, in decimal units (KB, MB, GB).
@@ -31,6 +31,10 @@ node scripts/check-site.mjs --dir _site
 - **License:** recorded only when it covers the data, not just the code or documentation. Leave it blank when the dataset's own sources disagree.
 - **Access:** one of `Open`, `Gated`, `Registration Required`, `Application Required` or `Paid`.
 - **Description:** 8 words or fewer. Say when the data is synthetic, translated or derived.
+- **Origin:** one of `Original`, `Translated`, `Synthetic`, `Template`, `Derived`, or blank when undocumented or substantially mixed.
+- **Derivative of (`derivativeOf`):** exact `dataset` name(s) of direct upstream parent(s) already listed in `datasets.json`, separated by `; ` (leave blank for standalone entries or external upstreams).
+- **Paper URL (`paperUrl`):** canonical paper link (`arXiv`, `ACL Anthology`, `DOI`, or official proceedings page) when distinct from `sourceUrl` and `downloadUrl`.
+- **Last verified (`lastVerified`):** UTC `YYYY-MM-DD` date of the most recent live inspection of the primary source; leave blank if not directly inspected.
 
 You do not need to update README entries, task group headings, totals, analysis tables, or charts by hand: running `node scripts/build.mjs` updates them automatically from `datasets.json`, and CI verifies all generated files with `node scripts/build.mjs --check`.
 

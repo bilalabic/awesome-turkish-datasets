@@ -11,7 +11,11 @@
   "scale": "750 rows",
   "task": "LLM Safety",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05",
@@ -25,7 +29,11 @@
   "scale": "234,345 labeled rows",
   "task": "Sentiment Analysis; Offensive Language & Hate Speech",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "MusteriYorumlari; BuyukSinema; TurkishHateMap (Hate Map of Türkiye)",
+  "paperUrl": "https://arxiv.org/abs/2512.22100",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-04",
@@ -39,7 +47,11 @@
   "scale": "813,313 rows across 8 tasks",
   "task": "Benchmarking",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "TrCOLA; BuyukSinema; Havadis; OzenliDerlem; AkademikDerlem; ForumSohbetleri",
+  "paperUrl": "https://arxiv.org/abs/2512.22100",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024",
@@ -53,7 +65,11 @@
   "scale": "~14.3K Turkish items",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2412.03304",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-05",
@@ -67,7 +83,11 @@
   "scale": "113,082 rows: 104,791 train and 8,291 validation",
   "task": "Question Answering",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2401.03590",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023",
@@ -81,7 +101,11 @@
   "scale": "51,563 rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2022",
@@ -95,7 +119,11 @@
   "scale": "16,521 Turkish utterances",
   "task": "Intent & Slot Filling",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2204.08582",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022",
@@ -109,7 +137,11 @@
   "scale": "150,000 reviews: 50K positive, 50K negative, 50K neutral",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1177/01655515221074328",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021",
@@ -123,7 +155,11 @@
   "scale": "600 texts (300 ironic, 300 non-ironic)",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Turkish Irony Dataset",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021",
@@ -137,7 +173,11 @@
   "scale": "18,687 sentences; 178,658 tokens",
   "task": "Dependency Parsing",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "KeNet",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018",
@@ -151,7 +191,11 @@
   "scale": "77,330 synsets; 109,049 members",
   "task": "Lexical Resource",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -165,7 +209,11 @@
   "scale": "260,000 total; 10,000 Turkish questions",
   "task": "Question Answering",
   "license": "CC BY-SA 3.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2007.15207",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -179,7 +227,11 @@
   "scale": "273,617 Turkish article-summary pairs",
   "task": "Summarization",
   "license": "Non-commercial research use",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -193,7 +245,11 @@
   "scale": "2,188 deduplicated annotated tweets in v1.1; 2,287 in v1.0",
   "task": "Text Classification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.conll-1.31/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -207,7 +263,11 @@
   "scale": "9,761 sentences; 121,835 tokens; 125,212 syntactic words",
   "task": "Dependency Parsing",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Turkish National Corpus (TNC)",
+  "paperUrl": "https://arxiv.org/abs/2207.11782",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -221,7 +281,11 @@
   "scale": "~770K total; 4,503 Turkish pairs",
   "task": "Summarization",
   "license": "CC BY-NC-SA 3.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2010.03093",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -235,7 +299,11 @@
   "scale": "600 Turkish items: 100 validation and 500 test",
   "task": "Reasoning",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.emnlp-main.185/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019-02",
@@ -249,7 +317,11 @@
   "scale": "5,871 Turkish utterances",
   "task": "Intent & Slot Filling",
   "license": "LDC User Agreement",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2019",
@@ -263,7 +335,11 @@
   "scale": "40,000 Turkish sentences",
   "task": "Named Entity Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1902.00193",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019",
@@ -277,7 +353,11 @@
   "scale": "240 paragraphs; 1,190 Turkish question-answer pairs",
   "task": "Question Answering",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1910.11856",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019-12",
@@ -291,7 +371,11 @@
   "scale": "9,200 question-answer pairs; 2,507 paragraphs",
   "task": "Question Answering",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018",
@@ -305,7 +389,11 @@
   "scale": "34,673 sentences; 460,669 tokens",
   "task": "Morphology & Text Processing",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1805.07946",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018",
@@ -319,7 +407,11 @@
   "scale": "",
   "task": "Language Modeling",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018",
@@ -333,7 +425,11 @@
   "scale": "112,500 total; 7,500 Turkish pairs",
   "task": "Inference & Semantic Similarity",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1809.05053",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -347,7 +443,11 @@
   "scale": "5,635 sentences; 56,422 tokens; 58,096 syntactic words",
   "task": "Dependency Parsing",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "METU Turkish Corpus (MTC)",
+  "paperUrl": "https://doi.org/10.3906/elk-1706-81",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "",
@@ -361,7 +461,11 @@
   "scale": "207,678 aligned Turkish-English sentence pairs",
   "task": "Machine Translation",
   "license": "CC BY-SA 3.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2012",
@@ -375,7 +479,11 @@
   "scale": "491 million tokens",
   "task": "Corpus Linguistics; Language Modeling",
   "license": "",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Derived",
+  "derivativeOf": "Boun Web Corpus",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2012",
@@ -389,7 +497,11 @@
   "scale": "50 million words from Turkish texts, 1990-2013",
   "task": "Corpus Linguistics; Language Modeling",
   "license": "Non-commercial research use",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2015-06",
@@ -403,7 +515,11 @@
   "scale": "",
   "task": "Dependency Parsing",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2017-12",
@@ -417,7 +533,11 @@
   "scale": "",
   "task": "Dependency Parsing",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "",
@@ -431,7 +551,11 @@
   "scale": "4.9 million tokens",
   "task": "Corpus Linguistics",
   "license": "",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2003-12-19",
@@ -445,7 +569,11 @@
   "scale": "75 news articles across 5 topics",
   "task": "News Classification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2013",
@@ -459,7 +587,11 @@
   "scale": "2,338 posts; 18,030 Turkish tokens",
   "task": "Language Identification",
   "license": "",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019-01",
@@ -473,7 +605,11 @@
   "scale": "1,065 tweets",
   "task": "Named Entity Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1901.04787",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-04",
@@ -487,7 +623,11 @@
   "scale": "8,517 sentences (1,617 occupations; 96 adjectives; 120 gendered pairs)",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -501,7 +641,11 @@
   "scale": "1,425 entity annotations",
   "task": "Named Entity Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "METU Turkish Corpus (MTC)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -515,7 +659,11 @@
   "scale": "1,029 tweets; 16,992 tokens",
   "task": "Morphology & Text Processing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022",
@@ -529,7 +677,11 @@
   "scale": "50 UCCA-annotated sentences",
   "task": "Dependency Parsing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2017",
@@ -543,7 +695,11 @@
   "scale": "",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2013",
@@ -557,7 +713,11 @@
   "scale": "10,662 movie reviews; 5,600 product reviews",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-11",
@@ -571,7 +731,11 @@
   "scale": "390 sentences",
   "task": "Language Identification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/W18-6115/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2014",
@@ -585,7 +749,11 @@
   "scale": "868 tweets; 1,322 entity annotations",
   "task": "Named Entity Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2023",
@@ -599,7 +767,11 @@
   "scale": "28,808 tweet-reply pairs",
   "task": "Offensive Language & Hate Speech",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-10",
@@ -613,7 +785,11 @@
   "scale": "668,109 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1007/978-3-031-70563-2_16",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-02",
@@ -627,7 +803,11 @@
   "scale": "1,330 Turkish rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-10",
@@ -641,7 +821,11 @@
   "scale": "5,579 Turkish rows",
   "task": "Instruction Tuning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022",
@@ -655,7 +839,11 @@
   "scale": "5,000 tweets",
   "task": "Named Entity Recognition",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2022.lrec-1.484/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -669,7 +857,11 @@
   "scale": "2,000 annotated tweets",
   "task": "Morphology & Text Processing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -683,7 +875,11 @@
   "scale": "220 sentences (110 ironic)",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -697,7 +893,11 @@
   "scale": "66,019 rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "merve/turkish_instructions",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-04",
@@ -711,7 +911,11 @@
   "scale": "327 rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -725,7 +929,11 @@
   "scale": "817 questions in 2 formats (1,634 rows)",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -739,7 +947,11 @@
   "scale": "811 annotated sentences",
   "task": "Named Entity Recognition",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "",
@@ -753,7 +965,11 @@
   "scale": "",
   "task": "Lexical Resource",
   "license": "BabelNet Non-Commercial license",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-04",
@@ -767,7 +983,11 @@
   "scale": "67,017 Turkish rows",
   "task": "Instruction Tuning",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2305.15011",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-12",
@@ -781,7 +1001,11 @@
   "scale": "4,961 Turkish rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-12",
@@ -795,7 +1019,11 @@
   "scale": "4,957 Turkish rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "instruction-turkish-poems",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-09",
@@ -809,7 +1037,11 @@
   "scale": "44,549 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2023.acl-long.768/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-05",
@@ -823,7 +1055,11 @@
   "scale": "4,380 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2023.acl-long.768/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-09",
@@ -837,7 +1073,11 @@
   "scale": "41,377 Turkish rows",
   "task": "Question Answering",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "TR-MMLU (Turkish MMLU)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018",
@@ -851,7 +1091,11 @@
   "scale": "34,770 Turkish-English sentence pairs",
   "task": "Machine Translation",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05",
@@ -865,7 +1109,11 @@
   "scale": "50K examples",
   "task": "Reasoning; Question Answering",
   "license": "Gemma Terms of Use",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2008",
@@ -879,7 +1127,11 @@
   "scale": "408,305 documents; 72 queries",
   "task": "Information Retrieval",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2009",
@@ -893,7 +1145,11 @@
   "scale": "491M tokens; 423M words",
   "task": "Language Modeling",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-09",
@@ -907,7 +1163,11 @@
   "scale": "45,331 Turkish rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-07",
@@ -921,7 +1181,11 @@
   "scale": "87,328 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "BeyazPerde All Movie Reviews; BeyazPerde Top 300 Movie Reviews; sinefil-movie-revs",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-11",
@@ -935,7 +1199,11 @@
   "scale": "9,075,453 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-10",
@@ -949,7 +1217,11 @@
   "scale": "88M Turkish pages; 71B Turkish tokens",
   "task": "Language Modeling",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1910.10683",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -963,7 +1235,11 @@
   "scale": "2,736M tokens",
   "task": "Language Modeling",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.acl-main.747/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -977,7 +1253,11 @@
   "scale": "13,650,311 aligned pairs (largest listed Turkish pair)",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.emnlp-main.480/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-11",
@@ -991,7 +1271,11 @@
   "scale": "47,045,956 Turkish-English sentence pairs",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2004-04",
@@ -1005,7 +1289,11 @@
   "scale": "33 children, ages 2;0-4;8",
   "task": "Corpus Linguistics",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2012-03",
@@ -1019,7 +1307,11 @@
   "scale": "1 child, ages 1;4-2;4",
   "task": "Corpus Linguistics",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016-07",
@@ -1033,7 +1325,11 @@
   "scale": "2,000 phrases (28 languages)",
   "task": "Lexical Resource",
   "license": "ELRA END USER",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016-07",
@@ -1047,7 +1343,11 @@
   "scale": "10,000 words per language (32 languages)",
   "task": "Lexical Resource",
   "license": "ELRA END USER",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "",
@@ -1061,7 +1361,11 @@
   "scale": "28+ million tokens; 25,915 columns",
   "task": "Language Modeling",
   "license": "",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2004",
@@ -1075,7 +1379,11 @@
   "scale": "34.1M edges (153,090 Turkish); 65,892 Turkish terms",
   "task": "Lexical Resource",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1612.03975",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019-08",
@@ -1089,7 +1397,11 @@
   "scale": "51,308 Turkish entries",
   "task": "Lexical Resource",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "ConceptNet; OpenSubtitles",
+  "paperUrl": "https://arxiv.org/abs/1704.03560",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "",
@@ -1103,7 +1415,11 @@
   "scale": "450,000+ tokens; 15,053 entries",
   "task": "Corpus Linguistics",
   "license": "",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2017",
@@ -1117,7 +1433,11 @@
   "scale": "3,477M Turkish words",
   "task": "Language Modeling",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-05",
@@ -1131,7 +1451,11 @@
   "scale": "175 Turkish rows",
   "task": "Summarization",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2023.acl-long.768/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022",
@@ -1145,7 +1469,11 @@
   "scale": "168,748 tokens; 123 speakers",
   "task": "Corpus Linguistics",
   "license": "",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "",
@@ -1159,7 +1487,11 @@
   "scale": "7.5+ million tokens",
   "task": "Corpus Linguistics",
   "license": "",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -1173,7 +1505,11 @@
   "scale": "9,850-entry Turkish-English dictionary",
   "task": "Lexical Resource",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.lrec-1.499/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-05",
@@ -1187,7 +1523,11 @@
   "scale": "15,014 Turkish rows",
   "task": "Instruction Tuning",
   "license": "CC BY-SA 3.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-01",
@@ -1201,7 +1541,11 @@
   "scale": "3,979 Turkish rows",
   "task": "Preference Optimization",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "1994",
@@ -1215,7 +1559,11 @@
   "scale": "283K Turkish words across two subcorpora",
   "task": "Language Modeling",
   "license": "ECI/MCI Agreement",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2020-05-02",
@@ -1229,7 +1577,11 @@
   "scale": "2,368 aligned pairs (largest listed Turkish pair)",
   "task": "Machine Translation",
   "license": "CC BY-SA 3.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-04",
@@ -1243,7 +1595,11 @@
   "scale": "60,563 rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2017",
@@ -1257,7 +1613,11 @@
   "scale": "~700K sentences per version (6 versions)",
   "task": "Named Entity Recognition; Text Classification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1702.02363",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02",
@@ -1271,7 +1631,11 @@
   "scale": "208,640 Turkish rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2014-05",
@@ -1285,7 +1649,11 @@
   "scale": "23,706 aligned pairs (largest listed Turkish pair)",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -1299,7 +1667,11 @@
   "scale": "3,000 Turkish rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "",
@@ -1313,7 +1685,11 @@
   "scale": "4.4+ million tokens; 7,287 articles",
   "task": "Language Modeling",
   "license": "",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-10",
@@ -1327,7 +1703,11 @@
   "scale": "428 Turkish rows",
   "task": "Question Answering",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2026-01",
@@ -1341,7 +1721,11 @@
   "scale": "58,171,145 Turkish rows",
   "task": "Machine Translation",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "FineWeb 2",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -1355,7 +1739,11 @@
   "scale": "95.1M Turkish documents; 41.9B Turkish words",
   "task": "Language Modeling",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2506.20920",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05",
@@ -1369,7 +1757,11 @@
   "scale": "2,925,975 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1007/978-3-031-70563-2_16",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019-08",
@@ -1383,7 +1775,11 @@
   "scale": "5,292 users; 100 tweets each",
   "task": "Text Classification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2023",
@@ -1397,7 +1793,11 @@
   "scale": "200 geographical entities (16 languages)",
   "task": "Lexical Resource",
   "license": "ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023",
@@ -1411,7 +1811,11 @@
   "scale": "",
   "task": "Lexical Resource",
   "license": "ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-10",
@@ -1425,7 +1829,11 @@
   "scale": "",
   "task": "Lexical Resource",
   "license": "ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-10",
@@ -1439,7 +1847,11 @@
   "scale": "100 Turkish rows",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2510.24081",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2015",
@@ -1453,7 +1865,11 @@
   "scale": "7,838 aligned pairs (largest listed Turkish pair)",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-10",
@@ -1467,7 +1883,11 @@
   "scale": "546 Turkish rows",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-11",
@@ -1481,7 +1901,11 @@
   "scale": "744,868 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1007/978-3-031-70563-2_16",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05",
@@ -1495,7 +1919,11 @@
   "scale": "11,567 Turkish rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-10",
@@ -1509,7 +1937,11 @@
   "scale": "116.57M Turkish documents; 51.67B Turkish words",
   "task": "Language Modeling",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-07",
@@ -1523,7 +1955,11 @@
   "scale": "75,909 dictionary entries",
   "task": "Lexical Resource",
   "license": "MPL-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2022.findings-acl.69/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-11",
@@ -1537,7 +1973,11 @@
   "scale": "11,550 Turkish rows",
   "task": "Question Answering",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-07",
@@ -1551,7 +1991,11 @@
   "scale": "~2.58M examples",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-05",
@@ -1565,7 +2009,11 @@
   "scale": "185,937 Turkish rows",
   "task": "Reasoning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02",
@@ -1579,7 +2027,11 @@
   "scale": "7,208 rows",
   "task": "Reasoning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018-11",
@@ -1593,7 +2045,11 @@
   "scale": "23,219 sentence pairs",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018-11",
@@ -1607,7 +2063,11 @@
   "scale": "131,656 sentence pairs",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-11",
@@ -1621,7 +2081,11 @@
   "scale": "1,000,000 Turkish sentences (1M sample)",
   "task": "Language Modeling",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024-03",
@@ -1635,7 +2099,11 @@
   "scale": "1,330 Turkish rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2017",
@@ -1649,7 +2117,11 @@
   "scale": "15,133 noun and 14,231 verb inflection analogies",
   "task": "Morphology & Text Processing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018-11",
@@ -1663,7 +2135,11 @@
   "scale": "467 sentence pairs",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-06",
@@ -1677,7 +2153,11 @@
   "scale": "~100,000 English source words",
   "task": "Machine Translation",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "1997-01",
@@ -1691,7 +2171,11 @@
   "scale": "800 total entries (all languages)",
   "task": "Lexical Resource",
   "license": "ELRA END USER / ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023",
@@ -1705,7 +2189,11 @@
   "scale": "2,000 Turkish-translated sentences",
   "task": "Machine Translation",
   "license": "CC BY-SA 4.0",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-01",
@@ -1719,7 +2207,11 @@
   "scale": "52,002 rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024-01",
@@ -1733,7 +2225,11 @@
   "scale": "2,352,811 Turkish rows",
   "task": "Instruction Tuning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-04",
@@ -1747,7 +2243,11 @@
   "scale": "1,085 Turkish rows",
   "task": "Reasoning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-11",
@@ -1761,7 +2261,11 @@
   "scale": "618 medical articles; 875 paragraphs; 8,200 QA pairs",
   "task": "Question Answering",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1109/IDAP64064.2024.10711128",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -1775,7 +2279,11 @@
   "scale": "5,999 Turkish rows",
   "task": "Question Answering",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2002",
@@ -1789,7 +2297,11 @@
   "scale": "~2 million words; 10 genres",
   "task": "Language Modeling",
   "license": "Research use only",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -1803,7 +2315,11 @@
   "scale": "412,702 Turkish sentence pairs",
   "task": "Inference & Semantic Similarity",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2004.14963",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-10",
@@ -1817,7 +2333,11 @@
   "scale": "13,133 Turkish words and expressions",
   "task": "Lexical Resource",
   "license": "ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-10",
@@ -1831,7 +2351,11 @@
   "scale": "13,133 Turkish words/expressions, 17,015 senses",
   "task": "Lexical Resource",
   "license": "ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-09",
@@ -1845,7 +2369,11 @@
   "scale": "2,869 Turkish rows",
   "task": "Benchmarking",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2410.15522",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024",
@@ -1859,7 +2387,11 @@
   "scale": "",
   "task": "Text Classification",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024-02",
@@ -1873,7 +2405,11 @@
   "scale": "103,920 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2004-08-12",
@@ -1887,7 +2423,11 @@
   "scale": "1,150 news articles across 5 categories",
   "task": "News Classification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2023-12",
@@ -1901,7 +2441,11 @@
   "scale": "9,499 Turkish rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -1915,7 +2459,11 @@
   "scale": "8,792 rows",
   "task": "Reasoning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024-03",
@@ -1929,7 +2477,11 @@
   "scale": "5,000 rows",
   "task": "Instruction Tuning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2020-03",
@@ -1943,7 +2495,11 @@
   "scale": "9,829 Turkish entries",
   "task": "Lexical Resource",
   "license": "Non-commercial research use",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1704.08798",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2011",
@@ -1957,7 +2513,11 @@
   "scale": "14,154 Turkish entries",
   "task": "Lexical Resource",
   "license": "Non-commercial research use",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1308.6297",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018",
@@ -1971,7 +2531,11 @@
   "scale": "19,971 Turkish entries (v1; v2.1 has no Turkish file)",
   "task": "Lexical Resource",
   "license": "Non-commercial research use",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2503.23547",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -1985,7 +2549,11 @@
   "scale": "35,284 Turkish tweets",
   "task": "Offensive Language & Hate Speech",
   "license": "CC BY 2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.lrec-1.758/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -1999,7 +2567,11 @@
   "scale": "395,000 Turkish rows",
   "task": "Reasoning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2023-04",
@@ -2013,7 +2585,11 @@
   "scale": "88,838 total; 37 Turkish messages",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2304.07327",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -2027,7 +2603,11 @@
   "scale": "73,487,258 Turkish-English sentence pairs",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/L16-1147/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02",
@@ -2041,7 +2621,11 @@
   "scale": "17,657 Turkish rows",
   "task": "Reasoning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -2055,7 +2639,11 @@
   "scale": "9,120 Turkish rows",
   "task": "Preference Optimization",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -2069,7 +2657,11 @@
   "scale": "10,846 Turkish rows",
   "task": "Preference Optimization",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-03",
@@ -2083,7 +2675,11 @@
   "scale": "26,654,330 Turkish documents; 8,290,890,087 words",
   "task": "Language Modeling",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-01",
@@ -2097,7 +2693,11 @@
   "scale": "44,838 rows",
   "task": "Lexical Resource",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-11",
@@ -2111,7 +2711,11 @@
   "scale": "1,388,533 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "Havadis",
+  "paperUrl": "https://doi.org/10.1007/978-3-031-70563-2_16",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-10",
@@ -2125,7 +2729,11 @@
   "scale": "10M segments; 90M tokens (all languages)",
   "task": "Machine Translation",
   "license": "ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-06",
@@ -2139,7 +2747,11 @@
   "scale": "3,774,204 utterances (all languages)",
   "task": "Language Modeling",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1007/s10579-021-09574-0",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019-05",
@@ -2153,7 +2765,11 @@
   "scale": "",
   "task": "Corpus Linguistics",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-02",
@@ -2167,7 +2783,11 @@
   "scale": "4,296 Turkish rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-11",
@@ -2181,7 +2801,11 @@
   "scale": "19,889 Turkish rows",
   "task": "Preference Optimization",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -2195,7 +2819,11 @@
   "scale": "300 Turkish restaurant reviews; 3,000 Turkish telecom tweets",
   "task": "Sentiment Analysis",
   "license": "Academic non-commercial (META-SHARE NC-NoReD)",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2015",
@@ -2209,7 +2837,11 @@
   "scale": "~15,000 synsets",
   "task": "Lexical Resource",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-12",
@@ -2223,7 +2855,11 @@
   "scale": "42,914 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -2237,7 +2873,11 @@
   "scale": "570,152 Turkish sentence pairs",
   "task": "Inference & Semantic Similarity",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2004.14963",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021",
@@ -2251,7 +2891,11 @@
   "scale": "8,628 Turkish sentence pairs",
   "task": "Inference & Semantic Similarity",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2021.gem-1.3/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2006",
@@ -2265,7 +2909,11 @@
   "scale": "749,030 sentences",
   "task": "Machine Translation",
   "license": "CC BY 2.0 FR",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-01",
@@ -2279,7 +2927,11 @@
   "scale": "113 connectives; 248 orthographic variants",
   "task": "Lexical Resource",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2011",
@@ -2293,7 +2945,11 @@
   "scale": "500,000-word subcorpus of the METU Turkish Corpus",
   "task": "Corpus Linguistics",
   "license": "",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "Derived",
+  "derivativeOf": "METU Turkish Corpus (MTC)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2009",
@@ -2307,7 +2963,11 @@
   "scale": "30,000 Turkish words",
   "task": "Lexical Resource",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05",
@@ -2321,7 +2981,11 @@
   "scale": "76.4M documents; 21.06B words",
   "task": "Language Modeling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "CulturaX",
+  "paperUrl": "https://doi.org/10.1007/978-3-031-70563-2_16",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-10",
@@ -2335,7 +2999,11 @@
   "scale": "23,739,767 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "OSCAR Turkish",
+  "paperUrl": "https://doi.org/10.1007/978-3-031-70563-2_16",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-01",
@@ -2349,7 +3017,11 @@
   "scale": "360,175 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Wikipedia (Turkish)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -2363,7 +3035,11 @@
   "scale": "1,000,000 rows",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-08",
@@ -2377,7 +3053,11 @@
   "scale": "51,914 rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-03",
@@ -2391,7 +3071,11 @@
   "scale": "22 Turkish texts; 3,719 Turkish tokens",
   "task": "Corpus Linguistics",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2025-05",
@@ -2405,7 +3089,11 @@
   "scale": "23,300 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -2419,7 +3107,11 @@
   "scale": "279,302 rows",
   "task": "Benchmarking",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05",
@@ -2433,7 +3125,11 @@
   "scale": "9,916 Turkish rows",
   "task": "Text Classification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05",
@@ -2447,7 +3143,11 @@
   "scale": "210,972 Turkish rows",
   "task": "Morphology & Text Processing",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-08",
@@ -2461,7 +3161,11 @@
   "scale": "64M words",
   "task": "Language Modeling",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-02",
@@ -2475,7 +3179,11 @@
   "scale": "40,000 sentences; 456,000 words",
   "task": "Morphology & Text Processing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2203.01215",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-02",
@@ -2489,7 +3197,11 @@
   "scale": "10,000 word pairs",
   "task": "Morphology & Text Processing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2203.01215",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -2503,7 +3215,11 @@
   "scale": "816 Turkish questions (2 configs)",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-08",
@@ -2517,7 +3233,11 @@
   "scale": "67M words",
   "task": "Language Modeling",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2014",
@@ -2531,7 +3251,11 @@
   "scale": "1,048,132 tokens from 6,234 scientific abstracts",
   "task": "Morphology & Text Processing",
   "license": "",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1109/SIU.2014.6830499",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2017-12",
@@ -2545,7 +3269,11 @@
   "scale": "4,900 Turkish news documents (7 categories x 700 each)",
   "task": "News Classification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2016-09",
@@ -2559,7 +3287,11 @@
   "scale": "1,002 Turkish sentence pairs",
   "task": "Inference & Semantic Similarity",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2017-12",
@@ -2573,7 +3305,11 @@
   "scale": "698 blacklisted words and phrases",
   "task": "Offensive Language & Hate Speech",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-07",
@@ -2587,7 +3323,11 @@
   "scale": "53,005 labeled tweets",
   "task": "Offensive Language & Hate Speech",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "OffensEval-TR 2020",
+  "paperUrl": "https://doi.org/10.1109/UBMK55850.2022.9919562",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05",
@@ -2601,7 +3341,11 @@
   "scale": "103,923 Turkish rows",
   "task": "Named Entity Recognition",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -2615,7 +3359,11 @@
   "scale": "285 stop words",
   "task": "Lexical Resource",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-12",
@@ -2629,7 +3377,11 @@
   "scale": "5,432 sentences",
   "task": "Intent & Slot Filling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-07",
@@ -2643,7 +3395,11 @@
   "scale": "4,876 rows",
   "task": "Instruction Tuning; Code Generation",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05",
@@ -2657,7 +3413,11 @@
   "scale": "52,175 Turkish rows",
   "task": "Offensive Language & Hate Speech",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2512.22100",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-08",
@@ -2671,7 +3431,11 @@
   "scale": "8,659 training pairs; 1,034 development pairs",
   "task": "Code Generation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1109/ACCESS.2024.3498841",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-03",
@@ -2685,7 +3449,11 @@
   "scale": "4,851 sentences; 66,466 words",
   "task": "Dependency Parsing",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.lrec-1.634/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-10",
@@ -2699,7 +3467,11 @@
   "scale": "1,000 question-answer pairs",
   "task": "Question Answering",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05",
@@ -2713,7 +3485,11 @@
   "scale": "1,528 Turkish rows",
   "task": "Corpus Linguistics",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05",
@@ -2727,7 +3503,11 @@
   "scale": "~20,500 Turkish prompts",
   "task": "LLM Safety",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.3390/app16136740",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-12",
@@ -2741,7 +3521,11 @@
   "scale": "~19,000 QA examples; ~2,000 dialogue sequences",
   "task": "Question Answering; Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-05",
@@ -2755,7 +3539,11 @@
   "scale": "639 Turkish rows",
   "task": "Reasoning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "Wikipedia (Turkish)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "",
@@ -2769,7 +3557,11 @@
   "scale": "7,301 sentence pairs; 56.7K words (Moses en-tr)",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-02",
@@ -2783,7 +3575,11 @@
   "scale": "798,350 Turkish rows",
   "task": "Instruction Tuning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021",
@@ -2797,7 +3593,11 @@
   "scale": "7,774 Turkish lexemes; 5,837 relations",
   "task": "Morphology & Text Processing",
   "license": "CC BY-SA 3.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -2811,7 +3611,11 @@
   "scale": "241,853 Turkish rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016-04",
@@ -2825,7 +3629,11 @@
   "scale": "570,420 forms; 3,577 lemmas",
   "task": "Morphology & Text Processing",
   "license": "CC BY-SA 3.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-09",
@@ -2839,7 +3647,11 @@
   "scale": "238,590 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2023.acl-long.768/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-09",
@@ -2853,7 +3665,11 @@
   "scale": "2,472 Turkish rows",
   "task": "Named Entity Recognition",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2023.acl-long.768/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-03",
@@ -2867,7 +3683,11 @@
   "scale": "50,336,214 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "C4",
+  "paperUrl": "https://arxiv.org/abs/2403.01308",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2019-07",
@@ -2881,7 +3701,11 @@
   "scale": "477,736 Turkish-English sentence pairs",
   "task": "Machine Translation",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/1907.05791",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-03",
@@ -2895,7 +3719,11 @@
   "scale": "12,321 broad; 2,784 narrow pronunciation pairs",
   "task": "Lexical Resource",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2020.lrec-1.521/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02",
@@ -2909,7 +3737,11 @@
   "scale": "107,561 Turkish rows",
   "task": "Reasoning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -2923,7 +3755,11 @@
   "scale": "209,757 Turkish-English sentence pairs",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "SETIMES v2 (Turkish-English)",
+  "paperUrl": "https://aclanthology.org/W16-2301/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-04",
@@ -2937,7 +3773,11 @@
   "scale": "550 Turkish rows",
   "task": "LLM Safety",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2605.05662",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021",
@@ -2951,7 +3791,11 @@
   "scale": "500 test; 300 validation sentences",
   "task": "Intent & Slot Filling",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2021.naacl-main.197/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -2965,7 +3809,11 @@
   "scale": "8,792 rows",
   "task": "Reasoning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022",
@@ -2979,7 +3827,11 @@
   "scale": "100,000 Turkish tweets (v1); 60,310 (v2)",
   "task": "Offensive Language & Hate Speech",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2022.lrec-1.238/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-09",
@@ -2993,7 +3845,11 @@
   "scale": "1,700,570 Turkish rows",
   "task": "Language Modeling",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-07-19",
@@ -3007,7 +3863,11 @@
   "scale": "405,270 prompts",
   "task": "LLM Safety",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "Large-Scale Hate Speech Datasets; OffensEval-TR 2020",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-06-13",
@@ -3021,7 +3881,11 @@
   "scale": "16,031 sentences",
   "task": "Sentiment Analysis",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "MusteriYorumlari; Vitamins and Supplements Customer Reviews Dataset; BeyazPerde Top 300 Movie Reviews",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05-21",
@@ -3035,7 +3899,11 @@
   "scale": "16,000 instances",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "UD Turkish Kenet",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-04-12",
@@ -3049,7 +3917,11 @@
   "scale": "1,625 dialogues",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2604.13620",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-03-18",
@@ -3063,7 +3935,11 @@
   "scale": "26,648 session transcripts; 1,936,297 pages",
   "task": "Language Modeling",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-02-09",
@@ -3077,7 +3953,11 @@
   "scale": "38,009 court documents",
   "task": "Benchmarking",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-01-16",
@@ -3091,7 +3971,11 @@
   "scale": "1,381 decisions; 1,386 queries",
   "task": "Information Retrieval",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2601.16018",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-09-14",
@@ -3105,7 +3989,11 @@
   "scale": "621 Turkish rows",
   "task": "Benchmarking",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2512.20757",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-08-26",
@@ -3119,7 +4007,11 @@
   "scale": "618,557 rows",
   "task": "Language Modeling",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-07-24",
@@ -3133,7 +4025,11 @@
   "scale": "36,704,000 Turkish rows",
   "task": "Language Modeling",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-06-18",
@@ -3147,7 +4043,11 @@
   "scale": "17,790 rows",
   "task": "Benchmarking",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2509.17671",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-06-16",
@@ -3161,7 +4061,11 @@
   "scale": "16,000 minimal pairs",
   "task": "Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2506.13487",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02-18",
@@ -3175,7 +4079,11 @@
   "scale": "945 Turkish rows",
   "task": "Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2502.11020",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02-17",
@@ -3189,7 +4097,11 @@
   "scale": "8,578,808 Turkish rows",
   "task": "Language Modeling",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "FineWeb 2",
+  "paperUrl": "https://arxiv.org/abs/2502.10361",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02-13",
@@ -3203,7 +4115,11 @@
   "scale": "14,776 Turkish rows",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2502.11824",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-11-29",
@@ -3217,7 +4133,11 @@
   "scale": "568 Turkish rows",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2411.19799",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-10-23",
@@ -3231,7 +4151,11 @@
   "scale": "500 Turkish rows",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2412.04261",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-05-13",
@@ -3245,7 +4169,11 @@
   "scale": "52,002 rows",
   "task": "Instruction Tuning",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-09",
@@ -3259,7 +4187,11 @@
   "scale": "1,004 Turkish rows",
   "task": "Text Classification",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "FLORES-200",
+  "paperUrl": "https://arxiv.org/abs/2309.07445",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-09-01",
@@ -3273,7 +4205,11 @@
   "scale": "900 Turkish rows",
   "task": "Question Answering",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "FLORES-200",
+  "paperUrl": "https://aclanthology.org/2024.acl-long.44/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-10-30",
@@ -3287,7 +4223,11 @@
   "scale": "19,967 sentences",
   "task": "Named Entity Recognition",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "TWNERTC",
+  "paperUrl": "https://aclanthology.org/2023.acl-long.768/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-02-18",
@@ -3301,7 +4241,11 @@
   "scale": "1,290 court decisions",
   "task": "Text Classification",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1016/j.ipm.2021.102684",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-08-01",
@@ -3315,7 +4259,11 @@
   "scale": "307,562 articles",
   "task": "Summarization",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1007/s10579-021-09568-y",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-11-20",
@@ -3329,7 +4277,11 @@
   "scale": "534,988 Turkish rows",
   "task": "Language Modeling",
   "license": "CC BY-SA 3.0 / GFDL",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-06-29",
@@ -3343,7 +4295,11 @@
   "scale": "33,970 Turkish rows",
   "task": "Summarization",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2021.findings-acl.413/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-15",
@@ -3357,7 +4313,11 @@
   "scale": "~422M Turkish words; ~25 hours of audio",
   "task": "Machine Translation; Named Entity Recognition",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2026-06",
@@ -3371,7 +4331,11 @@
   "scale": "126,723 clips; 135.64 hours (130.1 validated); 1,829 speakers",
   "task": "Automatic Speech Recognition",
   "license": "CC0 1.0",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2025-08",
@@ -3385,7 +4349,11 @@
   "scale": "41,427 segments; 222 speakers; 88 source datasets",
   "task": "Automatic Speech Recognition; Text-to-Speech",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-01",
@@ -3399,7 +4367,11 @@
   "scale": "218.2 hours; 186,171 utterances",
   "task": "Automatic Speech Recognition",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.3390/info14020074",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021",
@@ -3413,7 +4385,11 @@
   "scale": "10 hours of Turkish media speech",
   "task": "Automatic Speech Recognition",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2103.16193",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-08",
@@ -3427,7 +4403,11 @@
   "scale": "6,628 hours total; ~59 hours Turkish",
   "task": "Language Identification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2011.12998",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2017-05-15",
@@ -3441,7 +4421,11 @@
   "scale": "18.6 hours; 87 calls",
   "task": "Language Identification",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2016-10-19",
@@ -3455,7 +4439,11 @@
   "scale": "~213 hours",
   "task": "Automatic Speech Recognition; Keyword Spotting",
   "license": "IARPA Babel Turkish Agreement (Non-Member)",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2006-01",
@@ -3469,7 +4457,11 @@
   "scale": "~17 hours; 100 speakers",
   "task": "Automatic Speech Recognition",
   "license": "ELRA END USER / ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2012-05-16",
@@ -3483,7 +4475,11 @@
   "scale": "~130 hours",
   "task": "Automatic Speech Recognition",
   "license": "LDC User Agreement",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2006-05-18",
@@ -3497,7 +4493,11 @@
   "scale": "~5.6 hours; 120 speakers; 4,800 recordings",
   "task": "Automatic Speech Recognition",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2014-07",
@@ -3511,7 +4511,11 @@
   "scale": "215 hours of speech across 23 languages and dialects",
   "task": "Language Identification",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2018-08",
@@ -3525,7 +4529,11 @@
   "scale": "204 hours (all languages)",
   "task": "Language Identification",
   "license": "LDC User Agreement for Non-Members",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2023",
@@ -3539,7 +4547,11 @@
   "scale": "6,491 Turkish pronunciation entries",
   "task": "Lexical Resource",
   "license": "ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-10",
@@ -3553,7 +4565,11 @@
   "scale": "221,531 segments; 2,158 speakers",
   "task": "Automatic Speech Recognition; Text-to-Speech",
   "license": "CC BY 4.0",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016-07",
@@ -3567,7 +4583,11 @@
   "scale": "2,000 Turkish phrases with audio",
   "task": "Lexical Resource",
   "license": "ELRA END USER",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Original",
+  "derivativeOf": "Collins Multilingual database (MLD) - PhraseBank",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016-07",
@@ -3581,7 +4601,11 @@
   "scale": "10,000 Turkish words with audio",
   "task": "Lexical Resource",
   "license": "ELRA END USER",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Original",
+  "derivativeOf": "Collins Multilingual database (MLD) - WordBank",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-07",
@@ -3595,7 +4619,11 @@
   "scale": "12,365 Turkish-to-English translations",
   "task": "Machine Translation",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "https://arxiv.org/abs/2007.10310",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2018-10",
@@ -3609,7 +4637,11 @@
   "scale": "~1 hour Turkish; 10 speakers",
   "task": "Automatic Speech Recognition",
   "license": "ELRA END USER / ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Derived",
+  "derivativeOf": "GlobalPhone Turkish",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2013-09",
@@ -3623,7 +4655,11 @@
   "scale": "31,330 entries / 31,087 Turkish words",
   "task": "Lexical Resource",
   "license": "ELRA END USER / ELRA VAR",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Derived",
+  "derivativeOf": "GlobalPhone Turkish",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -3637,7 +4673,11 @@
   "scale": "27,096 Turkish rows",
   "task": "Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -3651,7 +4691,11 @@
   "scale": "42,836 rows",
   "task": "Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2026-09-14",
@@ -3665,7 +4709,11 @@
   "scale": "1,073 clips; 5.0 hours; 1 speaker",
   "task": "Text-to-Speech",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-06",
@@ -3679,7 +4727,11 @@
   "scale": "38,494 Turkish videos",
   "task": "Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.21437/Interspeech.2026-386",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-04",
@@ -3693,7 +4745,11 @@
   "scale": "239,654 Turkish rows; 1,007.6 hours",
   "task": "Automatic Speech Recognition",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2605.09167",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -3707,7 +4763,11 @@
   "scale": "923 Turkish rows",
   "task": "Text Classification",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "SIB-200 (Turkish); FLEURS",
+  "paperUrl": "https://arxiv.org/abs/2501.06117",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -3721,7 +4781,11 @@
   "scale": "300 Turkish rows",
   "task": "Question Answering",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "Belebele (Turkish); FLEURS; FLORES-200",
+  "paperUrl": "https://arxiv.org/abs/2412.08274",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-11-25",
@@ -3735,7 +4799,11 @@
   "scale": "706 Turkish rows",
   "task": "Question Answering",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Belebele (Turkish); FLEURS",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-06",
@@ -3749,7 +4817,11 @@
   "scale": "2,148 Turkish clips; 2.3 hours",
   "task": "Intent & Slot Filling; Automatic Speech Recognition",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "MASSIVE (Turkish)",
+  "paperUrl": "https://arxiv.org/abs/2408.03900",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-02",
@@ -3763,7 +4835,11 @@
   "scale": "4,656 hours (588.7 manual-caption; 4,067.7 automatic-caption)",
   "task": "Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2406.00899",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-03",
@@ -3777,7 +4853,11 @@
   "scale": "3,607 clips; 12.0 hours",
   "task": "Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "FLORES-200",
+  "paperUrl": "https://arxiv.org/abs/2205.12446",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-12-14",
@@ -3791,7 +4871,11 @@
   "scale": "75,097 keyword clips; 29 hours",
   "task": "Keyword Spotting",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-08",
@@ -3805,7 +4889,11 @@
   "scale": "1,735 recordings; 82 words; 4 emotions",
   "task": "Speech Emotion Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-02",
@@ -3819,7 +4907,11 @@
   "scale": "3,775 rows",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024",
@@ -3833,7 +4925,11 @@
   "scale": "12M+ synthetic scene-text images",
   "task": "OCR & Handwriting Recognition",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024",
@@ -3847,7 +4943,11 @@
   "scale": "7,288 real-world text images",
   "task": "OCR & Handwriting Recognition",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "",
@@ -3861,7 +4961,11 @@
   "scale": "2,000+ images",
   "task": "OCR & Handwriting Recognition",
   "license": "FutureBeeAI AI Data License Agreement",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "",
@@ -3875,7 +4979,11 @@
   "scale": "2,000+ images",
   "task": "OCR & Handwriting Recognition",
   "license": "FutureBeeAI AI Data License Agreement",
-  "access": "Paid"
+  "access": "Paid",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -3889,7 +4997,11 @@
   "scale": "36,302 videos; 226 signs; 43 signers",
   "task": "Sign Language Recognition",
   "license": "Research use only",
-  "access": "Registration Required"
+  "access": "Registration Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020",
@@ -3903,7 +5015,11 @@
   "scale": "22,542 videos; 744 signs; ~19 hours",
   "task": "Sign Language Recognition",
   "license": "Research use only",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2004.01283",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-07",
@@ -3917,7 +5033,11 @@
   "scale": "1,186,314 samples (558,128 pretrain; 628,186 instruction)",
   "task": "Instruction Tuning",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-08",
@@ -3931,7 +5051,11 @@
   "scale": "8,036 line images",
   "task": "OCR & Handwriting Recognition",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1007/978-3-031-70442-0_26",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-08",
@@ -3945,7 +5069,11 @@
   "scale": "237 images",
   "task": "OCR & Handwriting Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2025.emnlp-main.1763/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-03",
@@ -3959,7 +5087,11 @@
   "scale": "135 Turkish rows",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-03",
@@ -3973,7 +5105,11 @@
   "scale": "500 Turkish rows",
   "task": "Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-07",
@@ -3987,7 +5123,11 @@
   "scale": "31,014 rows",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2016",
@@ -4001,7 +5141,11 @@
   "scale": "16,037 Turkish captions for 8,000 images",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-10",
@@ -4015,7 +5159,11 @@
   "scale": "8,000 Turkish rows",
   "task": "Image Captioning",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-07",
@@ -4029,7 +5177,11 @@
   "scale": "8,000 rows",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-05",
@@ -4043,7 +5195,11 @@
   "scale": "1,046,234 Turkish rows",
   "task": "Image Captioning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-10",
@@ -4057,7 +5213,11 @@
   "scale": "1,500 Turkish rows",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-06",
@@ -4071,7 +5231,11 @@
   "scale": "893,884 rows (all languages)",
   "task": "Image Captioning",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2309.01859",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-11",
@@ -4085,7 +5249,11 @@
   "scale": "34,638,627 Turkish rows",
   "task": "Image Captioning",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -4099,7 +5267,11 @@
   "scale": "948 rows",
   "task": "Visual Question Answering",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-11",
@@ -4113,7 +5285,11 @@
   "scale": "22,763 total; 305 Turkish",
   "task": "Benchmarking",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2411.16508",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-08",
@@ -4127,7 +5303,11 @@
   "scale": "2,047 rows",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://openreview.net/forum?id=qgAjoo3cJE",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -4141,7 +5321,11 @@
   "scale": "4,504 Turkish rows",
   "task": "Information Retrieval",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-03",
@@ -4155,7 +5339,11 @@
   "scale": "314 images; 3,515 Turkish QA pairs",
   "task": "Visual Question Answering",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-05",
@@ -4169,7 +5357,11 @@
   "scale": "186,033 rows",
   "task": "Visual Question Answering",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2026-07",
@@ -4183,7 +5375,11 @@
   "scale": "3,654 line images",
   "task": "OCR & Handwriting Recognition",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-07",
@@ -4197,7 +5393,11 @@
   "scale": "16 page images",
   "task": "OCR & Handwriting Recognition",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-04",
@@ -4211,7 +5411,11 @@
   "scale": "26,002 rows",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2025-04",
@@ -4225,7 +5429,11 @@
   "scale": "19,610 rows",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024-10",
@@ -4239,7 +5447,11 @@
   "scale": "6,450,624 total; 140.7K Turkish instances",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2410.16153",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -4253,7 +5465,11 @@
   "scale": "12,249,454 rows",
   "task": "Image Captioning",
   "license": "CDLA-Permissive-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12",
@@ -4267,7 +5483,11 @@
   "scale": "2,999 rows",
   "task": "Information Retrieval",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -4281,7 +5501,11 @@
   "scale": "574 Turkish rows",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024-09",
@@ -4295,7 +5519,11 @@
   "scale": "10,000 image-question examples",
   "task": "Preference Optimization",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2026-03",
@@ -4309,7 +5537,11 @@
   "scale": "2,698 Turkish rows",
   "task": "Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-01",
@@ -4323,7 +5555,11 @@
   "scale": "410,017 rows",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "LAION-COCO translated to 200 languages",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-11",
@@ -4337,7 +5573,11 @@
   "scale": "1,388 images; 1,000 documented transcriptions",
   "task": "OCR & Handwriting Recognition",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -4351,7 +5591,11 @@
   "scale": "35,288 rows",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -4365,7 +5609,11 @@
   "scale": "595,375 Turkish rows",
   "task": "Instruction Tuning",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -4379,7 +5627,11 @@
   "scale": "153,128 Turkish rows",
   "task": "Object Detection",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-07",
@@ -4393,7 +5645,11 @@
   "scale": "37,711 rows",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2024-08",
@@ -4407,7 +5663,11 @@
   "scale": "108,355 rows",
   "task": "OCR & Handwriting Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08",
@@ -4421,7 +5681,11 @@
   "scale": "522,611 rows",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-06",
@@ -4435,7 +5699,11 @@
   "scale": "15,000 document images; 235,000 question-answer pairs",
   "task": "Visual Question Answering",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-01",
@@ -4449,7 +5717,11 @@
   "scale": "1,004 Turkish sentences",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "SIB-200 (Turkish)",
+  "paperUrl": "https://arxiv.org/abs/2502.12852",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-10-10",
@@ -4463,7 +5735,11 @@
   "scale": "3,600 images; 7,233 Turkish captions",
   "task": "Image Captioning",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2205.12522",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2021-09",
@@ -4477,7 +5753,11 @@
   "scale": "1,180 Turkish statements",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2109.13238",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-12",
@@ -4491,7 +5771,11 @@
   "scale": "1,970 videos; 77,592 Turkish captions",
   "task": "Image Captioning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-12-10",
@@ -4505,7 +5789,11 @@
   "scale": "1,000 Turkish captions",
   "task": "Image Captioning",
   "license": "Adobe Research License",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2012.05107",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2020-02",
@@ -4519,7 +5807,11 @@
   "scale": "20,000 Turkish special-character images",
   "task": "OCR & Handwriting Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-18",
@@ -4533,7 +5825,11 @@
   "scale": "2,653 e-mails",
   "task": "Text Classification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.3390/app16168274",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-30",
@@ -4547,7 +5843,11 @@
   "scale": "2,037,461 clips; 3,411 hours; 2,752 synthetic voices",
   "task": "Text-to-Speech; Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "FineWeb 2",
+  "paperUrl": "https://arxiv.org/abs/2611.13845",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-08",
@@ -4561,7 +5861,11 @@
   "scale": "240,425 English-to-Turkish speech pairs",
   "task": "Machine Translation; Text-to-Speech",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2609.13413",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-07-05",
@@ -4575,7 +5879,11 @@
   "scale": "495 Turkish sentences",
   "task": "Text-to-Speech; Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish; CoVoST 2",
+  "paperUrl": "https://arxiv.org/abs/2607.09530",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05-24",
@@ -4589,7 +5897,11 @@
   "scale": "29,747 Turkish utterances; 63.5 hours",
   "task": "Text-to-Speech; Automatic Speech Recognition",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2606.09553",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05-06",
@@ -4603,7 +5915,11 @@
   "scale": "410 Turkish-English pairs; 24.0 Turkish hours",
   "task": "Machine Translation; Summarization",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2608.10359",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-07-06",
@@ -4617,7 +5933,11 @@
   "scale": "4,713 Turkish clips; 15.0 hours",
   "task": "Automatic Speech Recognition; Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "FLEURS",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-06-12",
@@ -4631,7 +5951,11 @@
   "scale": "3,589 Turkish clips",
   "task": "Text-to-Speech; Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "FLEURS",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2021-06-28",
@@ -4645,7 +5969,11 @@
   "scale": "824 Turkish clips; ~1 hour Turkish (45.1 hours total)",
   "task": "Language Identification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-07",
@@ -4659,7 +5987,11 @@
   "scale": "159.5M Turkish documents; 150.0B Turkish tokens",
   "task": "Language Modeling",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2511.01066",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-11-11",
@@ -4673,7 +6005,11 @@
   "scale": "185,207 Turkish rows",
   "task": "Language Modeling",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "FinePDFs",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-07",
@@ -4687,7 +6023,11 @@
   "scale": "2,796,369 Turkish rows",
   "task": "Question Answering; Language Modeling",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "FineWeb2-HQ (Turkish)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-09",
@@ -4701,7 +6041,11 @@
   "scale": "3,833 Turkish rows",
   "task": "Reasoning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2609.10445",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-08-31",
@@ -4715,7 +6059,11 @@
   "scale": "1,299,927 rows",
   "task": "Language Modeling; Reasoning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02-06",
@@ -4729,7 +6077,11 @@
   "scale": "997 English-Turkish segments (960 valid)",
   "task": "Machine Translation; Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2502.12404",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-02-18",
@@ -4743,7 +6095,11 @@
   "scale": "5,280 English-Turkish rows",
   "task": "Machine Translation; Benchmarking",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2024.emnlp-main.914/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-10-25",
@@ -4757,7 +6113,11 @@
   "scale": "2,711 Turkish rows across 17 programming languages",
   "task": "Code Generation; Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2410.15037",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-01-16",
@@ -4771,7 +6131,11 @@
   "scale": "23,587 tax rulings; 120,364 queries",
   "task": "Information Retrieval",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2601.16018",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-17",
@@ -4785,7 +6149,11 @@
   "scale": "5,780 synthetic documents; 28,761 mentions; 15,535 relations",
   "task": "Named Entity Recognition",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-02-08",
@@ -4799,7 +6167,11 @@
   "scale": "10,969 idiom entries; 201 with benchmark sentences",
   "task": "Benchmarking; Inference & Semantic Similarity; Lexical Resource",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-12-17",
@@ -4813,7 +6185,11 @@
   "scale": "4,041 sentences; 110,283 tokens; 9,463 entities",
   "task": "Named Entity Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-02-03",
@@ -4827,7 +6203,11 @@
   "scale": "180 document pages",
   "task": "OCR & Handwriting Recognition; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2602.03693",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-11",
@@ -4841,7 +6221,11 @@
   "scale": "200,000 document images",
   "task": "OCR & Handwriting Recognition; Visual Question Answering",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-06-14",
@@ -4855,7 +6239,11 @@
   "scale": "11,851 Turkish visual QA pairs",
   "task": "Visual Question Answering; Benchmarking",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2510.06371",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-09-07",
@@ -4869,7 +6257,11 @@
   "scale": "12,325 Turkish examples",
   "task": "Visual Question Answering; Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2510.22728",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-06-23",
@@ -4883,7 +6275,11 @@
   "scale": "6,700 Turkish preference pairs (13,400 rows)",
   "task": "Benchmarking; Preference Optimization",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-17",
@@ -4897,7 +6293,11 @@
   "scale": "128 Turkish visuals; 384 Turkish-visual QA rows",
   "task": "Visual Question Answering; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2611.21644",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-01-27",
@@ -4911,7 +6311,11 @@
   "scale": "2,100 Turkish captions",
   "task": "Image Captioning; Information Retrieval; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2201.11732",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-27",
@@ -4925,7 +6329,11 @@
   "scale": "25,447 page images; 62 volumes",
   "task": "OCR & Handwriting Recognition",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-08-25",
@@ -4939,7 +6347,11 @@
   "scale": "6 conversations; 6 speakers; 1.94 hours; 1,642 turns; 2,489 segments",
   "task": "Voice Activity Detection; Automatic Speech Recognition",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2608.22071",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-07-04",
@@ -4953,7 +6365,11 @@
   "scale": "17,215 Turkish turns (~17 hours), plus 17,215 telephony copies",
   "task": "Voice Activity Detection",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-01",
@@ -4967,7 +6383,11 @@
   "scale": "835,267 segments; 2,398 hours; 15,138 YODAS v3 videos",
   "task": "Audio Captioning; Text-to-Speech",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "YODAS v3",
+  "paperUrl": "https://arxiv.org/abs/2611.13845",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-01-10",
@@ -4981,7 +6401,11 @@
   "scale": "5,225 Turkish captions; 1,045 audio clips",
   "task": "Audio Captioning; Information Retrieval; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2026.findings-eacl.143/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-01-09",
@@ -4995,7 +6419,11 @@
   "scale": "4,785 Turkish captions; 957 audio clips",
   "task": "Audio Captioning; Information Retrieval; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2026.findings-eacl.143/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-06-05",
@@ -5009,7 +6437,11 @@
   "scale": "97 Turkish speakers; 6,018 videos; 86,202 utterances; 95.8 hours",
   "task": "Speaker Verification",
   "license": "CC BY-NC-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.21437/Interspeech.2023-1083",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-01",
@@ -5023,7 +6455,11 @@
   "scale": "9,783 clips; 11.06 hours; 5 synthetic voices",
   "task": "Speech Emotion Recognition; Text-to-Speech; Automatic Speech Recognition",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-03",
@@ -5037,7 +6473,11 @@
   "scale": "94,397 clips; 100.9 hours; 5 synthetic voices",
   "task": "Speech Emotion Recognition; Text-to-Speech; Automatic Speech Recognition",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-09",
@@ -5051,7 +6491,11 @@
   "scale": "160 sessions; 11,840 utterances; 275,905 tokens; 24 test clips (1.44 hours)",
   "task": "Named Entity Recognition; Summarization; Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-09",
@@ -5065,7 +6509,11 @@
   "scale": "57,413 Turkish rows (240,000 total)",
   "task": "Instruction Tuning; Reasoning; Language Modeling",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "Wikipedia (Turkish); WikiRAG-TR; OpenAssistant Conversations",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-15",
@@ -5079,7 +6527,11 @@
   "scale": "9,992 dialogues: 9,176 train, 405 validation, 411 test",
   "task": "Instruction Tuning",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-18",
@@ -5093,7 +6545,11 @@
   "scale": "34,427 entries (9,628 documents); 1,397,149 pages",
   "task": "Language Modeling",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-07",
@@ -5107,7 +6563,11 @@
   "scale": "500 unlabeled line images; 4 scripts",
   "task": "OCR & Handwriting Recognition; Benchmarking",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-10",
@@ -5121,7 +6581,11 @@
   "scale": "488 page images; 368 documents; 10 categories",
   "task": "OCR & Handwriting Recognition; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-01",
@@ -5135,7 +6599,11 @@
   "scale": "2,346 items; 4,275 questions; 10,754 probe items",
   "task": "Benchmarking; Text Classification; LLM Safety",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2610.02293",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-02-05",
@@ -5149,7 +6617,11 @@
   "scale": "5,579 question-answer pairs; 2,790 articles; 24,103 chunks",
   "task": "Question Answering; Information Retrieval; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2026-02-05",
@@ -5163,7 +6635,11 @@
   "scale": "10,962 question-SQL pairs (9,428 train, 1,534 dev); 80 databases",
   "task": "Code Generation; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": ""
  },
  {
   "released": "2026-09-02",
@@ -5177,7 +6653,11 @@
   "scale": "5,549 posts (486,974 tokens); 15,012 annotated benchmark tokens",
   "task": "Language Identification; Named Entity Recognition; Benchmarking",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2609.06963",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-06-25",
@@ -5191,7 +6671,11 @@
   "scale": "147 Turkish dialogues; 147 ASR transcripts; 9,924 PII spans",
   "task": "Named Entity Recognition",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-03",
@@ -5205,7 +6689,11 @@
   "scale": "1,986 Turkish claims; 360 Turkish-Arabic replication claims",
   "task": "Benchmarking; Text Classification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-08-30",
@@ -5219,7 +6707,11 @@
   "scale": "473 claims across 6 Turkish regulatory documents",
   "task": "Benchmarking; Text Classification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-07-16",
@@ -5233,7 +6725,11 @@
   "scale": "800 sentences; 22,490 comprehension responses; 2,960 preference judgments",
   "task": "Morphology & Text Processing; Corpus Linguistics",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-20",
@@ -5247,7 +6743,11 @@
   "scale": "340 Turkish long-context QA items (680 TR-EN); 4,152 Turkish documents",
   "task": "Benchmarking; Question Answering; Morphology & Text Processing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "XQuAD (Turkish)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-03",
@@ -5261,7 +6761,11 @@
   "scale": "97 Turkish banking tasks",
   "task": "Benchmarking",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2611.07203",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-04-05",
@@ -5275,7 +6779,11 @@
   "scale": "103 Turkish rows",
   "task": "Benchmarking; Reasoning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2510.24081",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-04-03",
@@ -5289,7 +6797,11 @@
   "scale": "1,742 Turkish minimal pairs (plus 99 Ottoman Turkish)",
   "task": "Benchmarking; Morphology & Text Processing",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "UD Turkish BOUN; UD Turkish IMST; UD Turkish Kenet; UniMorph",
+  "paperUrl": "https://arxiv.org/abs/2504.02768",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-07-09",
@@ -5303,7 +6815,11 @@
   "scale": "11.8M English-Turkish document pairs (3.88M Turkish documents; 100.4M Turkish sentences)",
   "task": "Machine Translation",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2508.13079",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-22",
@@ -5317,7 +6833,11 @@
   "scale": "702 Turkish agent tasks across 4 benchmark families (23 languages)",
   "task": "Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2609.23490",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-04-15",
@@ -5331,7 +6851,11 @@
   "scale": "5,552 Turkish Reddit comments (5,102 LLM-annotated train; 450 human-annotated test / 1,350 annotations)",
   "task": "Offensive Language & Hate Speech",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-09-04",
@@ -5345,7 +6869,11 @@
   "scale": "94.21M Turkish documents; 64.29B Turkish tokens",
   "task": "Language Modeling",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Derived",
+  "derivativeOf": "C4; OSCAR Turkish",
+  "paperUrl": "https://arxiv.org/abs/2309.09400",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-07-13",
@@ -5359,7 +6887,11 @@
   "scale": "2,009 Turkish sentences (997 dev, 1,012 devtest)",
   "task": "Machine Translation; Benchmarking",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2207.04672",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-06-05",
@@ -5373,7 +6905,11 @@
   "scale": "4.48M Turkish documents; 12.4M image links; 2.39B tokens",
   "task": "Language Modeling",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2406.08707",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-11-29",
@@ -5387,7 +6923,11 @@
   "scale": "371,902 Turkish lines (4.61M tokens); ~1.79M synthetic pairs per language pair",
   "task": "Machine Translation",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2403.19399",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-26",
@@ -5401,7 +6941,11 @@
   "scale": "65,297 Kazakh-Turkish pairs (28,577 Kazakh, 26,419 Turkish unique)",
   "task": "Lexical Resource; Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-20",
@@ -5415,7 +6959,11 @@
   "scale": "52,775 Turkish-Pashto pairs",
   "task": "Machine Translation",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-04-07",
@@ -5429,7 +6977,11 @@
   "scale": "846 Turkish utterances; 50 conversations; 1.18 hours",
   "task": "Automatic Speech Recognition; Benchmarking",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-05",
@@ -5443,7 +6995,11 @@
   "scale": "7,884 clips (13.1 hours, 9 TTS engines) plus 16 paired sets of 743 Common Voice sentences",
   "task": "Automatic Speech Recognition; Benchmarking",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Synthetic",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-20",
@@ -5457,7 +7013,11 @@
   "scale": "507 Common Voice sentences across 12 synthetic-twin conditions and 2 reference sets",
   "task": "Automatic Speech Recognition; Benchmarking",
   "license": "",
-  "access": "Gated"
+  "access": "Gated",
+  "origin": "Synthetic",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-11-13",
@@ -5471,7 +7031,11 @@
   "scale": "164 Turkish WebDataset shards (tr000 manual-caption, tr100 auto-caption)",
   "task": "Text-to-Speech; Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "YODAS",
+  "paperUrl": "https://arxiv.org/abs/2509.17052",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2022-06",
@@ -5485,7 +7049,11 @@
   "scale": "113,605 Turkish TextGrids; 118,586 clips (121.9 hours, 1,588 speakers); 48,611 lexicon entries",
   "task": "Lexical Resource; Automatic Speech Recognition; Speaker Verification",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "https://doi.org/10.21437/Interspeech.2025-2027",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-23",
@@ -5499,7 +7067,11 @@
   "scale": "2,824 rows (2,624 train, 823 Turkish; 200 test)",
   "task": "Instruction Tuning",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-25",
@@ -5513,7 +7085,11 @@
   "scale": "1,898 items across 8 tracks (340 dev, 1,558 test)",
   "task": "Morphology & Text Processing; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "FLEURS",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-26",
@@ -5527,7 +7103,11 @@
   "scale": "21,572 Turkish items (13,617 handwritten, 6,815 typed, 689 clutter, 451 pages); 206,619 total across 9 Turkic languages",
   "task": "OCR & Handwriting Recognition",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "FineWeb 2",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-26",
@@ -5541,7 +7121,11 @@
   "scale": "1,632 entries across 19 categories",
   "task": "Lexical Resource; Text-to-Speech",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-27",
@@ -5555,7 +7139,11 @@
   "scale": "4,179 commands across 11 classes (4,109 train, 70 test)",
   "task": "Intent & Slot Filling; Text Classification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-28",
@@ -5569,7 +7157,11 @@
   "scale": "250 test examples across 5 AST categories",
   "task": "Benchmarking; Code Generation",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-28",
@@ -5583,7 +7175,11 @@
   "scale": "4,012 preference pairs; 700 held-out prompts",
   "task": "Preference Optimization",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-28",
@@ -5597,7 +7193,11 @@
   "scale": "2,544 clips (2.23 hours; 2,475 train, 69 test) across 11 classes",
   "task": "Intent & Slot Filling; Automatic Speech Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "TR Robot Komut Yönlendirme",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-29",
@@ -5611,7 +7211,11 @@
   "scale": "4,100 meetings (3,160 train, 412 validation, 528 test; 3,500 main, 600 negatives)",
   "task": "Summarization",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-29",
@@ -5625,7 +7229,11 @@
   "scale": "750 situations paired with 250 proverbs and idioms (400 train, 350 test)",
   "task": "Information Retrieval; Inference & Semantic Similarity; Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-30",
@@ -5639,7 +7247,11 @@
   "scale": "163,705 historical events from 30,331 court records across 66 registers",
   "task": "Corpus Linguistics; Machine Translation; Named Entity Recognition",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-30",
@@ -5653,7 +7265,11 @@
   "scale": "17,082 dialogues (44,749 messages across 37 categories; 763 tool-calling; 1,485 English replay)",
   "task": "Instruction Tuning",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-05-22",
@@ -5667,7 +7283,11 @@
   "scale": "13,025 Turkish rated summaries (8,984 train, 1,236 validation, 2,805 test; 88,278 non-duplicate total across 6 languages)",
   "task": "Summarization; Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "XL-Sum (Turkish); WikiLingua (Turkish)",
+  "paperUrl": "https://arxiv.org/abs/2305.13194",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023-06-06",
@@ -5681,7 +7301,11 @@
   "scale": "125,379 article-summary pairs (119,110 train, 6,269 validation)",
   "task": "Summarization",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-07-16",
@@ -5695,7 +7319,11 @@
   "scale": "27,200 total articles equally stratified across 4 languages (9,600 train, 3,200 validation, 14,400 test)",
   "task": "News Classification; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2408.10724",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-03-21",
@@ -5709,7 +7337,11 @@
   "scale": "23,184,136 Turkish news documents (635,068,343 total across 117 capture months, 2016–2026)",
   "task": "Language Modeling; Corpus Linguistics",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2605.18337",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-02-06",
@@ -5723,7 +7355,11 @@
   "scale": "1,998 Turkish annotated items (999 QA, 999 summarization)",
   "task": "LLM Safety; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2503.07833",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2017-08-08",
@@ -5737,7 +7373,11 @@
   "scale": "1,656 Turkish news articles (Dec 2013 – Mar 2014)",
   "task": "Corpus Linguistics; Information Retrieval",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.1002/asi.23885",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-19",
@@ -5751,7 +7391,11 @@
   "scale": "164 problems",
   "task": "Code Generation; Benchmarking",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-02-15",
@@ -5765,7 +7409,11 @@
   "scale": "960 prompts (12 programming languages)",
   "task": "Code Generation; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/2024.lrec-main.735/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-08-11",
@@ -5779,7 +7427,11 @@
   "scale": "1M sentences",
   "task": "Sentiment Analysis",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-12-03",
@@ -5793,7 +7445,11 @@
   "scale": "3,839 disclosures",
   "task": "Sentiment Analysis",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-08-11",
@@ -5807,7 +7463,11 @@
   "scale": "1.5M pairs",
   "task": "Inference & Semantic Similarity",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-10-13",
@@ -5821,7 +7481,11 @@
   "scale": "484,283 pairs",
   "task": "Inference & Semantic Similarity",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2017",
@@ -5835,7 +7499,11 @@
   "scale": "250 sentence pairs (English-Turkish)",
   "task": "Inference & Semantic Similarity; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "https://aclanthology.org/S17-2001/",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-15",
@@ -5849,7 +7517,11 @@
   "scale": "200 news items (1-10 importance scale; 4 classes)",
   "task": "News Classification",
   "license": "CDLA-Permissive-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-02-12",
@@ -5863,7 +7535,11 @@
   "scale": "114 Turkish news articles (15,200 total across 33 languages)",
   "task": "News Classification; Information Retrieval",
   "license": "CC BY 2.5",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2305.14256",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-28",
@@ -5877,7 +7553,11 @@
   "scale": "2,327 announcements (9 main types; 29 themes)",
   "task": "Text Classification",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-30",
@@ -5891,7 +7571,11 @@
   "scale": "1,304 gold texts across 24 categories (1,445 annotated)",
   "task": "Text Classification; Benchmarking",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-02",
@@ -5905,7 +7589,11 @@
   "scale": "949 gold texts across 5 classes (952 annotated)",
   "task": "Text Classification; Benchmarking",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-09",
@@ -5919,7 +7607,11 @@
   "scale": "178 Turkish texts (2,686 total across 15 languages)",
   "task": "Text Classification; LLM Safety; Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-05-06",
@@ -5933,7 +7625,11 @@
   "scale": "511 Turkish documents (0-5 educational quality scale)",
   "task": "Text Classification; Benchmarking",
   "license": "ODC Attribution",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Translated",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2505.22232",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-05-20",
@@ -5947,7 +7643,11 @@
   "scale": "53,506 parallel speech rows (~911 hours total across 14 synthetic voices)",
   "task": "Machine Translation; Text-to-Speech",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-01-05",
@@ -5961,7 +7661,11 @@
   "scale": "94 hours (72,245 utterances)",
   "task": "Automatic Speech Recognition; Text-to-Speech",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Turkish Speech Corpus (TSC)",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-20",
@@ -5975,7 +7679,11 @@
   "scale": "13,750 Turkish trial pairs (334 speakers; 1,055 utterances)",
   "task": "Speaker Verification; Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "https://arxiv.org/abs/2601.16358",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2024-08-08",
@@ -5989,7 +7697,11 @@
   "scale": "9,926 Turkish clips; 116 primary Turkish speakers",
   "task": "Speaker Verification; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "Common Voice Scripted Speech 26.0 - Turkish",
+  "paperUrl": "https://doi.org/10.21437/SPSC.2024-3",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-05-27",
@@ -6003,7 +7715,11 @@
   "scale": "89,540 Turkish clips (72,600 train; 8,470 val; 8,470 test); 22 commands",
   "task": "Keyword Spotting",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-09-11",
@@ -6017,7 +7733,11 @@
   "scale": "966 Turkish clips (31,527 total across 23 languages)",
   "task": "Voice Activity Detection; Benchmarking",
   "license": "",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Synthetic",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-12-04",
@@ -6031,7 +7751,11 @@
   "scale": "1,160,000 handwritten Turkish letter images (580,000 uppercase, 580,000 lowercase) and 200,000 digits from 20,000 writers",
   "task": "OCR & Handwriting Recognition",
   "license": "Non-commercial research use",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2612.07856",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-08-19",
@@ -6045,7 +7769,11 @@
   "scale": "13,860 synthetic document pages (12,960 train, 900 test; 12 document types across 3 capture conditions)",
   "task": "OCR & Handwriting Recognition",
   "license": "Apache-2.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-03-24",
@@ -6059,7 +7787,11 @@
   "scale": "189 videos (Turkish subset)",
   "task": "Sign Language Recognition",
   "license": "CC BY-NC 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Derived",
+  "derivativeOf": "",
+  "paperUrl": "https://arxiv.org/abs/2605.01720",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2025-10-04",
@@ -6073,7 +7805,11 @@
   "scale": "44,600 videos (446 words)",
   "task": "Sign Language Recognition",
   "license": "CC BY 4.0",
-  "access": "Application Required"
+  "access": "Application Required",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2023",
@@ -6087,7 +7823,11 @@
   "scale": "27,064 images (22 letters)",
   "task": "Sign Language Recognition",
   "license": "MIT",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "https://doi.org/10.5220/0011628700003417",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-09-14",
@@ -6101,7 +7841,11 @@
   "scale": "5,223 page images; 136,055 region bounding boxes",
   "task": "Object Detection; OCR & Handwriting Recognition",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-10-27",
@@ -6115,7 +7859,11 @@
   "scale": "74 Turkish samples (52 main; 22 stability siblings)",
   "task": "Object Detection; Benchmarking",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-08",
@@ -6129,7 +7877,11 @@
   "scale": "20,000 simulated images; 134,439 oriented bounding boxes; 23 classes",
   "task": "Object Detection",
   "license": "CC0 1.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Template",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-08",
@@ -6143,7 +7895,11 @@
   "scale": "12,000 images; 38,488 oriented bounding boxes; 2 classes",
   "task": "Object Detection",
   "license": "CC BY 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  },
  {
   "released": "2026-11-09",
@@ -6157,6 +7913,10 @@
   "scale": "421 photos; 606 object instances; 17 classes",
   "task": "Object Detection",
   "license": "CC BY-SA 4.0",
-  "access": "Open"
+  "access": "Open",
+  "origin": "Original",
+  "derivativeOf": "",
+  "paperUrl": "",
+  "lastVerified": "2026-12-15"
  }
 ]

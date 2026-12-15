@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": {
     "file": "datasets.json",
-    "sha256": "c018fc090cd50b0099a3a683c0a966bd3bf942ed32fe482c973687898d5ba1b2",
+    "sha256": "1a6c0815d7c7f1fc8633fafc9dd29de35bad741b573ed46cfdc378c26ae66a26",
     "entries": 440
   },
   "totals": {
@@ -16,7 +16,16 @@
     "datedEntries": 430,
     "undatedEntries": 10,
     "primaryTaskCount": 35,
-    "zeroPermissiveTaskCount": 1
+    "zeroPermissiveTaskCount": 1,
+    "originClassified": 307,
+    "originClassifiedSharePct": 69.8,
+    "originUnstated": 133,
+    "derivedEntries": 66,
+    "lineageEdges": 91,
+    "paperBacked": 155,
+    "paperBackedSharePct": 35.2,
+    "verifiedEntries": 397,
+    "verifiedSharePct": 90.2
   },
   "categories": [
     {
@@ -1242,6 +1251,135 @@
       }
     ]
   },
+  "origins": {
+    "classified": 307,
+    "unstated": 133,
+    "overall": {
+      "Original": 129,
+      "Translated": 79,
+      "Synthetic": 29,
+      "Template": 14,
+      "Derived": 56,
+      "unstated": 133
+    },
+    "byCategory": {
+      "Text, NLP & LLM": {
+        "Original": 87,
+        "Translated": 60,
+        "Synthetic": 16,
+        "Template": 9,
+        "Derived": 32,
+        "unstated": 103
+      },
+      "Speech & Audio": {
+        "Original": 18,
+        "Translated": 2,
+        "Synthetic": 12,
+        "Template": 0,
+        "Derived": 18,
+        "unstated": 11
+      },
+      "Vision, OCR & Multimodal": {
+        "Original": 24,
+        "Translated": 17,
+        "Synthetic": 1,
+        "Template": 5,
+        "Derived": 6,
+        "unstated": 19
+      }
+    },
+    "byEra": [
+      {
+        "era": "<=2022",
+        "label": "2022 and earlier",
+        "total": 137,
+        "counts": {
+          "Original": 52,
+          "Translated": 16,
+          "Synthetic": 0,
+          "Template": 1,
+          "Derived": 20,
+          "unstated": 48
+        }
+      },
+      {
+        "era": "2023",
+        "label": "2023",
+        "total": 39,
+        "counts": {
+          "Original": 14,
+          "Translated": 8,
+          "Synthetic": 0,
+          "Template": 0,
+          "Derived": 2,
+          "unstated": 15
+        }
+      },
+      {
+        "era": "2024-2026",
+        "label": "2024–2026",
+        "total": 254,
+        "counts": {
+          "Original": 56,
+          "Translated": 55,
+          "Synthetic": 29,
+          "Template": 13,
+          "Derived": 34,
+          "unstated": 67
+        }
+      }
+    ],
+    "undatedTotal": 10
+  },
+  "lineage": {
+    "derivedEntries": 66,
+    "distinctParents": 57,
+    "rootParents": 46,
+    "edges": 91,
+    "multiParentEntries": 14,
+    "topParents": [
+      {
+        "dataset": "Common Voice Scripted Speech 26.0 - Turkish",
+        "children": 9
+      },
+      {
+        "dataset": "FLEURS",
+        "children": 6
+      },
+      {
+        "dataset": "FineWeb 2",
+        "children": 4
+      },
+      {
+        "dataset": "FLORES-200",
+        "children": 4
+      },
+      {
+        "dataset": "METU Turkish Corpus (MTC)",
+        "children": 3
+      },
+      {
+        "dataset": "Wikipedia (Turkish)",
+        "children": 3
+      },
+      {
+        "dataset": "Belebele (Turkish)",
+        "children": 2
+      },
+      {
+        "dataset": "BeyazPerde Top 300 Movie Reviews",
+        "children": 2
+      },
+      {
+        "dataset": "BuyukSinema",
+        "children": 2
+      },
+      {
+        "dataset": "C4",
+        "children": 2
+      }
+    ]
+  },
   "completeness": [
     {
       "field": "released",
@@ -1284,6 +1422,30 @@
       "populated": 363,
       "missing": 77,
       "coveragePct": 82.5
+    },
+    {
+      "field": "origin",
+      "populated": 307,
+      "missing": 133,
+      "coveragePct": 69.8
+    },
+    {
+      "field": "derivativeOf",
+      "populated": 66,
+      "missing": 374,
+      "coveragePct": 15
+    },
+    {
+      "field": "paperUrl",
+      "populated": 155,
+      "missing": 285,
+      "coveragePct": 35.2
+    },
+    {
+      "field": "lastVerified",
+      "populated": 397,
+      "missing": 43,
+      "coveragePct": 90.2
     }
   ]
 }

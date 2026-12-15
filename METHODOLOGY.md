@@ -123,15 +123,18 @@ A dataset is not included solely because a model trained on it supports Turkish 
 
 ## Dataset Origin
 
-Dataset origin may be classified during later metadata enrichment.
+Each entry records the creation origin of its primary Turkish payload in `origin` using a controlled vocabulary:
 
-Possible values include:
+* **Original** — created, recorded, annotated, or collected directly in Turkish from raw non-dataset sources
+* **Translated** — created by translating another language into Turkish (human, machine, or LLM translation)
+* **Synthetic** — primary Turkish payload newly generated in Turkish by an AI/ML model (such as an LLM, TTS, voice cloning, or diffusion model), even when seeded from an upstream corpus
+* **Template** — primary Turkish payload deterministically generated from hand-crafted templates, grammars, or lexicons
+* **Derived** — curated or transformed from an existing named dataset or corpus (filtering, cleaning, subsetting, merging, alignment, audio restoration, or adding new annotations) without translating into Turkish or generating new primary Turkish content
+* **Blank (`""`)** — primary source does not document creation origin, or the Turkish payload substantially mixes multiple origin mechanisms (for example, original questions paired with LLM-generated answers, mixed original/translated benchmark suites, or bidirectional bitext without a single foreign-to-Turkish direction)
 
-* **Original Turkish** — created or collected directly in Turkish
-* **Translated** — translated into Turkish from another dataset or language
-* **Multilingual-TR** — part of a multilingual dataset with an identifiable Turkish subset
+Multilingual scope is orthogonal to creation origin (`Multilingual-TR` is retired). Multilingual datasets are classified strictly by how their **Turkish portion** was created.
 
-Origin does not need to be known during the initial discovery stage and should not be inferred without evidence.
+When more than one mechanism applies to the primary Turkish payload (and the dataset is not a heterogeneous mix left blank), precedence runs **Template > Synthetic > Translated > Derived > Original**. Using a model solely to translate foreign text counts as `Translated`, and using a model solely to filter, score, or restore existing Turkish data counts as `Derived`. Origin is recorded only from explicit primary-source evidence and is never inferred without evidence.
 
 ## Generated and Translated Data
 
@@ -171,26 +174,53 @@ Contributors do not need to edit `README.md`, `analysis/`, or `assets/` by hand.
 
 ## Metadata
 
-Each entry in `datasets.json` has the following 12 fields, in this order. The README is generated from them.
+Each entry in `datasets.json` has the following 16 fields, in this order. Every key is present on every object as a string (`""` when unknown or inapplicable). The README is generated from the first 12 fields; the last 4 fields power provenance analysis, filtering, and dataset detail pages.
 
-| Field             | Description                                                                                          |
-| ----------------- | ---------------------------------------------------------------------------------------------------- |
-| **released**      | First documented public release: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; empty when unknown               |
-| **dataset**       | Official dataset name                                                                                |
-| **category**      | Section of the README: Text, NLP & LLM; Speech & Audio; or Vision, OCR & Multimodal                  |
-| **description**   | Short description drawn from the official page, paper, or dataset card                               |
-| **sourceUrl**     | Canonical source: dataset card, repository, catalog record, or project page                          |
-| **downloadLabel** | Link text for the download link (usually `Files`)                                                    |
-| **downloadUrl**   | Direct location of the files, where one is known                                                     |
-| **size**          | Storage size, with a qualifier such as (Turkish subset) when needed; a leading `~` means approximate |
-| **scale**         | Samples, sentences, tokens, hours, images, pairs, etc.                                               |
-| **task**          | Controlled task label(s) (`scripts/task-groups.json`); primary task first, others separated by `; `  |
-| **license**       | Published license of the data itself; empty when it could not be established                         |
-| **access**        | Open, Gated, Registration Required, Application Required, or Paid                                    |
+| Field             | Description                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **released**      | First documented public release: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; empty when unknown                                        |
+| **dataset**       | Official dataset name (must not contain `;`)                                                                                  |
+| **category**      | Section of the README: Text, NLP & LLM; Speech & Audio; or Vision, OCR & Multimodal                                           |
+| **description**   | Short description drawn from the official page, paper, or dataset card                                                        |
+| **sourceUrl**     | Canonical source: dataset card, repository, catalog record, or project page                                                   |
+| **downloadLabel** | Link text for the download link (usually `Files`)                                                                             |
+| **downloadUrl**   | Direct location of the files, where one is known                                                                              |
+| **size**          | Storage size, with a qualifier such as (Turkish subset) when needed; a leading `~` means approximate                          |
+| **scale**         | Samples, sentences, tokens, hours, images, pairs, etc.                                                                        |
+| **task**          | Controlled task label(s) (`scripts/task-groups.json`); primary task first, others separated by `; `                           |
+| **license**       | Published license of the data itself; empty when it could not be established                                                  |
+| **access**        | Open, Gated, Registration Required, Application Required, or Paid                                                             |
+| **origin**        | Creation origin of the Turkish portion: `Original`, `Translated`, `Synthetic`, `Template`, `Derived`, or empty when unknown/mixed |
+| **derivativeOf**  | Exact `dataset` name(s) of direct upstream catalog parent(s) in `datasets.json`, separated by `; `; empty otherwise           |
+| **paperUrl**      | Canonical paper URL introducing or describing the dataset when distinct from `sourceUrl` and `downloadUrl`; empty otherwise   |
+| **lastVerified**  | UTC `YYYY-MM-DD` date of the most recent live primary-source inspection; empty when uninspectable                             |
 
 Missing optional metadata does not automatically disqualify an otherwise valid dataset.
 
 Unknown values remain unspecified until they can be verified.
+
+### Lineage (`derivativeOf`)
+
+`derivativeOf` records direct upstream dependencies that are **already listed in `datasets.json`**, using exact canonical `dataset` names separated by `; `. The catalog enforces an acyclic graph (no self-references or cycles), and `;` is reserved as the separator and forbidden inside dataset names.
+
+* Record only direct catalog parents (for example, link a QA set built from a filtered subset to that subset rather than also listing the raw base crawl), while permitting genuine multi-parent entries.
+* External upstreams that are not listed in `datasets.json` leave `derivativeOf` blank and remain documented in `description`.
+* `origin` and `derivativeOf` are independent: an entry with `origin: "Derived"` may have an external upstream (`derivativeOf: ""`), while an `Original` recording or `Synthetic` generation seeded from a listed dataset still records that listed parent in `derivativeOf`.
+
+### Papers (`paperUrl`)
+
+`paperUrl` links to the canonical publication that introduces or documents the dataset, when distinct from `sourceUrl` and `downloadUrl` (compared case-insensitively without scheme, `www.`, trailing slash, or `#fragment`, while preserving `?query`).
+
+* Canonical URL preference: `https://arxiv.org/abs/<id>` > `https://aclanthology.org/<id>/` > `https://doi.org/<doi>` > official open proceedings or journal landing page.
+* Hugging Face dataset URLs are rejected in `paperUrl`, and entries whose `sourceUrl` is already the paper leave `paperUrl` blank.
+
+### Verification Dates (`lastVerified`)
+
+`lastVerified` is a strict `YYYY-MM-DD` UTC calendar date recording when the entry's live primary source (files/samples, Turkish content, license, and access conditions) was directly inspected.
+
+* `lastVerified` must be on or before today (UTC) and not earlier than `released` when `released` is set.
+* Leave `lastVerified` blank when a primary source is unreachable, behind maintenance or anti-bot gates, or otherwise could not be inspected directly.
+* Do not bump `lastVerified` on typo fixes, taxonomy renames, or mechanical schema edits, and never auto-stamp it from build scripts.
 
 ## Size and Scale
 
