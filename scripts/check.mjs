@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import vm from 'node:vm';
-import { KEYS, CATEGORIES, entryText, githubAnchor, groupSection, primaryTask } from './build.mjs';
+import { KEYS, CATEGORIES, ORIGINS, entryText, githubAnchor, groupSection, primaryTask } from './build.mjs';
 
 const ACCESS = ['Open', 'Gated', 'Registration Required', 'Application Required', 'Paid'];
 const LABELS = { 'Text, NLP & LLM': 'text/NLP', 'Speech & Audio': 'speech', 'Vision, OCR & Multimodal': 'vision/multimodal' };
@@ -38,7 +38,7 @@ if (today !== null) {
   }
 } else {
   const n = new Date(), p = v => String(v).padStart(2, '0');
-  today = `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
+  today = `${n.getUTCFullYear()}-${p(n.getUTCMonth() + 1)}-${p(n.getUTCDate())}`;
 }
 
 const errors = [];
@@ -167,6 +167,17 @@ const isHfDatasetUrl = v => {
     return false;
   }
 };
+const normalizeUrl = v => {
+  try {
+    const u = new URL(v);
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    const port = u.port ? `:${u.port}` : '';
+    const pathname = u.pathname.replace(/\/+$/, '') || '/';
+    return `${host}${port}${pathname}${u.search}`;
+  } catch {
+    return '';
+  }
+};
 const rawSlugOf = name => {
   const slug = slugify(name);
   if (!slug) return '';
@@ -193,6 +204,7 @@ data.forEach((e, i) => {
     clean[k] = v;
   }
   if (!clean.dataset) err(name, 'dataset name is empty');
+  else if (clean.dataset.includes(';')) err(name, `dataset name must not contain ";" (reserved as derivativeOf separator): ${q(clean.dataset)}`);
   if (!CATEGORIES.includes(clean.category)) err(name, `category ${q(clean.category)} is not one of the three sections`);
   if (!ACCESS.includes(clean.access)) {
     err(name, clean.access === '' ? `access is empty (expected one of: ${ACCESS.join(', ')})` : `access ${q(clean.access)} is not one of: ${ACCESS.join(', ')}`);
@@ -251,6 +263,37 @@ data.forEach((e, i) => {
       }
     }
   }
+  if (clean.origin !== '' && !ORIGINS.includes(clean.origin)) {
+    err(name, `origin ${q(clean.origin)} is not one of: ${ORIGINS.join(', ')}`);
+  }
+  if (clean.paperUrl !== '') {
+    if (!isHttp(clean.paperUrl)) {
+      err(name, `paperUrl is not a valid http(s) URL: ${q(clean.paperUrl)}`);
+    } else {
+      if (isHfDatasetUrl(clean.paperUrl)) {
+        err(name, `paperUrl must not be a Hugging Face dataset URL: ${q(clean.paperUrl)}`);
+      }
+      const normPaper = normalizeUrl(clean.paperUrl);
+      if (normPaper && normPaper === normalizeUrl(clean.sourceUrl)) {
+        err(name, `paperUrl duplicates sourceUrl: ${q(clean.paperUrl)}`);
+      }
+      if (clean.downloadUrl !== '' && normPaper && normPaper === normalizeUrl(clean.downloadUrl)) {
+        err(name, `paperUrl duplicates downloadUrl: ${q(clean.paperUrl)}`);
+      }
+    }
+  }
+  if (clean.lastVerified !== '') {
+    if (!isRealDate(clean.lastVerified)) {
+      err(name, `lastVerified ${q(clean.lastVerified)} must be a real YYYY-MM-DD calendar date`);
+    } else {
+      if (clean.lastVerified > today) {
+        err(name, `lastVerified ${q(clean.lastVerified)} is after today (${today})`);
+      }
+      if (clean.released !== '' && /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(clean.released) && clean.lastVerified.slice(0, clean.released.length) < clean.released) {
+        err(name, `lastVerified ${q(clean.lastVerified)} is before released ${q(clean.released)}`);
+      }
+    }
+  }
   entries.push(clean);
 });
 
@@ -274,6 +317,67 @@ for (const e of entries) {
   }
 }
 for (const [n, c] of seen) if (c > 1) err(n, `dataset name appears ${c} times`);
+
+// ---- derivativeOf validation and cycle detection
+const byName = new Map(entries.map(e => [e.dataset, e]));
+const derivativeParents = new Map();
+for (const e of entries) {
+  if (!e.derivativeOf) continue;
+  const parts = e.derivativeOf.split(';').map(s => s.trim());
+  if (parts.some(p => !p) || parts.join('; ') !== e.derivativeOf) {
+    err(e.dataset, `derivativeOf must separate dataset names with "; " without empty items: ${q(e.derivativeOf)}`);
+  }
+  const nonEmpty = parts.filter(Boolean);
+  if (new Set(nonEmpty).size !== nonEmpty.length) {
+    err(e.dataset, `derivativeOf contains duplicate dataset names: ${q(e.derivativeOf)}`);
+  }
+  const validParents = [];
+  for (const parent of new Set(nonEmpty)) {
+    if (parent === e.dataset) {
+      err(e.dataset, `derivativeOf cannot reference itself: ${q(parent)}`);
+    } else if (!byName.has(parent)) {
+      const hint = seenLower.get(parent.toLowerCase());
+      err(
+        e.dataset,
+        hint
+          ? `derivativeOf ${q(parent)} does not match exact casing of catalog entry ${q(hint)}`
+          : `derivativeOf ${q(parent)} does not match any dataset in datasets.json`
+      );
+    } else {
+      validParents.push(parent);
+    }
+  }
+  if (validParents.length) derivativeParents.set(e.dataset, validParents);
+}
+
+const visitState = new Map();
+const visitStack = [];
+const visitIndex = new Map();
+const reportedCycles = new Set();
+const visitDerivative = node => {
+  visitState.set(node, 1);
+  visitIndex.set(node, visitStack.length);
+  visitStack.push(node);
+  for (const parent of derivativeParents.get(node) || []) {
+    const state = visitState.get(parent) || 0;
+    if (state === 1) {
+      const cycle = [...visitStack.slice(visitIndex.get(parent)), parent];
+      const key = cycle.join(' -> ');
+      if (!reportedCycles.has(key)) {
+        reportedCycles.add(key);
+        err(node, `derivativeOf cycle detected: ${key}`);
+      }
+    } else if (state === 0) {
+      visitDerivative(parent);
+    }
+  }
+  visitStack.pop();
+  visitIndex.delete(node);
+  visitState.set(node, 2);
+};
+for (const node of derivativeParents.keys()) {
+  if ((visitState.get(node) || 0) === 0) visitDerivative(node);
+}
 
 // ---- README parsing
 const lines = readme.replace(/\r\n?/g, '\n').split('\n');
@@ -381,7 +485,6 @@ lines.forEach((line, i) => {
 for (const c of CATEGORIES) if (!sections.has(c)) err(null, `README has no "## ${c}" section`);
 
 // ---- README and JSON sync
-const byName = new Map(entries.map(e => [e.dataset, e]));
 const inReadme = new Map();
 for (const [cat, s] of sections) {
   for (const r of s.entries) {

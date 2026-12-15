@@ -290,12 +290,16 @@
     /* Controls: one soft tint behind the fields, no outline of its own. */
     .controls {
       display: grid;
-      grid-template-columns: minmax(260px, 1.8fr) repeat(5, minmax(130px, 0.7fr)) auto;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
       gap: 8px;
       align-items: end;
       padding: 16px;
       border-radius: var(--radius);
       background: var(--surface);
+    }
+
+    .search-field {
+      grid-column: 1 / -1;
     }
 
     .field {
@@ -744,17 +748,15 @@
       }
     }
 
-    @media (max-width: 1080px) {
+    @media (min-width: 761px) and (max-width: 1080px) {
       .controls {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      .search-field {
-        grid-column: 1 / -1;
-      }
-
       .reset-button {
-        width: 100%;
+        grid-column: 1 / -1;
+        justify-self: end;
+        width: auto;
       }
     }
 
@@ -790,12 +792,10 @@
         grid-column: 1 / -1;
       }
 
-      .sort-field {
-        grid-column: 1 / -1;
-      }
-
       .reset-button {
         grid-column: 1 / -1;
+        justify-self: stretch;
+        width: 100%;
       }
 
       .result-line {
@@ -897,7 +897,6 @@
       }
 
       .search-field,
-      .sort-field,
       .reset-button {
         grid-column: auto;
       }
@@ -957,6 +956,12 @@
         <label for="categoryFilter">Category</label>
         <select class="control" id="categoryFilter">
           <option value="">All categories</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="originFilter">Origin</label>
+        <select class="control" id="originFilter">
+          <option value="">All origins</option>
         </select>
       </div>
       <div class="field">
@@ -1122,11 +1127,17 @@
       }
       // license-tiers:end
 
+      // Keep in sync with scripts/build.mjs (verified by scripts/check-site.mjs).
+      // origins:start
+      const ORIGINS = ['Original', 'Translated', 'Synthetic', 'Template', 'Derived'];
+      // origins:end
+
       const DEFAULT_SORT = 'date-desc';
       const state = {
         datasets: [],
         search: '',
         category: '',
+        origin: '',
         access: '',
         task: '',
         license: '',
@@ -1134,7 +1145,7 @@
       };
 
       const NOT_STATED = 'Not stated';
-      const FILTER_KEYS = ['category', 'access', 'task', 'license'];
+      const FILTER_KEYS = ['category', 'origin', 'access', 'task', 'license'];
       // the rows currently shown, in order, for Download view
       let currentRows = [];
 
@@ -1145,6 +1156,7 @@
         error: document.getElementById('errorState'),
         search: document.getElementById('search'),
         category: document.getElementById('categoryFilter'),
+        origin: document.getElementById('originFilter'),
         access: document.getElementById('accessFilter'),
         task: document.getElementById('taskFilter'),
         license: document.getElementById('licenseFilter'),
@@ -1376,6 +1388,7 @@
 
         const filtered = state.datasets.filter(item => {
           if (state.category && item.category !== state.category) return false;
+          if (state.origin && item.originKey !== state.origin) return false;
           if (state.access && item.access !== state.access) return false;
           if (state.task && !item.task.split(';').map(v => v.trim()).includes(state.task)) return false;
           if (state.license) {
@@ -1400,7 +1413,7 @@
         return filtered;
       }
 
-      const FILTER_LABELS = { category: 'Category', access: 'Access', task: 'Task', license: 'License', search: 'Search' };
+      const FILTER_LABELS = { category: 'Category', origin: 'Origin', access: 'Access', task: 'Task', license: 'License', search: 'Search' };
 
       function activeFilters() {
         const filters = FILTER_KEYS.filter(key => state[key]).map(key => ({ key, text: `${FILTER_LABELS[key]}: ${state[key]}` }));
@@ -1479,6 +1492,7 @@
         return {
           search: rawSearch ? rawSearch.trim() : '',
           category: matchOption(els.category, params.get('category')),
+          origin: matchOption(els.origin, params.get('origin')),
           access: matchOption(els.access, params.get('access')),
           task: matchOption(els.task, params.get('task')),
           license: matchOption(els.license, params.get('license')),
@@ -1517,7 +1531,7 @@
         if (syncUrl) writeUrlState();
       }
 
-      const NO_FILTERS = { search: '', category: '', access: '', task: '', license: '' };
+      const NO_FILTERS = { search: '', category: '', origin: '', access: '', task: '', license: '' };
       function addOptions(select, values, labelOf = value => value) {
         const fragment = document.createDocumentFragment();
         values.forEach(value => {
@@ -1545,7 +1559,17 @@
         });
         const tasks = [...taskCounts.keys()].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 
+        const originCounts = new Map();
+        state.datasets.forEach(d => {
+          originCounts.set(d.originKey, (originCounts.get(d.originKey) || 0) + 1);
+        });
+        const origins = [...ORIGINS, NOT_STATED].filter(value => originCounts.get(value) > 0);
+        for (const value of [...originCounts.keys()].sort((a, b) => a.localeCompare(b, 'en'))) {
+          if (!origins.includes(value)) origins.push(value);
+        }
+
         addOptions(els.category, categories);
+        addOptions(els.origin, origins, value => `${value} (${originCounts.get(value)})`);
         addOptions(els.access, accessTypes, value => `${value} (${accessCounts.get(value)})`);
         addOptions(els.task, tasks, value => `${value} (${taskCounts.get(value)})`);
 
@@ -1739,9 +1763,14 @@
         updateThemeToggle();
       }
 
-      // The 12 fields of datasets.json, in file order.
-      const CSV_FIELDS = ['released', 'dataset', 'category', 'description', 'sourceUrl', 'downloadLabel',
-        'downloadUrl', 'size', 'scale', 'task', 'license', 'access'];
+      // The 16 fields of datasets.json, in file order (verified by scripts/check-site.mjs).
+      // csv-fields:start
+      const CSV_FIELDS = [
+        'released', 'dataset', 'category', 'description', 'sourceUrl', 'downloadLabel',
+        'downloadUrl', 'size', 'scale', 'task', 'license', 'access',
+        'origin', 'derivativeOf', 'paperUrl', 'lastVerified'
+      ];
+      // csv-fields:end
 
       // RFC 4180 quoting; rows are separated by CRLF.
       const csvField = value => (/[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
@@ -1785,6 +1814,11 @@
             task: dash(entry.task),
             license: dash(entry.license),
             access: dash(entry.access),
+            origin: dash(entry.origin),
+            originKey: dash(entry.origin) === '—' ? NOT_STATED : dash(entry.origin),
+            derivativeOf: entry.derivativeOf || '',
+            paperUrl: entry.paperUrl || '',
+            lastVerified: dash(entry.lastVerified),
             licenseKey: dash(entry.license) === '—' ? NOT_STATED : dash(entry.license),
             licenseTier: licenseTierOf(dash(entry.license)),
             dateKey: normalizeDate(entry.released),
@@ -1795,7 +1829,7 @@
           state.datasets.forEach(item => {
             item.haystack = normalizeSearchText([
               item.dataset, item.description, item.task, item.license, item.access, item.category,
-              item.released, item.scale, item.size, hostOf(item.sourceUrl)
+              item.raw.origin || '', item.derivativeOf, item.released, item.scale, item.size, hostOf(item.sourceUrl)
             ].join(' '));
           });
 

@@ -10,8 +10,8 @@
 // No dependencies.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { KEYS, CATEGORIES, sortSection } from './build.mjs';
-import { computeSummary, READINESS_TIERS, HOST_GROUPS } from './build-analysis.mjs';
+import { KEYS, CATEGORIES, ORIGINS, sortSection } from './build.mjs';
+import { computeSummary, READINESS_TIERS, HOST_GROUPS, ORIGIN_BUCKETS } from './build-analysis.mjs';
 
 const BASE = 'https://bilalabic.github.io/awesome-turkish-datasets/';
 const REPO = 'https://github.com/bilalabic/awesome-turkish-datasets';
@@ -119,10 +119,27 @@ const filterParam = (counts, value) => {
   return counts.get(slug) === 1 ? slug : value;
 };
 const categorySlugCounts = slugCountsOf(data.map(e => e.category));
+const originSlugCounts = slugCountsOf([...ORIGINS, 'Not stated']);
 const accessSlugCounts = slugCountsOf(data.map(e => e.access));
 const taskSlugCounts = slugCountsOf(data.flatMap(taskLabels));
 const LICENSE_TIERS = ['Permissive', 'ShareAlike', 'NC / Custom', 'Not stated'];
 const licenseSlugCounts = slugCountsOf([...LICENSE_TIERS, ...data.map(e => e.license || 'Not stated')]);
+
+const byName = new Map(data.map(e => [e.dataset, e]));
+const parentEntries = e => String(e.derivativeOf || '')
+  .split(';')
+  .map(s => s.trim())
+  .filter(Boolean)
+  .map(name => byName.get(name))
+  .filter(Boolean);
+const childrenByName = new Map();
+for (const e of data) {
+  for (const parent of parentEntries(e)) {
+    if (!childrenByName.has(parent.dataset)) childrenByName.set(parent.dataset, []);
+    childrenByName.get(parent.dataset).push(e);
+  }
+}
+for (const list of childrenByName.values()) list.sort(newestFirst);
 
 // ---------------------------------------------------------------- counts
 
@@ -314,6 +331,12 @@ function datasetLd(e, summary) {
   ld.includedInDataCatalog = { '@type': 'DataCatalog', name: SITE_NAME, url: BASE };
   const download = safeUrl(e.downloadUrl);
   if (download) ld.distribution = [{ '@type': 'DataDownload', contentUrl: download }];
+  const paper = safeUrl(e.paperUrl);
+  if (paper) ld.citation = paper;
+  const parents = parentEntries(e);
+  if (parents.length) {
+    ld.isBasedOn = parents.map(p => ({ '@type': 'Dataset', name: p.dataset, url: pageUrl(p) }));
+  }
   return ld;
 }
 
@@ -324,9 +347,15 @@ function renderDetail(e) {
   const url = pageUrl(e);
   const source = safeUrl(e.sourceUrl);
   const download = safeUrl(e.downloadUrl);
+  const paper = safeUrl(e.paperUrl);
+  const parents = parentEntries(e);
+  const children = childrenByName.get(e.dataset) || [];
   const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗\uFE0E</a>`;
   const categoryHtml = e.category
     ? `<a href="../../?category=${encodeURIComponent(filterParam(categorySlugCounts, e.category))}">${esc(e.category)}</a>`
+    : '—';
+  const originHtml = e.origin
+    ? `<a href="../../?origin=${encodeURIComponent(filterParam(originSlugCounts, e.origin))}">${esc(e.origin)}</a>`
     : '—';
   const tasks = taskLabels(e);
   const taskHtml = tasks.length
@@ -342,10 +371,15 @@ function renderDetail(e) {
     ['Size', e.size ? esc(e.size) : '—'],
     ['Scale', e.scale ? esc(e.scale) : '—'],
     ['Task', taskHtml],
+    ['Origin', originHtml],
+    ...(parents.length ? [['Derived from', parents.map(p => `<a href="../${p.slug}/">${esc(p.dataset)}</a>`).join('; ')]] : []),
+    ...(children.length ? [['Derived datasets', children.map(c => `<a href="../${c.slug}/">${esc(c.dataset)}</a>`).join('; ')]] : []),
     ['License', licenseHtml],
     ['Access', e.access ? esc(e.access) : '—'],
     ['Source', source ? ext(source, source) : '—'],
-    ['Files', download ? ext(download, e.downloadLabel || 'Files') : '—']
+    ['Files', download ? ext(download, e.downloadLabel || 'Files') : '—'],
+    ...(paper ? [['Paper', ext(paper, paper)]] : []),
+    ['Last verified', e.lastVerified ? esc(e.lastVerified) : '—']
   ];
   const report = `${REPO}/issues/new?template=report-problem.yml&entry=${encodeURIComponent(e.dataset)}`;
   const list = related(e);
@@ -498,6 +532,12 @@ const statsStyle = `<style>
       --tier-gated: #d0a03a;
       --tier-paid: #cf6f69;
       --host-gh: #32383f;
+      --origin-original: #3d915a;
+      --origin-translated: #0969da;
+      --origin-synthetic: #8250df;
+      --origin-template: #d0a03a;
+      --origin-derived: #1b7c83;
+      --origin-unstated: #9aa5b1;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
@@ -508,6 +548,12 @@ const statsStyle = `<style>
         --tier-gated: #c4a259;
         --tier-paid: #c47f7a;
         --host-gh: #c9d1d9;
+        --origin-original: #5ea376;
+        --origin-translated: #5aa7f8;
+        --origin-synthetic: #a985ea;
+        --origin-template: #c4a259;
+        --origin-derived: #56b6c2;
+        --origin-unstated: #57606a;
       }
     }
     :root[data-theme="dark"] {
@@ -518,6 +564,12 @@ const statsStyle = `<style>
       --tier-gated: #c4a259;
       --tier-paid: #c47f7a;
       --host-gh: #c9d1d9;
+      --origin-original: #5ea376;
+      --origin-translated: #5aa7f8;
+      --origin-synthetic: #a985ea;
+      --origin-template: #c4a259;
+      --origin-derived: #56b6c2;
+      --origin-unstated: #57606a;
     }
     .page.stats-page { width: min(1120px, calc(100% - 32px)); }
     .crumbs { margin: 0 0 8px; color: var(--muted); font-size: 0.875rem; }
@@ -591,7 +643,7 @@ const statsStyle = `<style>
     @media (max-width: 900px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two-col { grid-template-columns: 1fr; }
-      .stack-row { grid-template-columns: 140px minmax(0, 1fr) 128px; }
+      .stack-row { grid-template-columns: 140px minmax(0, 1fr) 136px; }
       .stack-row.era-row { grid-template-columns: 126px minmax(0, 1fr) 68px; }
       .task-row { grid-template-columns: 168px minmax(0, 1fr) 96px; }
     }
@@ -618,6 +670,15 @@ const HOST_VARS = {
   elraLdc: 'var(--tier-paid)',
   doiArchive: 'var(--tier-perm)',
   other: 'var(--tier-blank)'
+};
+
+const ORIGIN_VARS = {
+  Original: 'var(--origin-original)',
+  Translated: 'var(--origin-translated)',
+  Synthetic: 'var(--origin-synthetic)',
+  Template: 'var(--origin-template)',
+  Derived: 'var(--origin-derived)',
+  unstated: 'var(--origin-unstated)'
 };
 
 function renderInlineGrowthSvg(s) {
@@ -667,10 +728,11 @@ function renderInlineGrowthSvg(s) {
 function renderStatsPage() {
   const t = summary.totals;
   const title = `Catalog statistics | ${SITE_NAME}`;
-  const description = `Interactive statistics for ${t.entries} verified Turkish datasets across modalities, release years, licenses, tasks, and hosting platforms.`;
+  const description = `Interactive statistics for ${t.entries} verified Turkish datasets across modalities, origins, lineage, release years, licenses, tasks, and hosting platforms.`;
   const url = `${BASE}stats/`;
 
   const catHref = c => `../?category=${encodeURIComponent(filterParam(categorySlugCounts, c))}`;
+  const originHref = o => `../?origin=${encodeURIComponent(filterParam(originSlugCounts, o))}`;
   const accHref = a => `../?access=${encodeURIComponent(filterParam(accessSlugCounts, a))}`;
   const taskHref = task => `../?task=${encodeURIComponent(filterParam(taskSlugCounts, task))}`;
   const licHref = lic => `../?license=${encodeURIComponent(filterParam(licenseSlugCounts, lic === '(unstated)' ? 'Not stated' : lic))}`;
@@ -682,6 +744,69 @@ function renderStatsPage() {
   const hostLegend = HOST_GROUPS.map(hg =>
     `<span class="legend-item"><span class="swatch" style="background:${HOST_VARS[hg.key]}"></span>${esc(hg.label)}</span>`
   ).join('');
+
+  const originLegend = ORIGIN_BUCKETS.map(bucket =>
+    `<span class="legend-item"><span class="swatch" style="background:${ORIGIN_VARS[bucket.key]}"></span>${esc(bucket.label)}</span>`
+  ).join('');
+
+  const renderOriginRow = row => {
+    const segs = row.total > 0
+      ? ORIGIN_BUCKETS.map(bucket => {
+          const n = row.counts[bucket.key] || 0;
+          if (!n) return '';
+          const w = ((n / row.total) * 100).toFixed(2);
+          return `<span class="stack-seg" style="width:${w}%;background:${ORIGIN_VARS[bucket.key]}" title="${esc(bucket.label)}: ${n}"></span>`;
+        }).join('')
+      : '';
+    const origP = row.total > 0 ? Math.round(((row.counts.Original || 0) / row.total) * 100) : 0;
+    const statedP = row.total > 0 ? Math.round(((row.total - (row.counts.unstated || 0)) / row.total) * 100) : 0;
+    const labelHtml = row.href
+      ? `<a class="stack-label" href="${esc(row.href)}">${esc(row.label)} (${row.total})</a>`
+      : `<span class="stack-label">${esc(row.label)} (${row.total})</span>`;
+    return `      <div class="stack-row">
+        ${labelHtml}
+        <div class="stack-track" role="img" aria-label="${esc(row.label)}: ${origP}% original, ${statedP}% stated origin">${segs}</div>
+        <span class="stack-meta"><strong>${origP}% orig.</strong> · ${statedP}% stated</span>
+      </div>`;
+  };
+
+  const originModalityRows = [
+    { label: 'All catalog', href: '../', total: t.entries, counts: summary.origins.overall },
+    ...summary.categories.map(c => ({ label: c.name, href: catHref(c.name), total: c.count, counts: summary.origins.byCategory[c.name] }))
+  ].map(renderOriginRow).join('\n');
+
+  const originEraRows = summary.origins.byEra
+    .map(era => renderOriginRow({ label: era.label, href: null, total: era.total, counts: era.counts }))
+    .join('\n');
+
+  const originPills = ORIGIN_BUCKETS
+    .filter(bucket => (summary.origins.overall[bucket.key] || 0) > 0)
+    .map(bucket => {
+      const count = summary.origins.overall[bucket.key] || 0;
+      const share = t.entries ? Number(((count / t.entries) * 100).toFixed(1)) : 0;
+      const href = originHref(bucket.filterValue);
+      return `<a class="filter-pill" href="${esc(href)}"><span class="swatch" style="background:${ORIGIN_VARS[bucket.key]}"></span><span>${esc(bucket.label)}</span> <strong>${count}</strong> <span>(${share}%)</span></a>`;
+    }).join('\n        ');
+
+  const topParents = summary.lineage.topParents;
+  const maxChildren = Math.max(...topParents.map(p => p.children), 1);
+  const topParentRows = topParents.map(p => {
+    const target = byName.get(p.dataset);
+    const w = ((p.children / maxChildren) * 100).toFixed(1);
+    const href = target ? `../d/${target.slug}/` : null;
+    if (href) {
+      return `        <a class="rank-row" href="${esc(href)}">
+          <span class="rank-name">${esc(p.dataset)}</span>
+          <span class="rank-track"><span class="rank-fill" style="width:${w}%"></span></span>
+          <span class="rank-val" title="Direct derivatives">${p.children}</span>
+        </a>`;
+    }
+    return `        <div class="rank-row">
+          <span class="rank-name">${esc(p.dataset)}</span>
+          <span class="rank-track"><span class="rank-fill" style="width:${w}%"></span></span>
+          <span class="rank-val" title="Direct derivatives">${p.children}</span>
+        </div>`;
+  }).join('\n');
 
   const modalityRows = [
     { label: 'All catalog', href: '../', total: t.entries, tiers: summary.readinessTiers.overall },
@@ -750,13 +875,15 @@ function renderStatsPage() {
   }).join('\n');
 
   const eraRows = summary.hosting.byEra.map(era => {
-    const segs = HOST_GROUPS.map(hg => {
-      const n = era.counts[hg.key] || 0;
-      if (!n) return '';
-      const w = ((n / era.total) * 100).toFixed(2);
-      return `<span class="stack-seg" style="width:${w}%;background:${HOST_VARS[hg.key]}" title="${esc(hg.label)}: ${n}"></span>`;
-    }).join('');
-    const hfP = Math.round(((era.counts.huggingface || 0) / era.total) * 100);
+    const segs = era.total > 0
+      ? HOST_GROUPS.map(hg => {
+          const n = era.counts[hg.key] || 0;
+          if (!n) return '';
+          const w = ((n / era.total) * 100).toFixed(2);
+          return `<span class="stack-seg" style="width:${w}%;background:${HOST_VARS[hg.key]}" title="${esc(hg.label)}: ${n}"></span>`;
+        }).join('')
+      : '';
+    const hfP = era.total > 0 ? Math.round(((era.counts.huggingface || 0) / era.total) * 100) : 0;
     return `        <div class="stack-row era-row">
           <span class="stack-label">${esc(era.label)}</span>
           <div class="stack-track">${segs}</div>
@@ -817,7 +944,7 @@ function renderStatsPage() {
         <p class="eyebrow"><a href="../">${SITE_NAME}</a></p>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Catalog</a> › <span aria-current="page">Stats</span></nav>
         <h1 id="content" tabindex="-1">Catalog statistics</h1>
-        <p class="subtitle">Deterministic overview of ${t.entries.toLocaleString('en-US')} verified datasets. Click any modality, reuse tier, access type, task, or license to filter the catalog.</p>
+        <p class="subtitle">Deterministic overview of ${t.entries.toLocaleString('en-US')} verified datasets. Click any modality, reuse tier, access type, origin, task, or license to filter the catalog.</p>
       </div>
       <div class="header-actions">
         <a class="button" href="../">All datasets</a>
@@ -863,6 +990,28 @@ ${modalityRows}
       <div class="access-pills" aria-label="Filter by access condition">
         <span class="pill-group-label">Access conditions</span>
         ${accessPills}
+      </div>
+    </section>
+
+    <section class="stats-section" aria-labelledby="origins-heading">
+      <h2 id="origins-heading">Dataset origins and lineage</h2>
+      <p class="section-desc">${summary.origins.classified} of ${t.entries} entries (${t.originClassifiedSharePct}%) have a verified creation origin; ${summary.lineage.derivedEntries} entries record direct in-catalog lineage (${summary.lineage.edges} edges across ${summary.lineage.distinctParents} upstream parents). Click any origin to filter the catalog or an upstream parent to open its detail page.</p>
+      <div class="legend-row">${originLegend}</div>
+      <h3 class="subhead">By modality</h3>
+      <div class="stack-list">
+${originModalityRows}
+      </div>
+      <h3 class="subhead">By release era (${summary.origins.undatedTotal} undated omitted)</h3>
+      <div class="stack-list">
+${originEraRows}
+      </div>
+      <div class="access-pills" aria-label="Filter by dataset origin">
+        <span class="pill-group-label">Creation origins</span>
+        ${originPills}
+      </div>
+      <h3 class="subhead">Most-referenced upstream datasets</h3>
+      <div class="rank-list">
+${topParentRows}
       </div>
     </section>
 
@@ -927,7 +1076,7 @@ ${topDomainRows}
 
     <section class="stats-section" aria-labelledby="completeness-heading">
       <h2 id="completeness-heading">Metadata completeness</h2>
-      <p class="section-desc">Fields are populated only when verifiable from canonical sources (SHA-256: <code>${summary.source.sha256.slice(0, 12)}</code>).</p>
+      <p class="section-desc">Fields are populated only when verifiable from canonical sources; <code>derivativeOf</code> and <code>paperUrl</code> are conditional fields rather than missing metadata (SHA-256: <code>${summary.source.sha256.slice(0, 12)}</code>).</p>
       <div class="mini-table-wrap">
         <table class="mini-table">
           <thead><tr><th>Field</th><th class="num">Populated</th><th class="num">Blank</th><th class="num">Coverage</th></tr></thead>
@@ -969,15 +1118,15 @@ Sitemap: ${BASE}sitemap.xml
 
 const llms = `# ${SITE_NAME}
 
-> ${SITE_TAGLINE}. ${data.length} entries, each with a release date, size, license and access type.
+> ${SITE_TAGLINE}. ${data.length} entries, each with a release date, size, license, access type, and source-verified provenance.
 
-Every entry is checked against the dataset's own source before it is listed. Dates, sizes, licenses and access types are copied from that source, and a value the source does not state is left blank rather than guessed. An entry that cannot be verified is removed.
+Every entry is checked against the dataset's own source before it is listed. Dates, sizes, licenses, access types, creation origins, in-catalog lineage, and canonical papers are copied from primary sources, and any value a source does not state is left blank rather than guessed. An entry that cannot be verified is removed.
 
 ## Catalog
 
-- [datasets.json](${BASE}datasets.json): the full catalog as JSON, one object per dataset
-- [datasets.csv](${BASE}datasets.csv): the full catalog as CSV, one row per dataset
-- [Catalog statistics](${BASE}stats/): interactive breakdown by modality, year, access, license, task, and host
+- [datasets.json](${BASE}datasets.json): the full catalog as JSON, one 16-field object per dataset (including \`origin\`, \`derivativeOf\`, \`paperUrl\`, and \`lastVerified\`)
+- [datasets.csv](${BASE}datasets.csv): the full catalog as CSV (16 columns), one row per dataset
+- [Catalog statistics](${BASE}stats/): interactive breakdown by modality, year, access, license, origin, lineage, task, and host
 - [llms-full.txt](${BASE}llms-full.txt): every entry as Markdown, grouped by section
 - [Methodology](${METHODOLOGY}): how entries are verified
 
@@ -986,7 +1135,7 @@ Every entry is checked against the dataset's own source before it is listed. Dat
 ${CATEGORIES.map(c => `- ${c}: ${count(c)} datasets`).join('\n')}
 `;
 
-// RFC 4180 quoting with LF line endings, matching the 12 documented KEYS.
+// RFC 4180 quoting with LF line endings, matching the 16 documented KEYS.
 const csvField = value => (/[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
 const datasetsCsv = [
   KEYS,
@@ -1000,10 +1149,14 @@ function fullEntry(e) {
     e.scale && `Scale: ${e.scale}`,
     e.size && `Size: ${e.size}`,
     e.task && `Task: ${e.task}`,
+    e.origin && `Origin: ${e.origin}`,
+    e.derivativeOf && `Derived from: ${e.derivativeOf}`,
     `License: ${e.license || 'not stated'}`,
     e.access && `Access: ${e.access}`,
     e.sourceUrl && `Source: ${e.sourceUrl}`,
-    e.downloadUrl && `${e.downloadLabel || 'Files'}: ${e.downloadUrl}`
+    e.downloadUrl && `${e.downloadLabel || 'Files'}: ${e.downloadUrl}`,
+    e.paperUrl && `Paper: ${e.paperUrl}`,
+    e.lastVerified && `Last verified: ${e.lastVerified}`
   ].filter(Boolean).join(' | ');
   return `### ${e.dataset}\n${pageUrl(e)}\n${fields}\n`;
 }

@@ -50,10 +50,29 @@ body:
         - Application Required
         - Paid
         - Not sure
-  - type: input
-    id: paper
+  - type: dropdown
+    id: origin
     attributes:
-      label: Paper or DOI
+      label: Creation origin (Turkish portion)
+      description: How the Turkish data was created, if documented by the primary source. Leave as Not sure / Mixed if unknown.
+      options:
+        - Not sure / Mixed
+        - Original
+        - Translated
+        - Synthetic
+        - Template
+        - Derived
+  - type: input
+    id: derivative-of
+    attributes:
+      label: Derived from (existing catalog dataset)
+      description: Optional. Exact name(s) of direct upstream dataset(s) already listed in datasets.json, separated by "; ".
+  - type: input
+    id: paper-url
+    attributes:
+      label: Paper URL
+      description: Optional. Canonical paper link (arXiv, ACL Anthology, DOI, or official proceedings page) when distinct from the Source URL.
+      placeholder: https://
   - type: textarea
     id: other
     attributes:

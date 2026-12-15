@@ -9,8 +9,10 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import vm from 'node:vm';
-import { KEYS } from './build.mjs';
-import { PERMISSIVE_LICENSES, SHAREALIKE_LICENSES } from './build-analysis.mjs';
+import { KEYS, ORIGINS } from './build.mjs';
+import { computeSummary, ORIGIN_BUCKETS, PERMISSIVE_LICENSES, SHAREALIKE_LICENSES } from './build-analysis.mjs';
+
+const BASE = 'https://bilalabic.github.io/awesome-turkish-datasets/';
 
 const REQUIRED_FILES = [
   'index.html',
@@ -62,6 +64,8 @@ let assignSlugs;
 let webLicenseTiers;
 let webPermissiveLicenses;
 let webShareAlikeLicenses;
+let webOrigins;
+let webCsvFields;
 try {
   const templateHtml = readFileSync(join(root, '_web', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
   const slugSource = templateHtml.match(/\/\/ slug:start\n([\s\S]*?)\/\/ slug:end/);
@@ -82,13 +86,43 @@ try {
     Object.create(null),
     { filename: '_web/index.html#license-tiers' }
   ));
+  const originsSource = templateHtml.match(/\/\/ origins:start\n([\s\S]*?)\/\/ origins:end/);
+  if (!originsSource) throw new Error('origins:start / origins:end markers not found');
+  ({ ORIGINS: webOrigins } = vm.runInNewContext(
+    `(() => {\n${originsSource[1]}\nreturn { ORIGINS };\n})()`,
+    Object.create(null),
+    { filename: '_web/index.html#origins' }
+  ));
+  const csvFieldsSource = templateHtml.match(/\/\/ csv-fields:start\n([\s\S]*?)\/\/ csv-fields:end/);
+  if (!csvFieldsSource) throw new Error('csv-fields:start / csv-fields:end markers not found');
+  ({ CSV_FIELDS: webCsvFields } = vm.runInNewContext(
+    `(() => {\n${csvFieldsSource[1]}\nreturn { CSV_FIELDS };\n})()`,
+    Object.create(null),
+    { filename: '_web/index.html#csv-fields' }
+  ));
 } catch (e) {
   console.error(`Cannot load template helpers from _web/index.html: ${e.message}`);
   process.exit(2);
 }
 
+const summary = computeSummary(data, rootJsonBuf.toString('utf8'));
 const expectedSlugs = assignSlugs(data.map(e => e.dataset));
 const entryBySlug = new Map(expectedSlugs.map((slug, i) => [slug, data[i]]));
+const slugByName = new Map(data.map((e, i) => [e.dataset, expectedSlugs[i]]));
+const byName = new Map(data.map(e => [e.dataset, e]));
+const parentEntries = e => String(e.derivativeOf || '')
+  .split(';')
+  .map(s => s.trim())
+  .filter(Boolean)
+  .map(name => byName.get(name))
+  .filter(Boolean);
+const childrenByName = new Map();
+for (const e of data) {
+  for (const parent of parentEntries(e)) {
+    if (!childrenByName.has(parent.dataset)) childrenByName.set(parent.dataset, []);
+    childrenByName.get(parent.dataset).push(e);
+  }
+}
 const taskLabels = e => (e.task || '').split(';').map(t => t.trim()).filter(t => t && t !== '—');
 function slugCountsOf(values) {
   const counts = new Map();
@@ -103,6 +137,7 @@ const filterParam = (counts, value) => {
   return counts.get(slug) === 1 ? slug : value;
 };
 const categorySlugCounts = slugCountsOf(data.map(e => e.category));
+const originSlugCounts = slugCountsOf([...ORIGINS, 'Not stated']);
 const taskSlugCounts = slugCountsOf(data.flatMap(taskLabels));
 const licenseSlugCounts = slugCountsOf([...webLicenseTiers, ...data.map(e => e.license || 'Not stated')]);
 
@@ -110,11 +145,18 @@ const errors = [];
 const err = (target, msg) => errors.push(`${target ? `${target}: ` : ''}${msg}`);
 
 const sameSet = (a, b) => a.size === b.size && [...a].every(v => b.has(v));
+const sameArray = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]);
 if (!sameSet(webPermissiveLicenses, PERMISSIVE_LICENSES)) {
   err('_web/index.html', 'PERMISSIVE_LICENSES does not match scripts/build-analysis.mjs');
 }
 if (!sameSet(webShareAlikeLicenses, SHAREALIKE_LICENSES)) {
   err('_web/index.html', 'SHAREALIKE_LICENSES does not match scripts/build-analysis.mjs');
+}
+if (!sameArray(webOrigins, ORIGINS)) {
+  err('_web/index.html', `ORIGINS does not match scripts/build.mjs (expected ${JSON.stringify(ORIGINS)})`);
+}
+if (!sameArray(webCsvFields, KEYS)) {
+  err('_web/index.html', `CSV_FIELDS does not match scripts/build.mjs KEYS (expected ${JSON.stringify(KEYS)})`);
 }
 
 let checkedJsonLdBlocks = 0;
@@ -168,6 +210,16 @@ function isHttpUrl(value) {
     return (u.protocol === 'http:' || u.protocol === 'https:') && u.hostname !== '';
   } catch {
     return false;
+  }
+}
+
+function safeUrl(value) {
+  if (!value || value === '—') return '';
+  try {
+    const u = new URL(value);
+    return ['http:', 'https:'].includes(u.protocol) ? u.href : '';
+  } catch {
+    return '';
   }
 }
 
@@ -537,6 +589,21 @@ if (presentFiles.has('stats/index.html')) {
       err('stats/index.html', `missing open license-tier filter link ${JSON.stringify(wantHref)}`);
     }
   }
+  for (const bucket of ORIGIN_BUCKETS) {
+    if ((summary.origins.overall[bucket.key] || 0) <= 0) continue;
+    const wantHref = `../?origin=${encodeURIComponent(filterParam(originSlugCounts, bucket.filterValue))}`;
+    if (!hrefs.has(wantHref)) {
+      err('stats/index.html', `missing origin filter link ${JSON.stringify(wantHref)}`);
+    }
+  }
+  for (const parent of summary.lineage.topParents) {
+    const parentSlug = slugByName.get(parent.dataset);
+    if (!parentSlug) continue;
+    const wantHref = `../d/${parentSlug}/`;
+    if (!hrefs.has(wantHref)) {
+      err('stats/index.html', `missing top upstream parent detail link ${JSON.stringify(wantHref)} for ${JSON.stringify(parent.dataset)}`);
+    }
+  }
 }
 
 // ---------------------------------------------------------------- 404.html
@@ -627,6 +694,63 @@ if (!existsSync(dDir) || !statSync(dDir).isDirectory()) {
       if (!hrefs.has(wantTaskHref)) {
         err(relPath, `missing task filter link ${JSON.stringify(wantTaskHref)}`);
       }
+    }
+    if (entry.origin) {
+      const wantOriginHref = `../../?origin=${encodeURIComponent(filterParam(originSlugCounts, entry.origin))}`;
+      if (!hrefs.has(wantOriginHref)) {
+        err(relPath, `missing origin filter link ${JSON.stringify(wantOriginHref)}`);
+      }
+    }
+
+    const paper = safeUrl(entry.paperUrl);
+    if (paper) {
+      if (!hrefs.has(paper)) {
+        err(relPath, `missing paperUrl link ${JSON.stringify(paper)}`);
+      }
+      if (ld.citation !== paper) {
+        err(relPath, `Dataset JSON-LD citation is ${JSON.stringify(ld.citation)}, expected ${JSON.stringify(paper)}`);
+      }
+    } else if ('citation' in ld) {
+      err(relPath, `Dataset JSON-LD must not set citation when paperUrl is empty (found ${JSON.stringify(ld.citation)})`);
+    }
+
+    const parents = parentEntries(entry);
+    if (parents.length) {
+      for (const p of parents) {
+        const wantParentHref = `../${slugByName.get(p.dataset)}/`;
+        if (!hrefs.has(wantParentHref)) {
+          err(relPath, `missing Derived from link ${JSON.stringify(wantParentHref)} for ${JSON.stringify(p.dataset)}`);
+        }
+      }
+      const wantIsBasedOn = parents.map(p => ({
+        '@type': 'Dataset',
+        name: p.dataset,
+        url: `${BASE}d/${slugByName.get(p.dataset)}/`
+      }));
+      if (
+        !Array.isArray(ld.isBasedOn) ||
+        ld.isBasedOn.length !== wantIsBasedOn.length ||
+        wantIsBasedOn.some((w, idx) => {
+          const got = ld.isBasedOn[idx];
+          return !got || got['@type'] !== w['@type'] || got.name !== w.name || got.url !== w.url;
+        })
+      ) {
+        err(relPath, `Dataset JSON-LD isBasedOn does not match derivativeOf (${JSON.stringify(ld.isBasedOn)})`);
+      }
+    } else if ('isBasedOn' in ld) {
+      err(relPath, `Dataset JSON-LD must not set isBasedOn when derivativeOf is empty (found ${JSON.stringify(ld.isBasedOn)})`);
+    }
+
+    const children = childrenByName.get(entry.dataset) || [];
+    for (const c of children) {
+      const wantChildHref = `../${slugByName.get(c.dataset)}/`;
+      if (!hrefs.has(wantChildHref)) {
+        err(relPath, `missing Derived datasets backlink ${JSON.stringify(wantChildHref)} for ${JSON.stringify(c.dataset)}`);
+      }
+    }
+
+    if ('dateModified' in ld) {
+      err(relPath, `Dataset JSON-LD must not set dateModified (found ${JSON.stringify(ld.dateModified)})`);
     }
 
     if (ld.name !== entry.dataset) {

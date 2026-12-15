@@ -12,9 +12,13 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { computeSummary, renderAnalysisArtifacts } from './build-analysis.mjs';
 
-export const KEYS = ['released', 'dataset', 'category', 'description', 'sourceUrl', 'downloadLabel',
-  'downloadUrl', 'size', 'scale', 'task', 'license', 'access'];
+export const KEYS = [
+  'released', 'dataset', 'category', 'description', 'sourceUrl', 'downloadLabel',
+  'downloadUrl', 'size', 'scale', 'task', 'license', 'access',
+  'origin', 'derivativeOf', 'paperUrl', 'lastVerified'
+];
 export const CATEGORIES = ['Text, NLP & LLM', 'Speech & Audio', 'Vision, OCR & Multimodal'];
+export const ORIGINS = ['Original', 'Translated', 'Synthetic', 'Template', 'Derived'];
 
 export function loadTaskGroups(filePath = join(import.meta.dirname, 'task-groups.json')) {
   return JSON.parse(readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));

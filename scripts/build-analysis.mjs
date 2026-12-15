@@ -51,6 +51,15 @@ export const HOST_GROUPS = [
   { key: 'other', label: 'Academic & Other' }
 ];
 
+export const ORIGIN_BUCKETS = [
+  { key: 'Original', label: 'Original', filterValue: 'Original' },
+  { key: 'Translated', label: 'Translated', filterValue: 'Translated' },
+  { key: 'Synthetic', label: 'Synthetic', filterValue: 'Synthetic' },
+  { key: 'Template', label: 'Template', filterValue: 'Template' },
+  { key: 'Derived', label: 'Derived', filterValue: 'Derived' },
+  { key: 'unstated', label: 'Unstated / Mixed', filterValue: 'Not stated' }
+];
+
 const THEMES = {
   light: {
     bg: '#fbfbfc',
@@ -96,6 +105,22 @@ const THEMES = {
       elraLdc: '#ffffff',
       doiArchive: '#ffffff',
       other: '#24292f'
+    },
+    origins: {
+      Original: '#3d915a',
+      Translated: '#0969da',
+      Synthetic: '#8250df',
+      Template: '#d0a03a',
+      Derived: '#1b7c83',
+      unstated: '#9aa5b1'
+    },
+    originText: {
+      Original: '#ffffff',
+      Translated: '#ffffff',
+      Synthetic: '#ffffff',
+      Template: '#24292f',
+      Derived: '#ffffff',
+      unstated: '#24292f'
     }
   },
   dark: {
@@ -142,6 +167,22 @@ const THEMES = {
       elraLdc: '#121212',
       doiArchive: '#121212',
       other: '#e6e6e6'
+    },
+    origins: {
+      Original: '#5ea376',
+      Translated: '#5aa7f8',
+      Synthetic: '#a985ea',
+      Template: '#c4a259',
+      Derived: '#56b6c2',
+      unstated: '#57606a'
+    },
+    originText: {
+      Original: '#121212',
+      Translated: '#121212',
+      Synthetic: '#121212',
+      Template: '#121212',
+      Derived: '#121212',
+      unstated: '#e6e6e6'
     }
   }
 };
@@ -194,6 +235,15 @@ function emptyHosts() {
   return Object.fromEntries(HOST_GROUPS.map(g => [g.key, 0]));
 }
 
+function emptyOrigins() {
+  return Object.fromEntries(ORIGIN_BUCKETS.map(b => [b.key, 0]));
+}
+
+export function classifyOrigin(origin) {
+  const value = String(origin || '').trim();
+  return ORIGIN_BUCKETS.some(b => b.key !== 'unstated' && b.key === value) ? value : 'unstated';
+}
+
 const pct = (part, total) => (total > 0 ? Number(((part / total) * 100).toFixed(1)) : 0);
 const roundPct = (part, total) => (total > 0 ? Math.round((part / total) * 100) : 0);
 
@@ -231,6 +281,20 @@ export function computeSummary(data, rawJson = JSON.stringify(data, null, 1) + '
   const eraTotals = { '<=2022': 0, '2023': 0, '2024-2026': 0, undated: 0 };
   const domainCounts = new Map();
 
+  const overallOrigins = emptyOrigins();
+  const originsByCategory = Object.fromEntries(CATEGORIES.map(c => [c, emptyOrigins()]));
+  const originsByEra = {
+    '<=2022': emptyOrigins(),
+    '2023': emptyOrigins(),
+    '2024-2026': emptyOrigins(),
+    undated: emptyOrigins()
+  };
+
+  const derivedSet = new Set();
+  const parentChildCounts = new Map();
+  let lineageEdges = 0;
+  let multiParentEntries = 0;
+
   const completeness = {
     released: 0,
     description: 0,
@@ -238,7 +302,11 @@ export function computeSummary(data, rawJson = JSON.stringify(data, null, 1) + '
     scale: 0,
     task: 0,
     license: 0,
-    downloadUrl: 0
+    downloadUrl: 0,
+    origin: 0,
+    derivativeOf: 0,
+    paperUrl: 0,
+    lastVerified: 0
   };
 
   for (const e of data) {
@@ -295,6 +363,22 @@ export function computeSummary(data, rawJson = JSON.stringify(data, null, 1) + '
     hostsByEra[era][group]++;
     eraTotals[era]++;
 
+    // Origins & lineage
+    const originKey = classifyOrigin(e.origin);
+    overallOrigins[originKey]++;
+    originsByCategory[e.category][originKey]++;
+    originsByEra[era][originKey]++;
+
+    const parents = String(e.derivativeOf || '').split(';').map(s => s.trim()).filter(Boolean);
+    if (parents.length > 0) {
+      derivedSet.add(e.dataset);
+      lineageEdges += parents.length;
+      if (parents.length > 1) multiParentEntries++;
+      for (const parent of parents) {
+        parentChildCounts.set(parent, (parentChildCounts.get(parent) || 0) + 1);
+      }
+    }
+
     // Completeness
     for (const k of Object.keys(completeness)) {
       if (e[k] && String(e[k]).trim() !== '') completeness[k]++;
@@ -339,9 +423,15 @@ export function computeSummary(data, rawJson = JSON.stringify(data, null, 1) + '
 
   const openTotal = accessCounts.Open || 0;
   const zeroPermissiveTasks = primaryTasks.filter(t => t.tiers.openPermissive === 0);
+  const originClassified = total - overallOrigins.unstated;
+  const rootParents = [...parentChildCounts.keys()].filter(p => !derivedSet.has(p)).length;
+  const topParents = [...parentChildCounts.entries()]
+    .map(([dataset, children]) => ({ dataset, children }))
+    .sort((a, b) => (b.children - a.children) || a.dataset.localeCompare(b.dataset, 'en'))
+    .slice(0, 10);
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     source: {
       file: 'datasets.json',
       sha256,
@@ -358,7 +448,16 @@ export function computeSummary(data, rawJson = JSON.stringify(data, null, 1) + '
       datedEntries: total - undated,
       undatedEntries: undated,
       primaryTaskCount: primaryTasks.length,
-      zeroPermissiveTaskCount: zeroPermissiveTasks.length
+      zeroPermissiveTaskCount: zeroPermissiveTasks.length,
+      originClassified,
+      originClassifiedSharePct: pct(originClassified, total),
+      originUnstated: overallOrigins.unstated,
+      derivedEntries: derivedSet.size,
+      lineageEdges,
+      paperBacked: completeness.paperUrl,
+      paperBackedSharePct: pct(completeness.paperUrl, total),
+      verifiedEntries: completeness.lastVerified,
+      verifiedSharePct: pct(completeness.lastVerified, total)
     },
     categories: CATEGORIES.map(name => ({
       name,
@@ -392,6 +491,26 @@ export function computeSummary(data, rawJson = JSON.stringify(data, null, 1) + '
       ],
       undatedTotal: eraTotals.undated,
       topDomains
+    },
+    origins: {
+      classified: originClassified,
+      unstated: overallOrigins.unstated,
+      overall: overallOrigins,
+      byCategory: originsByCategory,
+      byEra: [
+        { era: '<=2022', label: '2022 and earlier', total: eraTotals['<=2022'], counts: originsByEra['<=2022'] },
+        { era: '2023', label: '2023', total: eraTotals['2023'], counts: originsByEra['2023'] },
+        { era: '2024-2026', label: `2024–${maxYear}`, total: eraTotals['2024-2026'], counts: originsByEra['2024-2026'] }
+      ],
+      undatedTotal: eraTotals.undated
+    },
+    lineage: {
+      derivedEntries: derivedSet.size,
+      distinctParents: parentChildCounts.size,
+      rootParents,
+      edges: lineageEdges,
+      multiParentEntries,
+      topParents
     },
     completeness: Object.entries(completeness).map(([field, populated]) => ({
       field,
@@ -783,6 +902,97 @@ export function renderHostingConcentrationSvg(summary, theme = 'light') {
   });
 }
 
+// ---------------------------------------------------------------- Chart 5: Dataset origins by modality and era
+
+export function renderDatasetOriginsSvg(summary, theme = 'light') {
+  const t = THEMES[theme];
+  const W = 860;
+  const rows = [
+    { label: 'All catalog', total: summary.totals.entries, counts: summary.origins.overall },
+    ...summary.categories.map(c => ({ label: c.name, total: c.count, counts: summary.origins.byCategory[c.name] })),
+    ...summary.origins.byEra.map(e => ({ label: e.label, total: e.total, counts: e.counts }))
+  ];
+  const rowH = 38;
+  const barH = 22;
+  const topPad = 104;
+  const sectionGap = 8;
+  const dividerRows = new Set([1, 4]);
+  const H = 424;
+  const leftX = 206;
+  const rightCol = 158;
+  const barW = W - leftX - rightCol - 24;
+
+  const rowY = idx => {
+    let extra = 0;
+    for (const d of dividerRows) if (idx >= d) extra += sectionGap;
+    return topPad + idx * rowH + extra;
+  };
+
+  const parts = [];
+  parts.push(`  <text x="24" y="34" class="title">Dataset Origins by Modality and Release Era</text>`);
+  parts.push(`  <text x="24" y="53" class="subtitle">Share of entries by creation origin across modalities and release eras (100% stacked)</text>`);
+
+  ORIGIN_BUCKETS.forEach((bucket, idx) => {
+    const col = idx % 3;
+    const row = Math.floor(idx / 3);
+    const x = 24 + col * 245;
+    const y = 73 + row * 18;
+    parts.push(`  <rect x="${x}" y="${y - 9}" width="10" height="10" rx="2" fill="${t.origins[bucket.key]}" />`);
+    parts.push(`  <text x="${x + 15}" y="${y}" class="legend">${esc(bucket.label)}</text>`);
+  });
+
+  const defs = rows.map((_, idx) => {
+    const barY = rowY(idx) + (rowH - barH) / 2;
+    return `    <clipPath id="do-r${idx}"><rect x="${leftX}" y="${barY.toFixed(1)}" width="${barW}" height="${barH}" rx="4" /></clipPath>`;
+  }).join('\n');
+  parts.push(`  <defs>\n${defs}\n  </defs>`);
+
+  rows.forEach((row, idx) => {
+    const y = rowY(idx);
+    const barY = y + (rowH - barH) / 2;
+    const midY = barY + barH / 2 + 4;
+    if (dividerRows.has(idx)) {
+      parts.push(`  <line x1="24" y1="${y - sectionGap / 2}" x2="${W - 24}" y2="${y - sectionGap / 2}" stroke="${t.border}" />`);
+    }
+    parts.push(`  <text x="${leftX - 12}" y="${midY}" text-anchor="end" class="row-label">${esc(row.label)} (${row.total})</text>`);
+
+    parts.push(`  <g clip-path="url(#do-r${idx})">`);
+    let curX = leftX;
+    if (row.total > 0) {
+      for (const bucket of ORIGIN_BUCKETS) {
+        const count = row.counts[bucket.key] || 0;
+        if (count <= 0) continue;
+        const w = (count / row.total) * barW;
+        parts.push(`    <rect x="${curX.toFixed(1)}" y="${barY.toFixed(1)}" width="${w.toFixed(1)}" height="${barH}" fill="${t.origins[bucket.key]}" />`);
+        if (w >= 32) {
+          const p = roundPct(count, row.total);
+          parts.push(`    <text x="${(curX + w / 2).toFixed(1)}" y="${midY}" text-anchor="middle" class="bar-pct" fill="${t.originText[bucket.key]}">${p}%</text>`);
+        }
+        curX += w;
+      }
+    }
+    parts.push(`  </g>`);
+    parts.push(`  <rect x="${leftX}" y="${barY.toFixed(1)}" width="${barW}" height="${barH}" fill="none" stroke="${t.border}" rx="4" />`);
+
+    const origP = row.total > 0 ? roundPct(row.counts.Original || 0, row.total) : 0;
+    const statedN = row.total > 0 ? row.total - (row.counts.unstated || 0) : 0;
+    const statedP = row.total > 0 ? roundPct(statedN, row.total) : 0;
+    parts.push(`  <text x="${leftX + barW + 12}" y="${midY}" class="val-muted"><tspan class="val-label">${origP}% orig.</tspan> · ${statedP}% stated</text>`);
+  });
+
+  const foot = `Source: datasets.json (${summary.totals.entries} entries; ${summary.origins.undatedTotal} undated entries included in All catalog and modalities only).`;
+  parts.push(`  <text x="24" y="${H - 16}" class="footer">${esc(foot)}</text>`);
+
+  return svgShell({
+    width: W,
+    height: H,
+    title: 'Awesome Turkish Datasets — Dataset Origins by Modality and Release Era',
+    desc: `Breakdown of ${summary.totals.entries} datasets across original, translated, synthetic, template, derived, and unstated or mixed creation origins by modality and release era.`,
+    theme,
+    body: parts.join('\n')
+  });
+}
+
 // ---------------------------------------------------------------- Markdown report
 
 function pictureBlock(baseName, alt) {
@@ -838,9 +1048,33 @@ export function renderAnalysisMarkdown(summary) {
           ? 'Blank when files require manual request, registration, or purchase'
           : c.field === 'size'
             ? 'Blank when stored download size could not be measured from the source'
-            : 'Verified from canonical source';
+            : c.field === 'origin'
+              ? 'Blank when the source does not document creation origin or mixes mechanisms'
+              : c.field === 'derivativeOf'
+                ? 'Conditional field (not missing metadata): populated only for direct derivatives of listed catalog entries'
+                : c.field === 'paperUrl'
+                  ? 'Conditional field (not missing metadata): populated when a distinct canonical paper exists beyond `sourceUrl`'
+                  : c.field === 'lastVerified'
+                    ? 'UTC date of the most recent live source inspection; blank when the source could not be inspected directly'
+                    : 'Verified from canonical source';
     return `| \`${c.field}\` | ${c.populated} / ${t.entries} | ${c.coveragePct}% | ${c.missing} | ${note} |`;
   }).join('\n');
+
+  const originRows = [
+    { label: '**All catalog**', total: t.entries, counts: summary.origins.overall },
+    ...summary.categories.map(c => ({ label: c.name, total: c.count, counts: summary.origins.byCategory[c.name] })),
+    ...summary.origins.byEra.map(e => ({ label: e.label, total: e.total, counts: e.counts }))
+  ].map(r => {
+    const o = r.counts;
+    return `| ${r.label} | ${r.total} | ${o.Original} (${pct(o.Original, r.total)}%) | ${o.Translated} (${pct(o.Translated, r.total)}%) | ${o.Synthetic} | ${o.Template} | ${o.Derived} | ${o.unstated} (${pct(o.unstated, r.total)}%) |`;
+  }).join('\n');
+
+  const topParentRows = summary.lineage.topParents
+    .map(p => `| ${p.dataset} | ${p.children} |`)
+    .join('\n');
+
+  const o = summary.origins;
+  const l = summary.lineage;
 
   return [
     '<!-- Generated from datasets.json by scripts/build.mjs. Do not edit by hand; run: node scripts/build.mjs -->',
@@ -854,6 +1088,7 @@ export function renderAnalysisMarkdown(summary) {
     `- **Task-level bottlenecks:** **${zeroPerm.length} of ${t.primaryTaskCount} primary tasks** currently have zero open-permissive datasets, and **${scarceTasks.length} tasks** have 3 or fewer entries in total.`,
     `- **Recent release acceleration:** ${recentEra.total} of ${t.entries} entries (${recentSharePct}%) were released in ${recentEra.label}.`,
     `- **Platform concentration:** Canonical sources hosted on Hugging Face rose from **${earlyHfPct}%** (${earlyEra.label}) to **${recentHfPct}%** (${recentEra.label}), while persistent DOI repositories (Zenodo / OSF) account for **${doiTotal} entries (${doiPct}%)** across the entire catalog.`,
+    `- **Origins, lineage, and papers:** **${o.classified} of ${t.entries} entries (${t.originClassifiedSharePct}%)** have a verified creation origin (**${o.overall.Original}** Original, **${o.overall.Translated}** Translated, **${o.overall.Derived}** Derived, **${o.overall.Synthetic}** Synthetic, **${o.overall.Template}** Template; **${o.unstated}** unstated or mixed). **${l.derivedEntries} entries** record direct in-catalog lineage (${l.edges} edges across ${l.distinctParents} upstream parents; ${l.rootParents} root parents), and **${t.paperBacked} entries (${t.paperBackedSharePct}%)** link to a distinct canonical paper.`,
     '',
     '## Catalog Growth',
     '',
@@ -885,7 +1120,25 @@ export function renderAnalysisMarkdown(summary) {
     '| :--- | ---: | ---: | ---: | ---: | ---: | ---: |',
     eraRows,
     '',
+    '## Dataset Origins and Lineage',
+    '',
+    pictureBlock('dataset-origins', 'Dataset origins by modality and release era'),
+    '',
+    '| Scope | Entries | Original | Translated | Synthetic | Template | Derived | Unstated / Mixed |',
+    '| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    originRows,
+    '',
+    `### Most-Referenced Upstream Datasets (${l.derivedEntries} derived entries · ${l.edges} lineage edges)`,
+    '',
+    `${l.derivedEntries} catalog entries reference ${l.distinctParents} listed upstream datasets (${l.rootParents} root parents; ${l.multiParentEntries} multi-parent entries). External upstreams not listed in \`datasets.json\` remain documented in entry descriptions rather than \`derivativeOf\`.`,
+    '',
+    '| Upstream dataset | Direct derivatives |',
+    '| :--- | ---: |',
+    topParentRows,
+    '',
     '## Metadata Completeness',
+    '',
+    'Note: `derivativeOf` and `paperUrl` are conditional provenance fields rather than missing metadata — an entry only populates them when it derives directly from another listed catalog dataset or has a canonical paper distinct from `sourceUrl`.',
     '',
     '| Field | Populated | Coverage | Blank | Notes |',
     '| :--- | ---: | ---: | ---: | :--- |',
@@ -914,7 +1167,9 @@ export function renderAnalysisArtifacts(data, rawJson) {
       'assets/task-license-gaps.svg': renderTaskLicenseGapsSvg(summary, 'light'),
       'assets/task-license-gaps-dark.svg': renderTaskLicenseGapsSvg(summary, 'dark'),
       'assets/hosting-concentration.svg': renderHostingConcentrationSvg(summary, 'light'),
-      'assets/hosting-concentration-dark.svg': renderHostingConcentrationSvg(summary, 'dark')
+      'assets/hosting-concentration-dark.svg': renderHostingConcentrationSvg(summary, 'dark'),
+      'assets/dataset-origins.svg': renderDatasetOriginsSvg(summary, 'light'),
+      'assets/dataset-origins-dark.svg': renderDatasetOriginsSvg(summary, 'dark')
     }
   };
 }
