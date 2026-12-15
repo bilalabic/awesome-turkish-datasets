@@ -3882,7 +3882,7 @@
   "dataset": "AUTSL",
   "category": "Vision, OCR & Multimodal",
   "description": "Isolated Turkish Sign Language RGB-D and skeleton videos",
-  "sourceUrl": "https://cvml.ankara.edu.tr/datasets/",
+  "sourceUrl": "https://arxiv.org/abs/2008.00932",
   "downloadLabel": "Files",
   "downloadUrl": "https://chalearnlap.cvc.uab.es/dataset/40/description/",
   "size": "",

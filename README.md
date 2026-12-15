@@ -962,7 +962,7 @@ Within each section, entries are grouped by primary task and sorted newest first
 
 - **[COCO-OD-TR-Single-Objects-v2](https://huggingface.co/datasets/ucsahin/COCO-OD-TR-Single-Objects-v2)** — Turkish-labeled COCO object-detection instructions  
   2024-08 · 153,128 Turkish rows · 23.2 GB · Object Detection · Open · [Files](https://huggingface.co/datasets/ucsahin/COCO-OD-TR-Single-Objects-v2/tree/main)
-- **[AUTSL](https://cvml.ankara.edu.tr/datasets/)** — Isolated Turkish Sign Language RGB-D and skeleton videos  
+- **[AUTSL](https://arxiv.org/abs/2008.00932)** — Isolated Turkish Sign Language RGB-D and skeleton videos  
   2020 · 36,302 videos; 226 signs; 43 signers · Sign Language Recognition · Research use only · Registration Required · [Files](https://chalearnlap.cvc.uab.es/dataset/40/description/)
 - **[BosphorusSign22k](https://ogulcanozdemir.github.io/bosphorussign22k/)** — Isolated Turkish Sign Language RGB-D, skeleton, OpenPose videos  
   2020 · 22,542 videos; 744 signs; ~19 hours · Sign Language Recognition · Research use only · Application Required
