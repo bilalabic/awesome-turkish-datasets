@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" role="img" aria-labelledby="title desc">
   <title id="title">Awesome Turkish Datasets — Catalog Growth by Release Year</title>
-  <desc id="desc">Cumulative growth and annual dataset releases by modality across 403 dated entries.</desc>
+  <desc id="desc">Cumulative growth and annual dataset releases by modality across 414 dated entries.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .title { font-size: 17px; font-weight: 650; fill: #24292f; }
@@ -32,90 +32,86 @@
   <text x="44" y="150.8" text-anchor="end" class="axis-label">200</text>
   <line x1="52" y1="111.6" x2="828" y2="111.6" stroke="#e4e7eb" stroke-dasharray="3 3" />
   <text x="44" y="115.6" text-anchor="end" class="axis-label">400</text>
-  <path d="M 84.3 176.9 L 149.0 174.3 L 213.7 172.7 L 278.3 170.7 L 343.0 169.2 L 407.7 164.2 L 472.3 161.4 L 537.0 158.1 L 601.7 151.4 L 666.3 136.9 L 731.0 128.0 L 795.7 111.1 L 795.7 182.0 L 84.3 182.0 Z" fill="#24292f" opacity="0.06" />
-  <path d="M 84.3 176.9 L 149.0 174.3 L 213.7 172.7 L 278.3 170.7 L 343.0 169.2 L 407.7 164.2 L 472.3 161.4 L 537.0 158.1 L 601.7 151.4 L 666.3 136.9 L 731.0 128.0 L 795.7 111.1" fill="none" stroke="#24292f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M 84.3 176.9 L 149.0 174.3 L 213.7 172.5 L 278.3 170.6 L 343.0 169.0 L 407.7 164.0 L 472.3 161.2 L 537.0 157.9 L 601.7 151.0 L 666.3 136.2 L 731.0 126.9 L 795.7 109.1 L 795.7 182.0 L 84.3 182.0 Z" fill="#24292f" opacity="0.06" />
+  <path d="M 84.3 176.9 L 149.0 174.3 L 213.7 172.5 L 278.3 170.6 L 343.0 169.0 L 407.7 164.0 L 472.3 161.2 L 537.0 157.9 L 601.7 151.0 L 666.3 136.2 L 731.0 126.9 L 795.7 109.1" fill="none" stroke="#24292f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
   <circle cx="84.3" cy="176.9" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
   <text x="84.3" y="168.9" text-anchor="middle" class="val-muted">29</text>
   <circle cx="149.0" cy="174.3" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="213.7" cy="172.7" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="278.3" cy="170.7" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="343.0" cy="169.2" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="407.7" cy="164.2" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="472.3" cy="161.4" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="537.0" cy="158.1" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <text x="537.0" y="150.1" text-anchor="middle" class="val-muted">136</text>
-  <circle cx="601.7" cy="151.4" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="666.3" cy="136.9" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="731.0" cy="128.0" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <circle cx="795.7" cy="111.1" r="3.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
-  <text x="797.7" y="103.1" text-anchor="end" class="val-label">403</text>
+  <circle cx="213.7" cy="172.5" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="278.3" cy="170.6" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="343.0" cy="169.0" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="407.7" cy="164.0" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="472.3" cy="161.2" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="537.0" cy="157.9" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <text x="537.0" y="149.9" text-anchor="middle" class="val-muted">137</text>
+  <circle cx="601.7" cy="151.0" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="666.3" cy="136.2" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="731.0" cy="126.9" r="2.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <circle cx="795.7" cy="109.1" r="3.8" fill="#24292f" stroke="#fbfbfc" stroke-width="1.4" />
+  <text x="797.7" y="101.1" text-anchor="end" class="val-label">414</text>
   <text x="52" y="208" class="axis-label">Annual releases</text>
   <line x1="52" y1="364.0" x2="828" y2="364.0" stroke="#e4e7eb" stroke-dasharray="none" />
   <text x="44" y="368" text-anchor="end" class="axis-label">0</text>
-  <line x1="52" y1="334.4" x2="828" y2="334.4" stroke="#e4e7eb" stroke-dasharray="3 3" />
-  <text x="44" y="338.4" text-anchor="end" class="axis-label">25</text>
-  <line x1="52" y1="304.8" x2="828" y2="304.8" stroke="#e4e7eb" stroke-dasharray="3 3" />
-  <text x="44" y="308.8" text-anchor="end" class="axis-label">50</text>
-  <line x1="52" y1="275.2" x2="828" y2="275.2" stroke="#e4e7eb" stroke-dasharray="3 3" />
-  <text x="44" y="279.2" text-anchor="end" class="axis-label">75</text>
-  <line x1="52" y1="245.6" x2="828" y2="245.6" stroke="#e4e7eb" stroke-dasharray="3 3" />
-  <text x="44" y="249.6" text-anchor="end" class="axis-label">100</text>
+  <line x1="52" y1="314.7" x2="828" y2="314.7" stroke="#e4e7eb" stroke-dasharray="3 3" />
+  <text x="44" y="318.7" text-anchor="end" class="axis-label">50</text>
+  <line x1="52" y1="265.3" x2="828" y2="265.3" stroke="#e4e7eb" stroke-dasharray="3 3" />
+  <text x="44" y="269.3" text-anchor="end" class="axis-label">100</text>
   <line x1="52" y1="216.0" x2="828" y2="216.0" stroke="#e4e7eb" stroke-dasharray="3 3" />
-  <text x="44" y="220" text-anchor="end" class="axis-label">125</text>
-  <rect x="66.3" y="335.6" width="36" height="28.4" fill="#0969da" />
-  <rect x="66.3" y="329.7" width="36" height="5.9" fill="#4ea36a" />
-  <text x="84.3" y="324.7" text-anchor="middle" class="val-muted">29</text>
+  <text x="44" y="220" text-anchor="end" class="axis-label">150</text>
+  <rect x="66.3" y="340.3" width="36" height="23.7" fill="#0969da" />
+  <rect x="66.3" y="335.4" width="36" height="4.9" fill="#4ea36a" />
+  <text x="84.3" y="330.4" text-anchor="middle" class="val-muted">29</text>
   <text x="84.3" y="382" text-anchor="middle" class="axis-label">&lt;2016</text>
-  <rect x="131.0" y="351.0" width="36" height="13.0" fill="#0969da" />
-  <rect x="131.0" y="347.4" width="36" height="3.6" fill="#4ea36a" />
-  <rect x="131.0" y="346.2" width="36" height="1.2" fill="#d0a03a" />
-  <text x="149.0" y="341.2" text-anchor="middle" class="val-muted">15</text>
+  <rect x="131.0" y="353.1" width="36" height="10.9" fill="#0969da" />
+  <rect x="131.0" y="350.2" width="36" height="3.0" fill="#4ea36a" />
+  <rect x="131.0" y="349.2" width="36" height="1.0" fill="#d0a03a" />
+  <text x="149.0" y="344.2" text-anchor="middle" class="val-muted">15</text>
   <text x="149.0" y="382" text-anchor="middle" class="axis-label">2016</text>
-  <rect x="195.7" y="354.5" width="36" height="9.5" fill="#0969da" />
-  <rect x="195.7" y="353.3" width="36" height="1.2" fill="#4ea36a" />
-  <text x="213.7" y="348.3" text-anchor="middle" class="val-muted">9</text>
+  <rect x="195.7" y="355.1" width="36" height="8.9" fill="#0969da" />
+  <rect x="195.7" y="354.1" width="36" height="1.0" fill="#4ea36a" />
+  <text x="213.7" y="349.1" text-anchor="middle" class="val-muted">10</text>
   <text x="213.7" y="382" text-anchor="middle" class="axis-label">2017</text>
-  <rect x="260.3" y="353.3" width="36" height="10.7" fill="#0969da" />
-  <rect x="260.3" y="351.0" width="36" height="2.4" fill="#4ea36a" />
-  <text x="278.3" y="346.0" text-anchor="middle" class="val-muted">11</text>
+  <rect x="260.3" y="355.1" width="36" height="8.9" fill="#0969da" />
+  <rect x="260.3" y="353.1" width="36" height="2.0" fill="#4ea36a" />
+  <text x="278.3" y="348.1" text-anchor="middle" class="val-muted">11</text>
   <text x="278.3" y="382" text-anchor="middle" class="axis-label">2018</text>
-  <rect x="325.0" y="353.3" width="36" height="10.7" fill="#0969da" />
-  <text x="343.0" y="348.3" text-anchor="middle" class="val-muted">9</text>
+  <rect x="325.0" y="355.1" width="36" height="8.9" fill="#0969da" />
+  <text x="343.0" y="350.1" text-anchor="middle" class="val-muted">9</text>
   <text x="343.0" y="382" text-anchor="middle" class="axis-label">2019</text>
-  <rect x="389.7" y="339.1" width="36" height="24.9" fill="#0969da" />
-  <rect x="389.7" y="336.8" width="36" height="2.4" fill="#4ea36a" />
-  <rect x="389.7" y="330.8" width="36" height="5.9" fill="#d0a03a" />
-  <text x="407.7" y="325.8" text-anchor="middle" class="val-muted">28</text>
+  <rect x="389.7" y="343.3" width="36" height="20.7" fill="#0969da" />
+  <rect x="389.7" y="341.3" width="36" height="2.0" fill="#4ea36a" />
+  <rect x="389.7" y="336.4" width="36" height="4.9" fill="#d0a03a" />
+  <text x="407.7" y="331.4" text-anchor="middle" class="val-muted">28</text>
   <text x="407.7" y="382" text-anchor="middle" class="axis-label">2020</text>
-  <rect x="454.3" y="349.8" width="36" height="14.2" fill="#0969da" />
-  <rect x="454.3" y="346.2" width="36" height="3.6" fill="#4ea36a" />
-  <rect x="454.3" y="345.1" width="36" height="1.2" fill="#d0a03a" />
-  <text x="472.3" y="340.1" text-anchor="middle" class="val-muted">16</text>
+  <rect x="454.3" y="352.2" width="36" height="11.8" fill="#0969da" />
+  <rect x="454.3" y="349.2" width="36" height="3.0" fill="#4ea36a" />
+  <rect x="454.3" y="348.2" width="36" height="1.0" fill="#d0a03a" />
+  <text x="472.3" y="343.2" text-anchor="middle" class="val-muted">16</text>
   <text x="472.3" y="382" text-anchor="middle" class="axis-label">2021</text>
-  <rect x="519.0" y="347.4" width="36" height="16.6" fill="#0969da" />
-  <rect x="519.0" y="345.1" width="36" height="2.4" fill="#4ea36a" />
-  <rect x="519.0" y="341.5" width="36" height="3.6" fill="#d0a03a" />
-  <text x="537.0" y="336.5" text-anchor="middle" class="val-muted">19</text>
+  <rect x="519.0" y="350.2" width="36" height="13.8" fill="#0969da" />
+  <rect x="519.0" y="348.2" width="36" height="2.0" fill="#4ea36a" />
+  <rect x="519.0" y="345.3" width="36" height="3.0" fill="#d0a03a" />
+  <text x="537.0" y="340.3" text-anchor="middle" class="val-muted">19</text>
   <text x="537.0" y="382" text-anchor="middle" class="axis-label">2022</text>
-  <rect x="583.7" y="322.6" width="36" height="41.4" fill="#0969da" />
-  <rect x="583.7" y="320.2" width="36" height="2.4" fill="#4ea36a" />
-  <rect x="583.7" y="319.0" width="36" height="1.2" fill="#d0a03a" />
-  <text x="601.7" y="314.0" text-anchor="middle" class="val-muted">38</text>
+  <rect x="583.7" y="329.5" width="36" height="34.5" fill="#0969da" />
+  <rect x="583.7" y="327.5" width="36" height="2.0" fill="#4ea36a" />
+  <rect x="583.7" y="325.5" width="36" height="2.0" fill="#d0a03a" />
+  <text x="601.7" y="320.5" text-anchor="middle" class="val-muted">39</text>
   <text x="601.7" y="382" text-anchor="middle" class="axis-label">2023</text>
-  <rect x="648.3" y="300.1" width="36" height="63.9" fill="#0969da" />
-  <rect x="648.3" y="290.6" width="36" height="9.5" fill="#4ea36a" />
-  <rect x="648.3" y="266.9" width="36" height="23.7" fill="#d0a03a" />
-  <text x="666.3" y="261.9" text-anchor="middle" class="val-muted">82</text>
+  <rect x="648.3" y="308.7" width="36" height="55.3" fill="#0969da" />
+  <rect x="648.3" y="300.9" width="36" height="7.9" fill="#4ea36a" />
+  <rect x="648.3" y="281.1" width="36" height="19.7" fill="#d0a03a" />
+  <text x="666.3" y="276.1" text-anchor="middle" class="val-muted">84</text>
   <text x="666.3" y="382" text-anchor="middle" class="axis-label">2024</text>
-  <rect x="713.0" y="326.1" width="36" height="37.9" fill="#0969da" />
-  <rect x="713.0" y="319.0" width="36" height="7.1" fill="#4ea36a" />
-  <rect x="713.0" y="303.6" width="36" height="15.4" fill="#d0a03a" />
-  <text x="731.0" y="298.6" text-anchor="middle" class="val-muted">51</text>
+  <rect x="713.0" y="331.4" width="36" height="32.6" fill="#0969da" />
+  <rect x="713.0" y="325.5" width="36" height="5.9" fill="#4ea36a" />
+  <rect x="713.0" y="311.7" width="36" height="13.8" fill="#d0a03a" />
+  <text x="731.0" y="306.7" text-anchor="middle" class="val-muted">53</text>
   <text x="731.0" y="382" text-anchor="middle" class="axis-label">2025</text>
-  <rect x="777.7" y="297.7" width="36" height="66.3" fill="#0969da" />
-  <rect x="777.7" y="271.6" width="36" height="26.0" fill="#4ea36a" />
-  <rect x="777.7" y="250.3" width="36" height="21.3" fill="#d0a03a" />
-  <text x="795.7" y="245.3" text-anchor="middle" class="val-muted">96</text>
+  <rect x="777.7" y="305.8" width="36" height="58.2" fill="#0969da" />
+  <rect x="777.7" y="283.1" width="36" height="22.7" fill="#4ea36a" />
+  <rect x="777.7" y="264.3" width="36" height="18.7" fill="#d0a03a" />
+  <text x="795.7" y="259.3" text-anchor="middle" class="val-muted">101</text>
   <text x="795.7" y="382" text-anchor="middle" class="axis-label">2026</text>
-  <text x="24" y="414" class="footer">Source: datasets.json · 403 dated entries shown; 10 undated entries excluded from time axis.</text>
+  <text x="24" y="414" class="footer">Source: datasets.json · 414 dated entries shown; 10 undated entries excluded from time axis.</text>
 </svg>
