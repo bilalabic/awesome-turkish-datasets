@@ -15,6 +15,7 @@ export const PERMISSIVE_LICENSES = new Set([
   'CC0 1.0',
   'CC BY 4.0',
   'CC BY 3.0',
+  'CC BY 2.5',
   'CC BY 2.0',
   'CC BY 2.0 FR',
   'Apache-2.0',
