@@ -1,7 +1,7 @@
 <!-- Generated from datasets.json by scripts/build.mjs. Do not edit by hand; run: node scripts/build.mjs -->
 # Catalog Analysis
 
-Deterministic profile of **413 verified datasets** in [`datasets.json`](../datasets.json) (SHA-256: `90966a5d6ad0`, machine-readable snapshot: [`summary.json`](summary.json)).
+Deterministic profile of **413 verified datasets** in [`datasets.json`](../datasets.json) (SHA-256: `264107d17ee4`, machine-readable snapshot: [`summary.json`](summary.json)).
 
 ## Key Findings
 

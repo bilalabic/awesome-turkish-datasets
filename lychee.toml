@@ -21,3 +21,12 @@ request_interval = "500ms"
 [hosts."github.com"]
 concurrency = 4
 request_interval = "200ms"
+
+# Avoid concurrent-request timeouts on small academic/personal hosts.
+[hosts."www.kemik.yildiz.edu.tr"]
+concurrency = 1
+request_interval = "500ms"
+
+[hosts."www.dongnguyen.nl"]
+concurrency = 1
+request_interval = "500ms"
