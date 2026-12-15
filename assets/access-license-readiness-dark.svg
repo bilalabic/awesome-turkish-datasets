@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 326" width="860" height="326" role="img" aria-labelledby="title desc">
   <title id="title">Awesome Turkish Datasets — Access and License Readiness</title>
-  <desc id="desc">Breakdown of 403 datasets across open permissive, ShareAlike, non-commercial/custom, unstated license, gated/registration, and paid tiers.</desc>
+  <desc id="desc">Breakdown of 413 datasets across open permissive, ShareAlike, non-commercial/custom, unstated license, gated/registration, and paid tiers.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .title { font-size: 17px; font-weight: 650; fill: #e6e6e6; }
@@ -34,70 +34,70 @@
     <clipPath id="al-r2"><rect x="200" y="201.0" width="478" height="26" rx="4" /></clipPath>
     <clipPath id="al-r3"><rect x="200" y="245.0" width="478" height="26" rx="4" /></clipPath>
   </defs>
-  <text x="188" y="130" text-anchor="end" class="row-label">All catalog (403)</text>
+  <text x="188" y="130" text-anchor="end" class="row-label">All catalog (413)</text>
   <g clip-path="url(#al-r0)">
-    <rect x="200.0" y="113.0" width="131.7" height="26" fill="#5ea376" />
-    <text x="265.8" y="130" text-anchor="middle" class="bar-pct" fill="#121212">28%</text>
-    <rect x="331.7" y="113.0" width="60.5" height="26" fill="#5aa7f8" />
-    <text x="361.9" y="130" text-anchor="middle" class="bar-pct" fill="#121212">13%</text>
-    <rect x="392.1" y="113.0" width="39.1" height="26" fill="#a985ea" />
-    <text x="411.7" y="130" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
-    <rect x="431.3" y="113.0" width="173.2" height="26" fill="#57606a" />
-    <text x="517.9" y="130" text-anchor="middle" class="bar-pct" fill="#e6e6e6">36%</text>
-    <rect x="604.5" y="113.0" width="36.8" height="26" fill="#c4a259" />
-    <text x="622.8" y="130" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
-    <rect x="641.2" y="113.0" width="36.8" height="26" fill="#c47f7a" />
-    <text x="659.6" y="130" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
+    <rect x="200.0" y="113.0" width="131.9" height="26" fill="#5ea376" />
+    <text x="266.0" y="130" text-anchor="middle" class="bar-pct" fill="#121212">28%</text>
+    <rect x="331.9" y="113.0" width="59.0" height="26" fill="#5aa7f8" />
+    <text x="361.5" y="130" text-anchor="middle" class="bar-pct" fill="#121212">12%</text>
+    <rect x="391.0" y="113.0" width="39.4" height="26" fill="#a985ea" />
+    <text x="410.6" y="130" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
+    <rect x="430.3" y="113.0" width="175.9" height="26" fill="#57606a" />
+    <text x="518.3" y="130" text-anchor="middle" class="bar-pct" fill="#e6e6e6">37%</text>
+    <rect x="606.2" y="113.0" width="35.9" height="26" fill="#c4a259" />
+    <text x="624.2" y="130" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
+    <rect x="642.1" y="113.0" width="35.9" height="26" fill="#c47f7a" />
+    <text x="660.1" y="130" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
   </g>
   <rect x="200" y="113.0" width="478" height="26" fill="none" stroke="#2c2c2c" rx="4" />
   <text x="690" y="130" class="val-muted"><tspan class="val-label">28% perm.</tspan> · 85% open</text>
   <line x1="24" y1="145" x2="836" y2="145" stroke="#2c2c2c" />
-  <text x="188" y="174" text-anchor="end" class="row-label">Text, NLP &amp; LLM (286)</text>
+  <text x="188" y="174" text-anchor="end" class="row-label">Text, NLP &amp; LLM (293)</text>
   <g clip-path="url(#al-r1)">
-    <rect x="200.0" y="157.0" width="132.0" height="26" fill="#5ea376" />
-    <text x="266.0" y="174" text-anchor="middle" class="bar-pct" fill="#121212">28%</text>
-    <rect x="332.0" y="157.0" width="76.9" height="26" fill="#5aa7f8" />
-    <text x="370.5" y="174" text-anchor="middle" class="bar-pct" fill="#121212">16%</text>
-    <rect x="408.9" y="157.0" width="33.4" height="26" fill="#a985ea" />
-    <text x="425.6" y="174" text-anchor="middle" class="bar-pct" fill="#121212">7%</text>
-    <rect x="442.3" y="157.0" width="167.1" height="26" fill="#57606a" />
-    <text x="525.9" y="174" text-anchor="middle" class="bar-pct" fill="#e6e6e6">35%</text>
-    <rect x="609.5" y="157.0" width="40.1" height="26" fill="#c4a259" />
-    <text x="629.5" y="174" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
-    <rect x="649.6" y="157.0" width="28.4" height="26" fill="#c47f7a" />
+    <rect x="200.0" y="157.0" width="132.1" height="26" fill="#5ea376" />
+    <text x="266.1" y="174" text-anchor="middle" class="bar-pct" fill="#121212">28%</text>
+    <rect x="332.1" y="157.0" width="75.0" height="26" fill="#5aa7f8" />
+    <text x="369.7" y="174" text-anchor="middle" class="bar-pct" fill="#121212">16%</text>
+    <rect x="407.2" y="157.0" width="32.6" height="26" fill="#a985ea" />
+    <text x="423.5" y="174" text-anchor="middle" class="bar-pct" fill="#121212">7%</text>
+    <rect x="439.8" y="157.0" width="171.3" height="26" fill="#57606a" />
+    <text x="525.5" y="174" text-anchor="middle" class="bar-pct" fill="#e6e6e6">36%</text>
+    <rect x="611.1" y="157.0" width="39.2" height="26" fill="#c4a259" />
+    <text x="630.7" y="174" text-anchor="middle" class="bar-pct" fill="#121212">8%</text>
+    <rect x="650.3" y="157.0" width="27.7" height="26" fill="#c47f7a" />
   </g>
   <rect x="200" y="157.0" width="478" height="26" fill="none" stroke="#2c2c2c" rx="4" />
   <text x="690" y="174" class="val-muted"><tspan class="val-label">28% perm.</tspan> · 86% open</text>
-  <text x="188" y="218" text-anchor="end" class="row-label">Speech &amp; Audio (55)</text>
+  <text x="188" y="218" text-anchor="end" class="row-label">Speech &amp; Audio (56)</text>
   <g clip-path="url(#al-r2)">
-    <rect x="200.0" y="201.0" width="121.7" height="26" fill="#5ea376" />
-    <text x="260.8" y="218" text-anchor="middle" class="bar-pct" fill="#121212">25%</text>
-    <rect x="321.7" y="201.0" width="34.8" height="26" fill="#5aa7f8" />
-    <text x="339.1" y="218" text-anchor="middle" class="bar-pct" fill="#121212">7%</text>
-    <rect x="356.4" y="201.0" width="34.8" height="26" fill="#a985ea" />
-    <text x="373.8" y="218" text-anchor="middle" class="bar-pct" fill="#121212">7%</text>
-    <rect x="391.2" y="201.0" width="139.1" height="26" fill="#57606a" />
-    <text x="460.7" y="218" text-anchor="middle" class="bar-pct" fill="#e6e6e6">29%</text>
-    <rect x="530.3" y="201.0" width="43.5" height="26" fill="#c4a259" />
-    <text x="552.0" y="218" text-anchor="middle" class="bar-pct" fill="#121212">9%</text>
-    <rect x="573.7" y="201.0" width="104.3" height="26" fill="#c47f7a" />
-    <text x="625.9" y="218" text-anchor="middle" class="bar-pct" fill="#121212">22%</text>
+    <rect x="200.0" y="201.0" width="119.5" height="26" fill="#5ea376" />
+    <text x="259.8" y="218" text-anchor="middle" class="bar-pct" fill="#121212">25%</text>
+    <rect x="319.5" y="201.0" width="34.1" height="26" fill="#5aa7f8" />
+    <text x="336.6" y="218" text-anchor="middle" class="bar-pct" fill="#121212">7%</text>
+    <rect x="353.6" y="201.0" width="34.1" height="26" fill="#a985ea" />
+    <text x="370.7" y="218" text-anchor="middle" class="bar-pct" fill="#121212">7%</text>
+    <rect x="387.8" y="201.0" width="145.1" height="26" fill="#57606a" />
+    <text x="460.3" y="218" text-anchor="middle" class="bar-pct" fill="#e6e6e6">30%</text>
+    <rect x="532.9" y="201.0" width="42.7" height="26" fill="#c4a259" />
+    <text x="554.2" y="218" text-anchor="middle" class="bar-pct" fill="#121212">9%</text>
+    <rect x="575.6" y="201.0" width="102.4" height="26" fill="#c47f7a" />
+    <text x="626.8" y="218" text-anchor="middle" class="bar-pct" fill="#121212">21%</text>
   </g>
   <rect x="200" y="201.0" width="478" height="26" fill="none" stroke="#2c2c2c" rx="4" />
-  <text x="690" y="218" class="val-muted"><tspan class="val-label">25% perm.</tspan> · 69% open</text>
-  <text x="188" y="262" text-anchor="end" class="row-label">Vision, OCR &amp; Multimodal (62)</text>
+  <text x="690" y="218" class="val-muted"><tspan class="val-label">25% perm.</tspan> · 70% open</text>
+  <text x="188" y="262" text-anchor="end" class="row-label">Vision, OCR &amp; Multimodal (64)</text>
   <g clip-path="url(#al-r3)">
-    <rect x="200.0" y="245.0" width="138.8" height="26" fill="#5ea376" />
-    <text x="269.4" y="262" text-anchor="middle" class="bar-pct" fill="#121212">29%</text>
-    <rect x="338.8" y="245.0" width="7.7" height="26" fill="#5aa7f8" />
-    <rect x="346.5" y="245.0" width="69.4" height="26" fill="#a985ea" />
-    <text x="381.2" y="262" text-anchor="middle" class="bar-pct" fill="#121212">15%</text>
-    <rect x="415.9" y="245.0" width="231.3" height="26" fill="#57606a" />
-    <text x="531.5" y="262" text-anchor="middle" class="bar-pct" fill="#e6e6e6">48%</text>
-    <rect x="647.2" y="245.0" width="15.4" height="26" fill="#c4a259" />
-    <rect x="662.6" y="245.0" width="15.4" height="26" fill="#c47f7a" />
+    <rect x="200.0" y="245.0" width="141.9" height="26" fill="#5ea376" />
+    <text x="271.0" y="262" text-anchor="middle" class="bar-pct" fill="#121212">30%</text>
+    <rect x="341.9" y="245.0" width="7.5" height="26" fill="#5aa7f8" />
+    <rect x="349.4" y="245.0" width="74.7" height="26" fill="#a985ea" />
+    <text x="386.7" y="262" text-anchor="middle" class="bar-pct" fill="#121212">16%</text>
+    <rect x="424.1" y="245.0" width="224.1" height="26" fill="#57606a" />
+    <text x="536.1" y="262" text-anchor="middle" class="bar-pct" fill="#e6e6e6">47%</text>
+    <rect x="648.1" y="245.0" width="14.9" height="26" fill="#c4a259" />
+    <rect x="663.1" y="245.0" width="14.9" height="26" fill="#c47f7a" />
   </g>
   <rect x="200" y="245.0" width="478" height="26" fill="none" stroke="#2c2c2c" rx="4" />
-  <text x="690" y="262" class="val-muted"><tspan class="val-label">29% perm.</tspan> · 94% open</text>
-  <text x="24" y="310" class="footer">Source: datasets.json (403 entries). Unstated licenses reflect unconfirmed or conflicting upstream terms per METHODOLOGY.md.</text>
+  <text x="690" y="262" class="val-muted"><tspan class="val-label">30% perm.</tspan> · 94% open</text>
+  <text x="24" y="310" class="footer">Source: datasets.json (413 entries). Unstated licenses reflect unconfirmed or conflicting upstream terms per METHODOLOGY.md.</text>
 </svg>
