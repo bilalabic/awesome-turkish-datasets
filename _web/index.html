@@ -1090,6 +1090,37 @@
       }
       // slug:end
 
+      // Keep in sync with scripts/build-analysis.mjs (verified by scripts/check-site.mjs).
+      // license-tiers:start
+      const LICENSE_TIERS = ['Permissive', 'ShareAlike', 'NC / Custom', 'Not stated'];
+      const PERMISSIVE_LICENSES = new Set([
+        'CC0 1.0',
+        'CC BY 4.0',
+        'CC BY 3.0',
+        'CC BY 2.0',
+        'CC BY 2.0 FR',
+        'Apache-2.0',
+        'MIT',
+        'BSD-3-Clause',
+        'CDLA-Permissive-2.0',
+        'ODC Attribution'
+      ]);
+      const SHAREALIKE_LICENSES = new Set([
+        'CC BY-SA 4.0',
+        'CC BY-SA 3.0',
+        'CC BY-SA 3.0 / GFDL',
+        'MPL-2.0',
+        'GPL-3.0',
+        'LGPL-3.0'
+      ]);
+      function licenseTierOf(license) {
+        if (!license || license === '—') return 'Not stated';
+        if (PERMISSIVE_LICENSES.has(license)) return 'Permissive';
+        if (SHAREALIKE_LICENSES.has(license)) return 'ShareAlike';
+        return 'NC / Custom';
+      }
+      // license-tiers:end
+
       const DEFAULT_SORT = 'date-desc';
       const state = {
         datasets: [],
@@ -1346,7 +1377,13 @@
           if (state.category && item.category !== state.category) return false;
           if (state.access && item.access !== state.access) return false;
           if (state.task && !item.task.split(';').map(v => v.trim()).includes(state.task)) return false;
-          if (state.license && item.licenseKey !== state.license) return false;
+          if (state.license) {
+            if (LICENSE_TIERS.includes(state.license)) {
+              if (item.licenseTier !== state.license) return false;
+            } else if (item.licenseKey !== state.license) {
+              return false;
+            }
+          }
           return !query || item.haystack.includes(query);
         });
 
@@ -1511,13 +1548,30 @@
         addOptions(els.access, accessTypes, value => `${value} (${accessCounts.get(value)})`);
         addOptions(els.task, tasks, value => `${value} (${taskCounts.get(value)})`);
 
-        // most common licences first; entries with none go last as "Not stated"
+        // group reuse tiers first, then specific stated licenses by frequency
+        const tierCounts = new Map();
         const licenseCounts = new Map();
-        state.datasets.forEach(d => licenseCounts.set(d.licenseKey, (licenseCounts.get(d.licenseKey) || 0) + 1));
-        const licenses = [...licenseCounts.keys()].filter(value => value !== NOT_STATED)
+        state.datasets.forEach(d => {
+          tierCounts.set(d.licenseTier, (tierCounts.get(d.licenseTier) || 0) + 1);
+          if (d.licenseKey !== NOT_STATED) {
+            licenseCounts.set(d.licenseKey, (licenseCounts.get(d.licenseKey) || 0) + 1);
+          }
+        });
+        const activeTiers = LICENSE_TIERS.filter(tier => tierCounts.get(tier) > 0);
+        if (activeTiers.length) {
+          const tierGroup = document.createElement('optgroup');
+          tierGroup.label = 'By reuse tier';
+          addOptions(tierGroup, activeTiers, value => `${value} (${tierCounts.get(value)})`);
+          els.license.appendChild(tierGroup);
+        }
+        const licenses = [...licenseCounts.keys()]
           .sort((a, b) => licenseCounts.get(b) - licenseCounts.get(a) || a.localeCompare(b, 'en'));
-        if (licenseCounts.has(NOT_STATED)) licenses.push(NOT_STATED);
-        addOptions(els.license, licenses, value => `${value} (${licenseCounts.get(value)})`);
+        if (licenses.length) {
+          const specificGroup = document.createElement('optgroup');
+          specificGroup.label = 'Specific license';
+          addOptions(specificGroup, licenses, value => `${value} (${licenseCounts.get(value)})`);
+          els.license.appendChild(specificGroup);
+        }
       }
 
       function updateStats() {
@@ -1731,6 +1785,7 @@
             license: dash(entry.license),
             access: dash(entry.access),
             licenseKey: dash(entry.license) === '—' ? NOT_STATED : dash(entry.license),
+            licenseTier: licenseTierOf(dash(entry.license)),
             dateKey: normalizeDate(entry.released),
             bytes: parseSize(entry.size),
             raw: entry

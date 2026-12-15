@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import vm from 'node:vm';
 import { KEYS } from './build.mjs';
+import { PERMISSIVE_LICENSES, SHAREALIKE_LICENSES } from './build-analysis.mjs';
 
 const REQUIRED_FILES = [
   'index.html',
@@ -58,6 +59,9 @@ if (!Array.isArray(data)) {
 
 let slugify;
 let assignSlugs;
+let webLicenseTiers;
+let webPermissiveLicenses;
+let webShareAlikeLicenses;
 try {
   const templateHtml = readFileSync(join(root, '_web', 'index.html'), 'utf8').replace(/\r\n/g, '\n');
   const slugSource = templateHtml.match(/\/\/ slug:start\n([\s\S]*?)\/\/ slug:end/);
@@ -67,8 +71,19 @@ try {
     Object.create(null),
     { filename: '_web/index.html#slug' }
   ));
+  const tierSource = templateHtml.match(/\/\/ license-tiers:start\n([\s\S]*?)\/\/ license-tiers:end/);
+  if (!tierSource) throw new Error('license-tiers:start / license-tiers:end markers not found');
+  ({
+    LICENSE_TIERS: webLicenseTiers,
+    PERMISSIVE_LICENSES: webPermissiveLicenses,
+    SHAREALIKE_LICENSES: webShareAlikeLicenses
+  } = vm.runInNewContext(
+    `(() => {\n${tierSource[1]}\nreturn { LICENSE_TIERS, PERMISSIVE_LICENSES, SHAREALIKE_LICENSES };\n})()`,
+    Object.create(null),
+    { filename: '_web/index.html#license-tiers' }
+  ));
 } catch (e) {
-  console.error(`Cannot load slug generator from _web/index.html: ${e.message}`);
+  console.error(`Cannot load template helpers from _web/index.html: ${e.message}`);
   process.exit(2);
 }
 
@@ -89,10 +104,18 @@ const filterParam = (counts, value) => {
 };
 const categorySlugCounts = slugCountsOf(data.map(e => e.category));
 const taskSlugCounts = slugCountsOf(data.flatMap(taskLabels));
-const licenseSlugCounts = slugCountsOf(data.map(e => e.license || 'Not stated'));
+const licenseSlugCounts = slugCountsOf([...webLicenseTiers, ...data.map(e => e.license || 'Not stated')]);
 
 const errors = [];
 const err = (target, msg) => errors.push(`${target ? `${target}: ` : ''}${msg}`);
+
+const sameSet = (a, b) => a.size === b.size && [...a].every(v => b.has(v));
+if (!sameSet(webPermissiveLicenses, PERMISSIVE_LICENSES)) {
+  err('_web/index.html', 'PERMISSIVE_LICENSES does not match scripts/build-analysis.mjs');
+}
+if (!sameSet(webShareAlikeLicenses, SHAREALIKE_LICENSES)) {
+  err('_web/index.html', 'SHAREALIKE_LICENSES does not match scripts/build-analysis.mjs');
+}
 
 let checkedJsonLdBlocks = 0;
 let checkedInlineScripts = 0;
@@ -506,6 +529,12 @@ if (presentFiles.has('stats/index.html')) {
     const wantHref = `../?task=${encodeURIComponent(filterParam(taskSlugCounts, task))}`;
     if (!hrefs.has(wantHref)) {
       err('stats/index.html', `missing primary task filter link ${JSON.stringify(wantHref)}`);
+    }
+  }
+  for (const tier of webLicenseTiers) {
+    const wantHref = `../?access=open&license=${encodeURIComponent(filterParam(licenseSlugCounts, tier))}`;
+    if (!hrefs.has(wantHref)) {
+      err('stats/index.html', `missing open license-tier filter link ${JSON.stringify(wantHref)}`);
     }
   }
 }

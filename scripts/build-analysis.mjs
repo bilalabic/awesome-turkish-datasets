@@ -11,7 +11,7 @@ const primaryTask = entry => String(entry?.task ?? '').split(';')[0].trim();
 
 const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
 
-const PERMISSIVE_LICENSES = new Set([
+export const PERMISSIVE_LICENSES = new Set([
   'CC0 1.0',
   'CC BY 4.0',
   'CC BY 3.0',
@@ -24,7 +24,7 @@ const PERMISSIVE_LICENSES = new Set([
   'ODC Attribution'
 ]);
 
-const SHAREALIKE_LICENSES = new Set([
+export const SHAREALIKE_LICENSES = new Set([
   'CC BY-SA 4.0',
   'CC BY-SA 3.0',
   'CC BY-SA 3.0 / GFDL',
@@ -164,15 +164,24 @@ export function classifyReadiness(entry) {
 
 export function classifyHost(sourceUrl) {
   let host = '';
+  let pathname = '';
   try {
-    host = new URL(sourceUrl).hostname.toLowerCase().replace(/^www\./, '');
+    const u = new URL(sourceUrl);
+    host = u.hostname.toLowerCase().replace(/^www\./, '');
+    pathname = u.pathname;
   } catch {
     return { host: '', group: 'other' };
   }
   if (host === 'huggingface.co') return { host, group: 'huggingface' };
   if (host === 'github.com') return { host, group: 'github' };
   if (host === 'catalog.elra.info' || host === 'catalog.ldc.upenn.edu') return { host, group: 'elraLdc' };
-  if (host === 'zenodo.org' || host === 'osf.io') return { host, group: 'doiArchive' };
+  if (
+    host === 'zenodo.org' ||
+    host === 'osf.io' ||
+    (host === 'doi.org' && /^\/(?:10\.5281\/zenodo\.|10\.17605\/osf\.io\/)/i.test(pathname))
+  ) {
+    return { host, group: 'doiArchive' };
+  }
   return { host, group: 'other' };
 }
 

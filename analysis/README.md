@@ -8,7 +8,7 @@ Deterministic profile of **424 verified datasets** in [`datasets.json`](../datas
 - **Open access vs. permissive licensing:** 361 of 424 entries (85.1%) are openly downloadable, but only **120 (28.3%)** carry an open permissive license (`CC0 1.0`, `CC BY`, `Apache-2.0`, `MIT`, `BSD-3-Clause`, `CDLA-Permissive-2.0`, `ODC Attribution`). Another **155 open entries (42.9% of open)** have their license intentionally left blank because the source does not specify a data license or upstream terms conflict.
 - **Task-level bottlenecks:** **4 of 35 primary tasks** currently have zero open-permissive datasets, and **6 tasks** have 3 or fewer entries in total.
 - **Recent release acceleration:** 238 of 424 entries (56.1%) were released in 2024–2026.
-- **Platform concentration:** Canonical sources hosted on Hugging Face rose from **12.4%** (2022 and earlier) to **89.5%** (2024–2026), while persistent DOI repositories (Zenodo / OSF) account for **12 entries (2.8%)** across the entire catalog.
+- **Platform concentration:** Canonical sources hosted on Hugging Face rose from **12.4%** (2022 and earlier) to **89.5%** (2024–2026), while persistent DOI repositories (Zenodo / OSF) account for **14 entries (3.3%)** across the entire catalog.
 
 ## Catalog Growth
 
@@ -60,10 +60,10 @@ Deterministic profile of **424 verified datasets** in [`datasets.json`](../datas
 
 | Era | Entries | Hugging Face | GitHub | ELRA / LDC | Zenodo / OSF (DOI) | Academic & Other |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **All catalog** | 424 | 257 (60.6%) | 57 (13.4%) | 29 | 12 (2.8%) | 69 |
-| 2022 and earlier | 137 | 17 (12.4%) | 45 (32.8%) | 18 | 5 (3.6%) | 52 |
+| **All catalog** | 424 | 257 (60.6%) | 57 (13.4%) | 29 | 14 (3.3%) | 67 |
+| 2022 and earlier | 137 | 17 (12.4%) | 45 (32.8%) | 18 | 6 (4.4%) | 51 |
 | 2023 | 39 | 27 (69.2%) | 4 (10.3%) | 7 | 0 (0%) | 1 |
-| 2024–2026 | 238 | 213 (89.5%) | 8 (3.4%) | 4 | 7 (2.9%) | 6 |
+| 2024–2026 | 238 | 213 (89.5%) | 8 (3.4%) | 4 | 8 (3.4%) | 5 |
 
 ## Metadata Completeness
 

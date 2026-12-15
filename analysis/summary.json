@@ -1116,8 +1116,8 @@
       "huggingface": 257,
       "github": 57,
       "elraLdc": 29,
-      "doiArchive": 12,
-      "other": 69
+      "doiArchive": 14,
+      "other": 67
     },
     "byEra": [
       {
@@ -1128,8 +1128,8 @@
           "huggingface": 17,
           "github": 45,
           "elraLdc": 18,
-          "doiArchive": 5,
-          "other": 52
+          "doiArchive": 6,
+          "other": 51
         }
       },
       {
@@ -1152,8 +1152,8 @@
           "huggingface": 213,
           "github": 8,
           "elraLdc": 4,
-          "doiArchive": 7,
-          "other": 6
+          "doiArchive": 8,
+          "other": 5
         }
       }
     ],

@@ -40,12 +40,12 @@
     <text x="521.0" y="120" text-anchor="middle" class="bar-pct" fill="#ffffff">13%</text>
     <rect x="554.5" y="103.0" width="34.1" height="26" fill="#cf6f69" />
     <text x="571.6" y="120" text-anchor="middle" class="bar-pct" fill="#ffffff">7%</text>
-    <rect x="588.7" y="103.0" width="14.1" height="26" fill="#3d915a" />
-    <rect x="602.8" y="103.0" width="81.2" height="26" fill="#9aa5b1" />
-    <text x="643.4" y="120" text-anchor="middle" class="bar-pct" fill="#24292f">16%</text>
+    <rect x="588.7" y="103.0" width="16.5" height="26" fill="#3d915a" />
+    <rect x="605.1" y="103.0" width="78.9" height="26" fill="#9aa5b1" />
+    <text x="644.6" y="120" text-anchor="middle" class="bar-pct" fill="#24292f">16%</text>
   </g>
   <rect x="185" y="103.0" width="499" height="26" fill="none" stroke="#e4e7eb" rx="4" />
-  <text x="696" y="120" class="val-muted"><tspan class="val-label">61% HF</tspan> · 2.8% DOI</text>
+  <text x="696" y="120" class="val-muted"><tspan class="val-label">61% HF</tspan> · 3.3% DOI</text>
   <line x1="24" y1="135" x2="836" y2="135" stroke="#e4e7eb" />
   <text x="173" y="164" text-anchor="end" class="row-label">2022 and earlier (137)</text>
   <g clip-path="url(#hc-r1)">
@@ -55,12 +55,12 @@
     <text x="328.9" y="164" text-anchor="middle" class="bar-pct" fill="#ffffff">33%</text>
     <rect x="410.8" y="147.0" width="65.6" height="26" fill="#cf6f69" />
     <text x="443.6" y="164" text-anchor="middle" class="bar-pct" fill="#ffffff">13%</text>
-    <rect x="476.4" y="147.0" width="18.2" height="26" fill="#3d915a" />
-    <rect x="494.6" y="147.0" width="189.4" height="26" fill="#9aa5b1" />
-    <text x="589.3" y="164" text-anchor="middle" class="bar-pct" fill="#24292f">38%</text>
+    <rect x="476.4" y="147.0" width="21.9" height="26" fill="#3d915a" />
+    <rect x="498.2" y="147.0" width="185.8" height="26" fill="#9aa5b1" />
+    <text x="591.1" y="164" text-anchor="middle" class="bar-pct" fill="#24292f">37%</text>
   </g>
   <rect x="185" y="147.0" width="499" height="26" fill="none" stroke="#e4e7eb" rx="4" />
-  <text x="696" y="164" class="val-muted"><tspan class="val-label">12% HF</tspan> · 3.6% DOI</text>
+  <text x="696" y="164" class="val-muted"><tspan class="val-label">12% HF</tspan> · 4.4% DOI</text>
   <text x="173" y="208" text-anchor="end" class="row-label">2023 (39)</text>
   <g clip-path="url(#hc-r2)">
     <rect x="185.0" y="191.0" width="345.5" height="26" fill="#0969da" />
@@ -79,10 +79,10 @@
     <text x="408.3" y="252" text-anchor="middle" class="bar-pct" fill="#ffffff">89%</text>
     <rect x="631.6" y="235.0" width="16.8" height="26" fill="#32383f" />
     <rect x="648.4" y="235.0" width="8.4" height="26" fill="#cf6f69" />
-    <rect x="656.7" y="235.0" width="14.7" height="26" fill="#3d915a" />
-    <rect x="671.4" y="235.0" width="12.6" height="26" fill="#9aa5b1" />
+    <rect x="656.7" y="235.0" width="16.8" height="26" fill="#3d915a" />
+    <rect x="673.5" y="235.0" width="10.5" height="26" fill="#9aa5b1" />
   </g>
   <rect x="185" y="235.0" width="499" height="26" fill="none" stroke="#e4e7eb" rx="4" />
-  <text x="696" y="252" class="val-muted"><tspan class="val-label">89% HF</tspan> · 2.9% DOI</text>
+  <text x="696" y="252" class="val-muted"><tspan class="val-label">89% HF</tspan> · 3.4% DOI</text>
   <text x="24" y="300" class="footer">Source: datasets.json (424 entries; 10 undated entries included in All catalog only).</text>
 </svg>
