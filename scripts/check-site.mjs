@@ -12,7 +12,7 @@ import vm from 'node:vm';
 import { KEYS, ORIGINS } from './build.mjs';
 import { computeSummary, ORIGIN_BUCKETS, PERMISSIVE_LICENSES, SHAREALIKE_LICENSES } from './build-analysis.mjs';
 
-const BASE = 'https://bilalabic.github.io/awesome-turkish-datasets/';
+const BASE = 'https://awesome-turkish-datasets.ilyntlabs.com/';
 
 const REQUIRED_FILES = [
   'index.html',

@@ -13,8 +13,8 @@ import { resolve, join } from 'node:path';
 import { KEYS, CATEGORIES, ORIGINS, sortSection } from './build.mjs';
 import { computeSummary, READINESS_TIERS, HOST_GROUPS, ORIGIN_BUCKETS } from './build-analysis.mjs';
 
-const BASE = 'https://bilalabic.github.io/awesome-turkish-datasets/';
-const REPO = 'https://github.com/bilalabic/awesome-turkish-datasets';
+const BASE = 'https://awesome-turkish-datasets.ilyntlabs.com/';
+const REPO = 'https://github.com/ilynt/awesome-turkish-datasets';
 const METHODOLOGY = `${REPO}/blob/main/METHODOLOGY.md`;
 const SITE_NAME = 'Awesome Turkish Datasets';
 const SITE_TAGLINE = 'A verified catalog of datasets for Turkish NLP, LLMs, speech and vision';
@@ -439,7 +439,7 @@ ${list.map(o => `        <li><a href="../${o.slug}/">${esc(o.dataset)}</a></li>`
     </section>
 
     <footer>
-      <span>Every entry is checked against the dataset's own source before it is listed.</span>
+      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">Ilynt Labs</a>.</span>
       <span class="footer-links">
         <a href="../../">Catalog</a>
         <a href="../../stats/">Stats</a>
@@ -507,7 +507,7 @@ function render404() {
     </section>
 
     <footer>
-      <span>Every entry is checked against the dataset's own source before it is listed.</span>
+      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">Ilynt Labs</a>.</span>
       <span class="footer-links">
         <a href="${BASE}">Catalog</a>
         <a href="${BASE}stats/">Stats</a>
@@ -1088,7 +1088,7 @@ ${completenessRows}
     </section>
 
     <footer>
-      <span>Every entry is checked against the dataset's own source before it is listed.</span>
+      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">Ilynt Labs</a>.</span>
       <span class="footer-links">
         <a href="../">Catalog</a>
         <a href="../datasets.json" download>datasets.json</a>

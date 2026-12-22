@@ -1,6 +1,6 @@
 # Accessibility Statement
 
-**Awesome Turkish Datasets** aims to make its searchable catalog site ([bilalabic.github.io/awesome-turkish-datasets](https://bilalabic.github.io/awesome-turkish-datasets/)), its statistics view (`stats/`), its generated dataset detail pages (`d/<slug>/`), and its repository documentation usable for as many people as possible, regardless of device, browser, or assistive technology.
+**Awesome Turkish Datasets** aims to make its searchable catalog site ([awesome-turkish-datasets.ilyntlabs.com](https://awesome-turkish-datasets.ilyntlabs.com/)), its statistics view (`stats/`), its generated dataset detail pages (`d/<slug>/`), and its repository documentation usable for as many people as possible, regardless of device, browser, or assistive technology.
 
 ## Target Standard
 
@@ -31,7 +31,7 @@ Despite these efforts, some limitations remain:
 
 If you encounter an accessibility barrier on the catalog site, a dataset detail page, or the repository documentation, please let us know:
 
-1. Open an issue on the [GitHub issues page](https://github.com/bilalabic/awesome-turkish-datasets/issues/new?labels=accessibility) (if GitHub does not pre-apply the label for your account, mention accessibility in the title or body so a maintainer can add the `accessibility` label).
+1. Open an issue on the [GitHub issues page](https://github.com/ilynt/awesome-turkish-datasets/issues/new?labels=accessibility) (if GitHub does not pre-apply the label for your account, mention accessibility in the title or body so a maintainer can add the `accessibility` label).
 2. If you prefer not to open a public issue or need an alternative contact route, reach out to [@bilalabic](https://github.com/bilalabic) on GitHub.
 
 To help us reproduce and fix the problem, please include:
