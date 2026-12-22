@@ -439,7 +439,7 @@ ${list.map(o => `        <li><a href="../${o.slug}/">${esc(o.dataset)}</a></li>`
     </section>
 
     <footer>
-      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">Ilynt Labs</a>.</span>
+      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">ILYNT Labs</a>.</span>
       <span class="footer-links">
         <a href="../../">Catalog</a>
         <a href="../../stats/">Stats</a>
@@ -507,7 +507,7 @@ function render404() {
     </section>
 
     <footer>
-      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">Ilynt Labs</a>.</span>
+      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">ILYNT Labs</a>.</span>
       <span class="footer-links">
         <a href="${BASE}">Catalog</a>
         <a href="${BASE}stats/">Stats</a>
@@ -1088,7 +1088,7 @@ ${completenessRows}
     </section>
 
     <footer>
-      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">Ilynt Labs</a>.</span>
+      <span>Every entry is checked against the dataset's own source before it is listed. Maintained by <a href="https://ilyntlabs.com">ILYNT Labs</a>.</span>
       <span class="footer-links">
         <a href="../">Catalog</a>
         <a href="../datasets.json" download>datasets.json</a>

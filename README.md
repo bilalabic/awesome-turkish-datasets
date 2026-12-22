@@ -1045,7 +1045,7 @@ The one rule is that every value must be traceable to an authoritative source: t
 
 ## Maintainer
 
-Maintained by [@bilalabic](https://github.com/bilalabic) at [Ilynt Labs](https://ilyntlabs.com).
+Maintained by [@bilalabic](https://github.com/bilalabic) at [ILYNT Labs](https://ilyntlabs.com).
 
 ## License
 
