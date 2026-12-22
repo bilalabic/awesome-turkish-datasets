@@ -8,7 +8,7 @@ The catalog lists datasets for Turkish across language, speech, vision and multi
 
 ## Two ways to contribute
 
-**Open an issue.** No Git needed. Use the forms to [suggest a dataset](https://github.com/bilalabic/awesome-turkish-datasets/issues/new?template=suggest-dataset.yml) or [report a problem](https://github.com/bilalabic/awesome-turkish-datasets/issues/new?template=report-problem.yml) with an entry.
+**Open an issue.** No Git needed. Use the forms to [suggest a dataset](https://github.com/ilynt/awesome-turkish-datasets/issues/new?template=suggest-dataset.yml) or [report a problem](https://github.com/ilynt/awesome-turkish-datasets/issues/new?template=report-problem.yml) with an entry.
 
 **Send a pull request.** Edit only `datasets.json`, plus `scripts/readme.tmpl.md` if you are changing prose. Do not edit `README.md`, `analysis/`, or `assets/` by hand. Using Node.js 24, run:
 

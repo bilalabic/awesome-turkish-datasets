@@ -1,6 +1,6 @@
 # Security Policy
 
-**Awesome Turkish Datasets** is a curated metadata catalog (`datasets.json`, generated `README.md`, `analysis/`, `assets/`, and the static catalog site at [bilalabic.github.io/awesome-turkish-datasets](https://bilalabic.github.io/awesome-turkish-datasets/)). The repository does not host dataset files, run backend services, or collect user accounts.
+**Awesome Turkish Datasets** is a curated metadata catalog (`datasets.json`, generated `README.md`, `analysis/`, `assets/`, and the static catalog site at [awesome-turkish-datasets.ilyntlabs.com](https://awesome-turkish-datasets.ilyntlabs.com/)). The repository does not host dataset files, run backend services, or collect user accounts.
 
 ## Supported Versions
 
@@ -16,7 +16,7 @@ This covers security issues in:
 
 Please do not disclose unpatched vulnerabilities in public issues or pull requests. Instead:
 
-1. Submit a private report using the **Report a vulnerability** button on the repository's [GitHub Security Advisories](https://github.com/bilalabic/awesome-turkish-datasets/security/advisories) page (when private vulnerability reporting is enabled).
+1. Submit a private report using the **Report a vulnerability** button on the repository's [GitHub Security Advisories](https://github.com/ilynt/awesome-turkish-datasets/security/advisories) page (when private vulnerability reporting is enabled).
 2. If private advisories are unavailable, contact the maintainer [@bilalabic](https://github.com/bilalabic) directly on GitHub to arrange a private channel.
 
 When reporting, include:
@@ -35,7 +35,7 @@ Because this repository only indexes metadata and links rather than hosting data
 
 To request urgent removal of a listed dataset that exposes personal data, use one of the following options:
 
-- **Standard removal request (public):** Open a [Report a problem](https://github.com/bilalabic/awesome-turkish-datasets/issues/new?template=report-problem.yml) issue (labeled `data-fix`), select **`should be removed`** as the problem type, and identify the catalog entry along with the affected file, split, or column name. **Do not paste personal data** (such as phone numbers, email addresses, ID numbers, or screenshots containing them) into a public issue.
-- **Private report (sensitive or urgent cases):** If a public issue would draw unwanted attention to exposed personal data or requires sharing sensitive details, report it privately via [GitHub Security Advisories](https://github.com/bilalabic/awesome-turkish-datasets/security/advisories) or contact [@bilalabic](https://github.com/bilalabic) on GitHub.
+- **Standard removal request (public):** Open a [Report a problem](https://github.com/ilynt/awesome-turkish-datasets/issues/new?template=report-problem.yml) issue (labeled `data-fix`), select **`should be removed`** as the problem type, and identify the catalog entry along with the affected file, split, or column name. **Do not paste personal data** (such as phone numbers, email addresses, ID numbers, or screenshots containing them) into a public issue.
+- **Private report (sensitive or urgent cases):** If a public issue would draw unwanted attention to exposed personal data or requires sharing sensitive details, report it privately via [GitHub Security Advisories](https://github.com/ilynt/awesome-turkish-datasets/security/advisories) or contact [@bilalabic](https://github.com/bilalabic) on GitHub.
 
 Verified reports of exposed personal data are treated as a priority: the entry is removed from `datasets.json` and the generated files (`README.md`, `analysis/`, `assets/`, and the static site) are rebuilt promptly after confirmation.

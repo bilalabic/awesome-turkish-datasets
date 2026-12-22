@@ -1,11 +1,11 @@
 <!-- Generated from datasets.json by scripts/build.mjs. Edit datasets.json (and scripts/readme.tmpl.md for prose), then run: node scripts/build.mjs (also regenerates analysis/ and assets/) -->
 # Awesome Turkish Datasets
 
-[![Datasets](https://img.shields.io/badge/datasets-{{total}}-555)](https://bilalabic.github.io/awesome-turkish-datasets/) [![Catalog license](https://img.shields.io/badge/catalog_license-CC_BY_4.0-555)](LICENSE)
+[![Datasets](https://img.shields.io/badge/datasets-{{total}}-555)](https://awesome-turkish-datasets.ilyntlabs.com/) [![Catalog license](https://img.shields.io/badge/catalog_license-CC_BY_4.0-555)](LICENSE)
 
 A curated, verified catalog of datasets for Turkish across language, speech, vision, and multimodal AI: text corpora, LLM instruction and benchmark sets, speech recordings, OCR and vision-language data.
 
-**[Search and filter the catalog →](https://bilalabic.github.io/awesome-turkish-datasets/)** Every dataset also has its own page with its source, license, access conditions, creation origin, lineage, paper link, and last verification date.
+**[Search and filter the catalog →](https://awesome-turkish-datasets.ilyntlabs.com/)** Every dataset also has its own page with its source, license, access conditions, creation origin, lineage, paper link, and last verification date.
 
 Turkish datasets are scattered across dataset cards, university pages, shared-task archives and catalog records, and lists of them tend to repeat figures long after those figures stop being true. Every entry here was checked against the dataset itself rather than against another list: the data was located and opened, its Turkish content read, and the license taken from wherever the data is actually distributed. Anything that could not be confirmed was left out rather than filled in with a plausible value.
 
@@ -13,9 +13,9 @@ Paid, gated and registration-gated datasets are listed alongside open ones, with
 
 **{{total}} datasets** — {{count:Text, NLP & LLM}} text/NLP · {{count:Speech & Audio}} speech · {{count:Vision, OCR & Multimodal}} vision/multimodal
 
-{{openCount}} entries are openly downloadable ({{openPermissiveCount}} under permissive licenses; {{openUnstatedCount}} have unconfirmed or conflicting licenses left blank). [Catalog analysis and charts →](analysis/README.md) · [Interactive stats →](https://bilalabic.github.io/awesome-turkish-datasets/stats/)
+{{openCount}} entries are openly downloadable ({{openPermissiveCount}} under permissive licenses; {{openUnstatedCount}} have unconfirmed or conflicting licenses left blank). [Catalog analysis and charts →](analysis/README.md) · [Interactive stats →](https://awesome-turkish-datasets.ilyntlabs.com/stats/)
 
-Last reviewed December 2026 · [searchable version](https://bilalabic.github.io/awesome-turkish-datasets/) with filters by category, origin, task, license and access · [changelog](CHANGELOG.md)
+Last reviewed December 2026 · [searchable version](https://awesome-turkish-datasets.ilyntlabs.com/) with filters by category, origin, task, license and access · [changelog](CHANGELOG.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/catalog-growth-dark.svg">
@@ -66,6 +66,10 @@ Corrections and additions are welcome — open an issue, or send a pull request 
 Authors are welcome to submit their own datasets; please say so in the submission. [METHODOLOGY.md](METHODOLOGY.md) describes what is listed and what is not. To change the catalog, edit `datasets.json` (not `README.md`, `analysis/`, or `assets/` by hand), then run `node scripts/build.mjs` to regenerate `README.md`, `analysis/`, and `assets/` (including task groups, totals, and charts) and `node scripts/check.mjs` to validate your changes; see [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 The one rule is that every value must be traceable to an authoritative source: the dataset's own page, its repository, its paper, or the archive that distributes it. An empty field is better than a plausible guess, so leaving one blank is a perfectly good contribution. When adding a dataset, please include the link you checked it against; when correcting one, say what the source states. Reports of dead links, moved datasets, and duplicate entries are as useful as new additions — several entries here were fixed or removed exactly that way.
+
+## Maintainer
+
+Maintained by [@bilalabic](https://github.com/bilalabic) at [Ilynt Labs](https://ilyntlabs.com).
 
 ## License
 
